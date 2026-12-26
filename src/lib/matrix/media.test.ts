@@ -102,7 +102,7 @@ describe("sendExistingMedia", () => {
     };
 
     it("points a new m.image at plaintext media without uploading", async () => {
-        expect(await sendExistingMedia("!r", plain, "cat.gif")).toBe(true);
+        expect(await sendExistingMedia("!r", plain, "cat.gif")).toBe("$e");
         expect(client().uploadContent).not.toHaveBeenCalled();
         expect(sentContent(client())).toEqual({
             msgtype: "m.image",
@@ -118,7 +118,7 @@ describe("sendExistingMedia", () => {
             url: "mxc://s/clip",
             info: { mimetype: "video/mp4", size: 9 },
         };
-        expect(await sendExistingMedia("!r", video, "clip.mp4")).toBe(true);
+        expect(await sendExistingMedia("!r", video, "clip.mp4")).toBe("$e");
         expect(sentContent(client()).msgtype).toBe("m.video");
     });
 
@@ -193,7 +193,7 @@ describe("sendExistingMedia", () => {
 
     it("sends encrypted media in an encrypted room, without uploading", async () => {
         room.encrypted = true;
-        expect(await sendExistingMedia("!r", encrypted, "cat.png")).toBe(true);
+        expect(await sendExistingMedia("!r", encrypted, "cat.png")).toBe("$e");
         expect(client().uploadContent).not.toHaveBeenCalled();
         const content = sentContent(client());
         expect(content.file).toEqual(encryptedFile);

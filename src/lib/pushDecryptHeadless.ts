@@ -311,11 +311,7 @@ async function keepInvitePreviews(
             const sender = event.sender;
             if (!parsed || typeof sender !== "string" || sender === ownUserId)
                 continue;
-            await storeInvitePreview(ownUserId, parsed.roomId, {
-                sender,
-                body: parsed.body,
-                at: Date.now(),
-            });
+            await storeInvitePreview(ownUserId, sender, parsed);
         } catch (e) {
             trace("invite preview", e);
         }

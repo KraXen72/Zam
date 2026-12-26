@@ -329,8 +329,11 @@ checks the ciphertext hash before anything is shown; encrypted videos play from 
 **DM invite previews** (`matrix/invitePreview.ts`, `utils/invitePreview.ts`). An invitee can't read the
 room until they join, so the first message of a draft DM is also sent to their sessions as an
 Olm-encrypted `moe.crafty.zam.invite_preview` to-device message. The receiving Zam shows it on the invite
-only when its sender is the inviter, and drops it once the invite is answered. Previews live in IndexedDB
-because the push decryptor can be the one to receive them.
+only when its sender is the inviter, and drops it once the invite is answered. It carries the message's
+event id: while the invite is pending, deleting or editing that message (here, or in another client, seen
+over sync) sends a second one that withdraws or replaces the copy. A deletion is stored as a tombstone, so
+it wins over a copy that arrives later. Previews live in IndexedDB because the push decryptor can be the
+one to receive them.
 
 ### Native vault (`nativeVault.ts`, `idbMirror.ts`)
 

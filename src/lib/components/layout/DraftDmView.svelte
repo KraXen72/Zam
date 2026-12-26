@@ -152,11 +152,16 @@
         return entry.promise;
     }
 
-    function handleRoomSent(roomId: string, text?: string) {
+    function handleRoomSent(
+        roomId: string,
+        text?: string,
+        eventId?: Promise<string | undefined>,
+    ) {
         sending = false;
         // They can't read the room until they accept the invite, so their Zam
         // gets the text to show on it.
-        if (text) void sendInvitePreview(roomId, userId, text);
+        if (text && eventId)
+            void sendInvitePreview(roomId, userId, text, eventId);
         if (roomsState.draftDm?.userId === userId) setActiveRoom(roomId);
     }
 

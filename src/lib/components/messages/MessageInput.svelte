@@ -311,7 +311,12 @@
         /** Lazily create/resolve the room on first send when `roomId` is empty. */
         ensureRoom?: () => Promise<string | null>;
         /** Fired once a message in a lazily-created room has been sent. */
-        onRoomSent?: (roomId: string, text?: string) => void;
+        onRoomSent?: (
+            roomId: string,
+            text?: string,
+            /** The text's event id, once the server has it. */
+            eventId?: Promise<string | undefined>,
+        ) => void;
     }
 
     let {
@@ -1815,8 +1820,9 @@
                           replyPing,
                           auth.userId,
                       );
+            let sentId: string | undefined;
             if (command.kind === "emote") {
-                await sendEmote(
+                sentId = await sendEmote(
                     targetRoomId,
                     plainBody,
                     formatted?.html ?? undefined,
@@ -1846,26 +1852,27 @@
                         : (formatted?.html ?? undefined),
                     mentions,
                 }) as unknown as Record<string, unknown>;
-                await sendComposerContent(
+                sentId = await sendComposerContent(
                     targetRoomId,
                     usePlain ? replyContent : withUrlPreviewHints(replyContent),
                 );
             } else if (usePlain) {
-                await sendTextMessage(targetRoomId, body);
+                sentId = await sendTextMessage(targetRoomId, body);
             } else if (formatted?.html) {
-                await sendFormattedMessage(
+                sentId = await sendFormattedMessage(
                     targetRoomId,
                     plainBody,
                     formatted.html,
                     mentions,
                 );
             } else {
-                await sendTextMessage(targetRoomId, plainBody);
+                sentId = await sendTextMessage(targetRoomId, plainBody);
             }
             // The reply was used (or, for /me, dropped) — clear it so the
             // banner doesn't leak onto the user's next message.
             if (replyTarget) onCancelReply?.();
-            if (!roomId) onRoomSent?.(targetRoomId, plainBody);
+            if (!roomId)
+                onRoomSent?.(targetRoomId, plainBody, Promise.resolve(sentId));
             await tick();
             snapTimelineToBottom();
         } catch (err) {
@@ -1982,26 +1989,24 @@
         ready: () => Promise<void>,
         pre: PreUploadEntry<PreparedMedia> | undefined,
         signal: AbortSignal,
-    ): Promise<void> {
+    ): Promise<string> {
         if (item.reuse) {
             const isVideo =
                 item.file.type.startsWith("video/") ||
                 (typeof item.reuse.info.mimetype === "string" &&
                     item.reuse.info.mimetype.startsWith("video/"));
-            if (
-                await sendExistingMedia(
-                    roomId,
-                    item.reuse,
-                    item.name,
-                    caption,
-                    relation,
-                    transform,
-                    ready,
-                    signal,
-                    isVideo ? !!item.gif : undefined,
-                )
-            )
-                return;
+            const reusedId = await sendExistingMedia(
+                roomId,
+                item.reuse,
+                item.name,
+                caption,
+                relation,
+                transform,
+                ready,
+                signal,
+                isVideo ? !!item.gif : undefined,
+            );
+            if (reusedId) return reusedId;
         }
         // A pre-upload that is still the upload Send would make is used as is
         // (its progress still shows); otherwise the file is uploaded now.
@@ -2013,7 +2018,7 @@
             onProgress,
             item.gif,
         );
-        await sendFile(
+        return sendFile(
             roomId,
             item.file,
             caption,
@@ -2447,10 +2452,12 @@
                   ? buildFormattedContent(trimmed, html, mentions)
                   : buildTextContent(trimmed, mentions);
             const content = transformOutgoingContent(baseContent);
-            queueMessage(targetRoomId, content);
+            const sentId = new Promise<string>((resolve) =>
+                queueMessage(targetRoomId, content, resolve),
+            );
             if (replyToEvent) onCancelReply?.();
             createThreadArmed = false;
-            if (!roomId) onRoomSent?.(targetRoomId, trimmed);
+            if (!roomId) onRoomSent?.(targetRoomId, trimmed, sentId);
             isSending = false;
             textareaEl?.focus();
             return;
@@ -2473,7 +2480,7 @@
             const replyId = replyToEvent?.getId() ?? undefined;
             const threadArmed = createThreadArmed;
             createThreadArmed = false;
-            let sent: Promise<unknown>;
+            let sent: Promise<string | undefined>;
             if (isThread) {
                 // Thread replies always route via sendThreadReply; a reply to
                 // a specific thread message rides along as its quote target.
@@ -2485,7 +2492,7 @@
                     html ?? undefined,
                     transformOutgoingContent,
                     replyId,
-                );
+                ).then(() => undefined);
             } else {
                 // Build the content in-component (byte-identical to the
                 // sendReply/sendFormattedMessage/sendTextMessage wrappers, see
@@ -2506,6 +2513,7 @@
                 sent = sendComposerContent(targetRoomId, content).then(
                     (sentEventId) => {
                         if (threadArmed) onThreadCreated?.(sentEventId);
+                        return sentEventId;
                     },
                 );
             }
@@ -2517,7 +2525,7 @@
                 );
             });
             if (filesToSend.length === 0) {
-                if (!roomId) onRoomSent?.(targetRoomId, trimmed);
+                if (!roomId) onRoomSent?.(targetRoomId, trimmed, sent);
                 isSending = false;
                 await tick();
                 snapTimelineToBottom();
@@ -2540,6 +2548,7 @@
             // keeps its own ordering gate. A failure in one phase doesn't stop
             // the other; the first failure (galleries first) is rethrown after
             // both, so the restore below covers every unsent file.
+            let captionId: string | undefined;
             let galleryFailure: { error: unknown } | null = null;
             if (inGallery) {
                 try {
@@ -2559,7 +2568,7 @@
                                     ),
                                 ),
                             );
-                            return sendGallery(
+                            const galleryId = await sendGallery(
                                 targetRoomId,
                                 chunk.map((item) => item.file),
                                 useCaption && i === 0 && formatted
@@ -2585,6 +2594,7 @@
                                         echoedIds.add(item.id);
                                 throw err;
                             });
+                            if (i === 0) captionId = galleryId;
                         },
                         (chunk, i) => {
                             for (const item of chunk) sentIds.add(item.id);
@@ -2637,7 +2647,9 @@
                                 ready,
                                 claimPreUploaded(item),
                                 signal,
-                            ).catch(noteEcho(item));
+                            )
+                                .then((id) => (captionId = id))
+                                .catch(noteEcho(item));
                         }
                         return sendQueuedMedia(
                             item,
@@ -2678,7 +2690,8 @@
             }
             const failure = galleryFailure ?? restFailure;
             if (failure) throw failure.error;
-            if (!roomId) onRoomSent?.(targetRoomId, trimmed);
+            if (!roomId)
+                onRoomSent?.(targetRoomId, trimmed, Promise.resolve(captionId));
             // Snap scroll to bottom after input shrinks — prevents content from drifting up
             await tick();
             snapTimelineToBottom();

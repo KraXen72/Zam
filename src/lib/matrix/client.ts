@@ -2,6 +2,7 @@ import { tForPlatform } from "$lib/i18n/appText";
 import { t } from "$lib/i18n";
 import { clearPrivateAccountDataLocal } from "$lib/utils/privateAccountDataStorage";
 import { clearInvitePreviews } from "$lib/utils/invitePreview";
+import { updateInvitePreview } from "$lib/matrix/invitePreview";
 import { clearThemeCacheLocal } from "$lib/utils/themeStorage";
 import {
     groupReactionDetails,
@@ -5715,7 +5716,7 @@ export async function sendEmote(
     formattedBody?: string,
     mentions?: { user_ids?: string[]; room?: boolean },
     thread?: { rootEventId: string },
-): Promise<void> {
+): Promise<string> {
     if (!matrixClient) throw new Error(t("client.notLoggedIn"));
     const content: Record<string, unknown> = withUrlPreviewHints(
         hideThemeCodes({
@@ -5736,7 +5737,8 @@ export async function sendEmote(
               threadRelationParams(roomId, thread.rootEventId),
           )
         : content;
-    await matrixClient.sendMessage(roomId, finalContent as never);
+    const res = await matrixClient.sendMessage(roomId, finalContent as never);
+    return res.event_id;
 }
 
 /** Forward a message or sticker as a fresh event in another joined room. */
@@ -9157,6 +9159,7 @@ export async function sendEdit(
         ) as never,
     );
     const editId = res.event_id;
+    void updateInvitePreview(roomId, eventId, newText);
     // In "latest" and "hidden" modes an earlier version must not outlive this
     // one. The sweep is background work; redactEditsOf logs its own failures.
     if (settingsState.editHistoryMode !== "full")
@@ -12149,6 +12152,9 @@ export async function deleteMessage(
         }
         throw err;
     }
+    const deleted = matrixClient?.getRoom(roomId)?.findEventById(eventId);
+    if (!deleted || deleted.getSender() === matrixClient?.getUserId())
+        void updateInvitePreview(roomId, eventId, null);
     await redactEditsOf(roomId, eventId);
 }
 

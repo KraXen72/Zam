@@ -642,7 +642,7 @@ export async function sendFile(
     // content here at send time. A GIF video is always faststarted: a fresh
     // upload is made with it forced when the faststart setting is off.
     playAsGif?: boolean,
-): Promise<void> {
+): Promise<string> {
     // Captured synchronously, before prepareMediaUpload's own capture, so both
     // name the same client generation.
     const owner = captureClient();
@@ -671,7 +671,7 @@ export async function sendFile(
         ? transformContent(finalContent)
         : finalContent;
     if (beforeSend) await beforeSend();
-    await postMediaEvent(owner, roomId, outgoing, signal);
+    return postMediaEvent(owner, roomId, outgoing, signal);
 }
 
 /**
@@ -699,7 +699,7 @@ export async function sendGallery(
     prepared?: (PreparedMedia | null | undefined)[],
     // Cancels the send, as for sendFile.
     signal?: AbortSignal,
-): Promise<void> {
+): Promise<string> {
     const owner = captureClient();
     const contents = await Promise.all(
         files.map((file, index) => {
@@ -731,14 +731,14 @@ export async function sendGallery(
         ? transformContent(finalContent)
         : finalContent;
     if (beforeSend) await beforeSend();
-    await postMediaEvent(owner, roomId, outgoing, signal);
+    return postMediaEvent(owner, roomId, outgoing, signal);
 }
 
 /**
  * Send a file whose media is already on the server (a favourite starred from an
  * earlier message) by pointing a new `m.image` (or, for a video, `m.video`)
  * event at it, with no upload.
- * Resolves false, having sent nothing, when that can't be done safely: the
+ * Resolves with the event id, or false, having sent nothing, when that can't be done safely: the
  * key of encrypted media sits in the event itself, so it may only go into an
  * encrypted room. The caller then uploads the bytes instead.
  */
@@ -754,7 +754,7 @@ export async function sendExistingMedia(
     beforeSend?: () => Promise<void>,
     signal?: AbortSignal,
     playAsGif?: boolean,
-): Promise<boolean> {
+): Promise<string | false> {
     const owner = captureClient();
     const attached: UploadedAttachment | null = media.file
         ? { file: media.file }
@@ -788,8 +788,7 @@ export async function sendExistingMedia(
         ? transformContent(finalContent)
         : finalContent;
     if (beforeSend) await beforeSend();
-    await postMediaEvent(owner, roomId, outgoing, signal);
-    return true;
+    return postMediaEvent(owner, roomId, outgoing, signal);
 }
 
 /**
@@ -856,14 +855,15 @@ export function leftFailedEcho(err: unknown): boolean {
  * before the post, or while its local echo is queued or encrypting (the echo
  * is cancelled, which removes it). Once the request is on the wire the server
  * may still take it; the caller stops waiting either way, and the echo then
- * settles as sent, or as failed with its own Retry/Delete.
+ * settles as sent, or as failed with its own Retry/Delete. Resolves with the
+ * event id.
  */
 async function postMediaEvent(
     owner: ClientOwnership<MatrixClient>,
     roomId: string,
     content: Record<string, unknown>,
     signal?: AbortSignal,
-): Promise<void> {
+): Promise<string> {
     throwIfAborted(signal);
     const client = ownedClientOrThrow(owner);
     // Our own txn id names the local echo (`~roomId:txnId`, as the SDK builds
@@ -886,11 +886,8 @@ async function postMediaEvent(
             failedEchoErrors.add(err);
         throw err;
     });
-    if (!signal) {
-        await sent;
-        return;
-    }
-    await new Promise<void>((resolve, reject) => {
+    if (!signal) return sent;
+    return new Promise<string>((resolve, reject) => {
         const onAbort = () => {
             const pending = echo();
             if (pending && RECALLABLE_ECHO.has(pending.status ?? "")) {
@@ -904,9 +901,9 @@ async function postMediaEvent(
         };
         signal.addEventListener("abort", onAbort, { once: true });
         sent.then(
-            () => {
+            (eventId) => {
                 signal.removeEventListener("abort", onAbort);
-                resolve();
+                resolve(eventId);
             },
             (err) => {
                 signal.removeEventListener("abort", onAbort);

@@ -59,6 +59,9 @@ let counter = 0;
 // send in flight per room and preserves FIFO order.
 const flushing = new Set<string>();
 
+/** queueMessage's `onSent`, by item id, until sent or removed. */
+const sentCallbacks = new Map<string, (eventId: string) => void>();
+
 /** Apply a reducer result and bump the reactivity tick. */
 function commit(next: OutboxState): void {
     state.s = next;
@@ -72,8 +75,11 @@ function commit(next: OutboxState): void {
 export function queueMessage(
     roomId: string,
     content: Record<string, unknown>,
+    /** Called with the event id once the message is really sent. */
+    onSent?: (eventId: string) => void,
 ): void {
     const seq = ++counter;
+    if (onSent) sentCallbacks.set(`o${seq}`, onSent);
     commit(enqueue(state.s, { id: `o${seq}`, roomId, content, seq }));
 }
 
@@ -110,10 +116,13 @@ async function flushRoom(roomId: string): Promise<void> {
             // markSending increments attempts; `item` is the pre-send snapshot.
             commit(markSending(state.s, item.id));
             try {
-                await sendOutboxMessage(roomId, {
+                const eventId = await sendOutboxMessage(roomId, {
                     ...item.content,
                 });
                 commit(markSent(state.s, item.id));
+                const onSent = sentCallbacks.get(item.id);
+                sentCallbacks.delete(item.id);
+                onSent?.(eventId);
             } catch (err) {
                 const attempts = item.attempts + 1; // post-markSending value
                 const cls = classifySendError(err);
@@ -164,6 +173,7 @@ export function retryRoomOutbox(roomId: string): void {
 
 /** Drop an item from the outbox without sending it. */
 export function removeOutboxItem(_roomId: string, id: string): void {
+    sentCallbacks.delete(id);
     commit(removeItem(state.s, id));
 }
 
@@ -196,4 +206,5 @@ export function resetOutbox(): void {
     state.tick = 0;
     counter = 0;
     flushing.clear();
+    sentCallbacks.clear();
 }
