@@ -205,7 +205,7 @@
         <button
             onclick={dismissVerificationNudge}
             aria-label={t("profileFooter.dismiss")}
-            class="icon-button text-sm p-1 -m-1"
+            class="icon-button text-sm p-1 -m-1 touch:p-2 touch:-m-2"
         >
             <X size={14} />
         </button>

@@ -3,6 +3,7 @@
     import { roomLabel } from "$lib/utils/roomLabel";
     import { t } from "$lib/i18n";
     import { displayContent } from "$lib/utils/displayContent";
+    import { eventPreviewText } from "$lib/utils/eventPreviewText";
     import type { MatrixEvent } from "matrix-js-sdk";
     import {
         getRoom,
@@ -108,7 +109,10 @@
             eventId: e.getId() ?? "",
             ts: n.ts,
             sender: e.getSender() ?? "",
-            body: typeof content?.body === "string" ? content.body : "",
+            body:
+                typeof content?.body === "string"
+                    ? content.body
+                    : (eventPreviewText(e) ?? ""),
             read: n.read,
             isInvite:
                 e.getType() === "m.room.member" &&

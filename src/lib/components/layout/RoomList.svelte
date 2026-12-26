@@ -2202,7 +2202,7 @@
                         if (reorderMode) return;
                         setActiveRoom(room.roomId);
                     }}
-                    class="flex-1 flex items-center gap-2 py-1.5 min-w-0 text-start transition-colors"
+                    class="flex-1 flex items-center gap-2 pe-2 py-1.5 min-w-0 text-start transition-colors"
                     class:text-zam-textPrimary={isActive || unread}
                     class:text-zam-textSecondary={!isActive && !unread}
                     class:hover:text-zam-textPrimary={!isActive}

@@ -2,7 +2,6 @@ import { cubicIn, cubicOut } from "svelte/easing";
 import type { TransitionConfig } from "svelte/transition";
 import { motionOK } from "$lib/utils/motionPreference";
 
-/** `.page-below` in app.css moves the page underneath with the same timing. */
 export const PAGE_SLIDE_MS = 280;
 
 /** The horizontal travel, in percent, of a page that is `hidden` (0..1) of the way

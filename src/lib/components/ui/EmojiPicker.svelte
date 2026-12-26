@@ -531,8 +531,7 @@
          emoji load and while searching too, so the grid never moves. -->
     <div
         bind:this={grid.tabBarElement}
-        class="flex items-center gap-0.5 h-9 px-2 pb-1 flex-shrink-0 overflow-x-auto"
-        style="scrollbar-width: none;"
+        class="flex items-center gap-0.5 h-9 px-2 pb-1 flex-shrink-0 overflow-x-auto overflow-y-hidden scrollbar-hide"
     >
         {#if !emojiData}
             {#each { length: 9 } as _, i (i)}

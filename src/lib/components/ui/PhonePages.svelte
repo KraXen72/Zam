@@ -37,9 +37,7 @@
     let openedFrom: Element | null = null;
 
     // The covered page is inert, so focus moves to the page on top, and back to
-    // the row that opened it. Both are still off screen at that moment, and
-    // without `preventScroll` the browser scrolls the dialog sideways to them,
-    // on top of the slide.
+    // the row that opened it.
     function rememberFocus() {
         openedFrom = document.activeElement;
     }
@@ -51,11 +49,8 @@
         wasOpen = open;
         untrack(() => {
             void tick().then(() => {
-                const target = open
-                    ? detailElement?.querySelector("button")
-                    : openedFrom;
-                if (target instanceof HTMLElement)
-                    target.focus({ preventScroll: true });
+                if (open) detailElement?.querySelector("button")?.focus();
+                else if (openedFrom instanceof HTMLElement) openedFrom.focus();
             });
         });
     });

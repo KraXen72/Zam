@@ -399,8 +399,7 @@
         <!-- Tab bar. Stays while searching, so the grid does not move. -->
         <div
             bind:this={grid.tabBarElement}
-            class="flex items-center gap-0.5 h-9 px-2 pb-1 flex-shrink-0 overflow-x-auto"
-            style="scrollbar-width: none;"
+            class="flex items-center gap-0.5 h-9 px-2 pb-1 flex-shrink-0 overflow-x-auto overflow-y-hidden scrollbar-hide"
         >
             {#each stickerPacks as pack (pack.id)}
                 <button

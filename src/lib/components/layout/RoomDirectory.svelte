@@ -238,10 +238,12 @@
                             {/if}
                         </div>
                         <p class="text-xs text-zam-textMuted truncate">
-                            {#if entry.alias}{entry.alias} ·
-                            {/if}{t("common.memberCount", {
-                                count: entry.memberCount,
-                            })}
+                            {#if entry.alias}{entry.alias}{" · "}{/if}{t(
+                                "common.memberCount",
+                                {
+                                    count: entry.memberCount,
+                                },
+                            )}
                             {#if entry.topic}
                                 · {entry.topic}{/if}
                         </p>
