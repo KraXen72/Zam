@@ -1,7 +1,6 @@
 <script lang="ts">
     import { tick, untrack, type Snippet } from "svelte";
     import PageHeader from "$lib/components/ui/PageHeader.svelte";
-    import { pageSlide } from "$lib/utils/pageTransition";
 
     interface Props {
         /** Id for the visible title, which names the surrounding dialog. */
@@ -57,14 +56,12 @@
     });
 </script>
 
-<!-- Two full pages on phones: the second one slides in over the first. -->
+<!-- Two full pages on phones: the second one covers the first. -->
 <!-- svelte-ignore a11y_no_static_element_interactions -->
 <div
     inert={detailOpen}
     onclickcapture={rememberFocus}
-    class="flex-1 min-h-0 flex flex-col page-below {detailOpen
-        ? 'page-below-covered'
-        : ''}"
+    class="flex-1 min-h-0 flex flex-col"
 >
     <PageHeader
         {title}
@@ -77,7 +74,6 @@
 {#if detailTitle !== null}
     <div
         bind:this={detailElement}
-        transition:pageSlide
         class="absolute inset-0 flex flex-col bg-zam-backgroundSecondary pt-safe pb-safe"
     >
         <PageHeader

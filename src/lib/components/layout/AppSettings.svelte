@@ -20,8 +20,6 @@
     import KeybindSettings from "$lib/components/settings/KeybindSettings.svelte";
     import PluginsSettings from "$lib/components/settings/PluginsSettings.svelte";
     import { focusTrap } from "$lib/actions/focusTrap";
-    import { fade } from "svelte/transition";
-    import { motionOK } from "$lib/utils/motionPreference";
     import { tick, untrack } from "svelte";
     import { pluginRegistry } from "$lib/stores/plugins.svelte";
     import { pluginMount } from "$lib/plugins/pluginMount";
@@ -398,10 +396,7 @@
                         class="flex-1 overflow-y-auto p-6 min-w-0"
                     >
                         {#key view.tab}
-                            <div
-                                in:fade={{ duration: motionOK() ? 120 : 0 }}
-                                class="min-w-0"
-                            >
+                            <div class="min-w-0">
                                 {@render panel(view.tab)}
                             </div>
                         {/key}

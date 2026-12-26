@@ -778,22 +778,6 @@ details[open] > summary > .disclosure-arrow {
         padding: 4px 12px;
     }
 
-    /* The page under one that slides in moves a quarter as far, and dims. */
-    .page-below {
-        transition:
-            transform 200ms cubic-bezier(0.2, 0, 0, 1),
-            filter 200ms;
-    }
-
-    .page-below-covered {
-        transform: translateX(-25%);
-        filter: brightness(0.6);
-    }
-
-    .page-below-covered:dir(rtl) {
-        transform: translateX(25%);
-    }
-
     /* Grouped rows: 2px apart, large corners outside the group and small ones
        inside. A row keeps its corners whatever its state. */
     .row-group {
