@@ -529,9 +529,7 @@
 
 <div class="space-y-6">
     <section>
-        <p
-            class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide mb-2"
-        >
+        <p class="section-heading mb-2">
             {t("debugSettings.clientLogs")}
         </p>
         <div class="setting-row flex-wrap">
@@ -570,9 +568,7 @@
     </section>
 
     <section>
-        <p
-            class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide mb-2"
-        >
+        <p class="section-heading mb-2">
             {t("debugSettings.startupTiming")}
         </p>
         <div class="setting-row flex-wrap">
@@ -609,9 +605,7 @@
     </section>
 
     <section>
-        <p
-            class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide mb-2"
-        >
+        <p class="section-heading mb-2">
             {t("debugSettings.developer")}
         </p>
         <SettingRow
@@ -748,9 +742,7 @@
     </section>
 
     <section>
-        <p
-            class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide mb-2"
-        >
+        <p class="section-heading mb-2">
             {t("debugSettings.voiceProcessing")}
         </p>
         <SettingRow
@@ -810,9 +802,7 @@
     </section>
 
     <section>
-        <p
-            class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide mb-2"
-        >
+        <p class="section-heading mb-2">
             {t("debugSettings.syncStatus")}
         </p>
         <SettingRow
@@ -840,9 +830,7 @@
             </div>
         {/each}
         <div class="mt-3 flex items-center gap-2">
-            <p
-                class="flex-1 text-xs font-semibold text-zam-textMuted uppercase tracking-wide"
-            >
+            <p class="section-heading flex-1">
                 {t("debugSettings.syncLog")}
             </p>
             <button
@@ -872,9 +860,7 @@
 
     <section>
         <div class="mb-2 flex items-center gap-2">
-            <p
-                class="flex-1 text-xs font-semibold text-zam-textMuted uppercase tracking-wide"
-            >
+            <p class="section-heading flex-1">
                 {t("debugSettings.indexSync")}
             </p>
             <button
@@ -914,9 +900,7 @@
 
     <section>
         <div class="mb-2 flex items-center gap-2">
-            <p
-                class="flex-1 text-xs font-semibold text-zam-textMuted uppercase tracking-wide"
-            >
+            <p class="section-heading flex-1">
                 {t("debugSettings.searchIndex")}
             </p>
             {#if buildState.status === "running"}
@@ -1012,9 +996,7 @@
         {#if prefetchOn}
             <div class="mt-4 border-t border-zam-divider pt-3">
                 <div class="mb-1 flex items-center gap-2">
-                    <p
-                        class="flex-1 text-xs font-semibold text-zam-textMuted uppercase tracking-wide"
-                    >
+                    <p class="section-heading flex-1">
                         {t("debugSettings.prefetchTitle")}
                     </p>
                     <button
@@ -1057,9 +1039,7 @@
     <!-- Plugin debug tools (zam.ui.addDebugSection). -->
     {#each (void pluginRegistry.tick, pluginRegistry.debugSections) as entry (entry.entryId)}
         <section>
-            <p
-                class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide mb-2"
-            >
+            <p class="section-heading mb-2">
                 {String(entry.value.title)}
             </p>
             <div
@@ -1070,9 +1050,7 @@
     {/each}
 
     <section>
-        <p
-            class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide mb-2"
-        >
+        <p class="section-heading mb-2">
             {t("debugSettings.pushStatus")}
         </p>
         {#each rows as [label, value]}
@@ -1102,9 +1080,7 @@
 
     {#if pushers !== null || pushersError}
         <section class="space-y-2">
-            <p
-                class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide"
-            >
+            <p class="section-heading">
                 {t("debugSettings.homeserverPushers")}
             </p>
             {#if pushersError}
@@ -1193,9 +1169,7 @@
 
     {#if gateway}
         <section>
-            <p
-                class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide mb-2"
-            >
+            <p class="section-heading mb-2">
                 {t("debugSettings.gatewaySygnalFirebase")}
             </p>
             <p
@@ -1259,9 +1233,7 @@
 
     {#if rules}
         <section>
-            <p
-                class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide mb-2"
-            >
+            <p class="section-heading mb-2">
                 {t("debugSettings.notificationRulesServer")}
             </p>
             <div class="flex justify-between gap-3 text-xs font-mono">

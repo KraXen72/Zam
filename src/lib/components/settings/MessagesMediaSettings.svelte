@@ -533,9 +533,7 @@
 
 <div class="space-y-6">
     <section data-setting-anchor="cust-messages">
-        <p
-            class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide mb-3"
-        >
+        <p class="section-heading mb-3">
             {t("messagesMediaSettings.messages")}
         </p>
         <SettingRow
@@ -786,9 +784,7 @@
     </section>
 
     <section data-setting-anchor="cust-gifs">
-        <p
-            class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide mb-3"
-        >
+        <p class="section-heading mb-3">
             {t("common.gifs")}
         </p>
         <SettingRow
@@ -959,9 +955,7 @@
     </section>
 
     <section data-setting-anchor="cust-midi">
-        <p
-            class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide mb-3"
-        >
+        <p class="section-heading mb-3">
             {t("midiSoundBank.midi")}
         </p>
         <SettingRow

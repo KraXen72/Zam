@@ -792,9 +792,7 @@
     <div class="space-y-6">
         <!-- Installed -->
         <section>
-            <p
-                class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide mb-3"
-            >
+            <p class="section-heading mb-3">
                 {t("pluginsSettings.installed")}
             </p>
             {#if installedList.length === 0}
@@ -1077,9 +1075,7 @@
 
         <!-- Browse -->
         <section>
-            <p
-                class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide mb-3"
-            >
+            <p class="section-heading mb-3">
                 {t("pluginsSettings.browse")}
             </p>
             {#if installError}
@@ -1412,9 +1408,7 @@
 
         <!-- Local folder (plugin development) -->
         <section>
-            <p
-                class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide mb-3"
-            >
+            <p class="section-heading mb-3">
                 {t("pluginsSettings.localFolder")}
             </p>
             <div class="setting-row setting-row-tall space-y-3">
@@ -1449,9 +1443,7 @@
 
         <!-- Repos -->
         <section>
-            <p
-                class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide mb-3"
-            >
+            <p class="section-heading mb-3">
                 {t("pluginsSettings.repos")}
             </p>
             <div>
@@ -1514,9 +1506,7 @@
 
         <!-- Actions -->
         <section>
-            <p
-                class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide mb-3"
-            >
+            <p class="section-heading mb-3">
                 {t("common.actions")}
             </p>
             <div class="space-y-3">

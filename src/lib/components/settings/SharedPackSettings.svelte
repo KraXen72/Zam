@@ -134,9 +134,7 @@
 
 <div class="space-y-6 mt-6">
     <section class="space-y-2">
-        <p
-            class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide"
-        >
+        <p class="section-heading">
             {t("sharedPackSettings.yourPackDetails")}
         </p>
         <div class="grid gap-2 sm:grid-cols-2">
@@ -204,9 +202,7 @@
     {#if error}<p class="text-sm text-zam-danger">{error}</p>{/if}
 
     <section class="space-y-2">
-        <p
-            class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide"
-        >
+        <p class="section-heading">
             {t("sharedPackSettings.enabledEverywhere")}
         </p>
         <p class="text-xs text-zam-textMuted">
@@ -246,9 +242,7 @@
     </section>
 
     <section class="space-y-2">
-        <p
-            class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide"
-        >
+        <p class="section-heading">
             {t("sharedPackSettings.availableInYourRooms")}
         </p>
         <input

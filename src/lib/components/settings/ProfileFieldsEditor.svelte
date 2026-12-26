@@ -349,9 +349,7 @@
 
 {#if extProfile}
     <section class="space-y-4">
-        <p
-            class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide"
-        >
+        <p class="section-heading">
             {t("profileFieldsEditor.moreAboutYou")}
         </p>
 

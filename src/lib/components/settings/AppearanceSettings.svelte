@@ -67,9 +67,7 @@
 
 <div class="space-y-6">
     <section data-setting-anchor="appearance-language">
-        <p
-            class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide mb-3"
-        >
+        <p class="section-heading mb-3">
             {t("appearanceSettings.language")}
         </p>
         <SettingRow
@@ -95,9 +93,7 @@
         </SettingRow>
     </section>
     <section data-setting-anchor="appearance-layout">
-        <p
-            class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide mb-3"
-        >
+        <p class="section-heading mb-3">
             {t("appearanceSettings.layout")}
         </p>
         <SettingRow
@@ -204,9 +200,7 @@
     <ThemeColorEditor />
 
     <section data-setting-anchor="cust-timestamps">
-        <p
-            class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide mb-3"
-        >
+        <p class="section-heading mb-3">
             {t("appearanceSettings.timestamps")}
         </p>
 

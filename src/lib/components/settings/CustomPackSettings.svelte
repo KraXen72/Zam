@@ -218,9 +218,7 @@
 
 <div class="space-y-4">
     <section class="space-y-2">
-        <h3
-            class="block text-xs font-semibold text-zam-textMuted uppercase tracking-wide"
-        >
+        <h3 class="section-heading block">
             {t("customPackSettings.add", { singular })}
         </h3>
         <PackUploadForm

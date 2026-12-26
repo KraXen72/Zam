@@ -472,9 +472,7 @@
 <div class="space-y-4">
     {#if canAdd}
         <section class="space-y-2">
-            <h3
-                class="block text-xs font-semibold text-zam-textMuted uppercase tracking-wide"
-            >
+            <h3 class="section-heading block">
                 {t("soundboard.add")}
             </h3>
             <p class="text-xs text-zam-textMuted">
@@ -528,9 +526,7 @@
                 {/snippet}
                 {#snippet extra()}
                     <div class="flex items-center gap-2">
-                        <span
-                            class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide"
-                        >
+                        <span class="section-heading">
                             {t("soundboard.emoji")}
                         </span>
                         <button

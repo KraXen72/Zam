@@ -215,9 +215,7 @@
 
     {#each groups as g (g.category)}
         <section data-setting-anchor="keybinds-{g.category}">
-            <p
-                class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide mb-2"
-            >
+            <p class="section-heading mb-2">
                 {keybindCategoryLabel(g.category)}
             </p>
             {#if g.category === "voice" && globalHotkeysState.status}

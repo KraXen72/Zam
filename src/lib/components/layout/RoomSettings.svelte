@@ -1836,9 +1836,7 @@
         <div class="space-y-5">
             <!-- Avatar -->
             <div>
-                <p
-                    class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide mb-2"
-                >
+                <p class="section-heading mb-2">
                     {t("roomSettings.roomAvatar")}
                 </p>
                 <div class="flex items-center gap-4">
@@ -1882,7 +1880,7 @@
             <div>
                 <label
                     for="room-settings-name"
-                    class="block text-xs font-semibold text-zam-textMuted uppercase tracking-wide mb-1.5"
+                    class="section-heading block mb-1.5"
                     >{t("roomSettings.roomName")}</label
                 >
                 <input
@@ -1898,7 +1896,7 @@
             <div>
                 <label
                     for="room-settings-topic"
-                    class="block text-xs font-semibold text-zam-textMuted uppercase tracking-wide mb-1.5"
+                    class="section-heading block mb-1.5"
                     >{t("common.topic")}</label
                 >
                 <textarea
@@ -1930,17 +1928,13 @@
             <div
                 class="pt-4 mt-2 border-t border-zam-backgroundTertiary space-y-3"
             >
-                <p
-                    class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide"
-                >
+                <p class="section-heading">
                     {t("roomSettings.advanced")}
                 </p>
 
                 <!-- Room / Space ID (read-only, copyable) -->
                 <div>
-                    <p
-                        class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide mb-1.5"
-                    >
+                    <p class="section-heading mb-1.5">
                         {isSpace
                             ? t("roomSettings.spaceId")
                             : t("roomSettings.roomId")}
@@ -2064,9 +2058,7 @@
         {:else}
             <div class="space-y-5">
                 <div>
-                    <p
-                        class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide mb-2"
-                    >
+                    <p class="section-heading mb-2">
                         {t("roomSettings.whoCanJoin")}
                     </p>
                     <ChoiceList
@@ -2107,9 +2099,7 @@
                 </div>
 
                 <div>
-                    <p
-                        class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide mb-2"
-                    >
+                    <p class="section-heading mb-2">
                         {t("roomSettings.messageHistory")}
                     </p>
                     <ChoiceList
@@ -2134,9 +2124,7 @@
                 </div>
 
                 <div>
-                    <p
-                        class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide mb-2"
-                    >
+                    <p class="section-heading mb-2">
                         {t("roomSettings.guestAccess")}
                     </p>
                     <SettingRow
@@ -2157,9 +2145,7 @@
                 </div>
 
                 <div>
-                    <p
-                        class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide mb-2"
-                    >
+                    <p class="section-heading mb-2">
                         {t("roomSettings.discoverability")}
                     </p>
                     <SettingRow title={directoryLabel}
@@ -2184,9 +2170,7 @@
                 </div>
 
                 <div>
-                    <p
-                        class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide mb-2"
-                    >
+                    <p class="section-heading mb-2">
                         {t("roomSettings.addresses")}
                     </p>
                     <p class="text-xs text-zam-textMuted mb-2">
@@ -2337,9 +2321,7 @@
                 {/if}
 
                 <div>
-                    <p
-                        class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide mb-2"
-                    >
+                    <p class="section-heading mb-2">
                         {t("roomSettings.serverAccessControl")}
                     </p>
                     <p class="text-xs text-zam-textMuted mb-3">
@@ -2357,9 +2339,7 @@
                         </p>
                     {/if}
 
-                    <label
-                        for="acl-allow"
-                        class="block text-xs font-semibold text-zam-textMuted uppercase tracking-wide mb-1"
+                    <label for="acl-allow" class="section-heading block mb-1"
                         >{t("roomSettings.allowedServersOnePerLine")}</label
                     >
                     <textarea
@@ -2373,7 +2353,7 @@
 
                     <label
                         for="acl-deny"
-                        class="block text-xs font-semibold text-zam-textMuted uppercase tracking-wide mb-1 mt-3"
+                        class="section-heading block mb-1 mt-3"
                         >{t("roomSettings.deniedServersOnePerLine")}</label
                     >
                     <textarea
@@ -2432,9 +2412,7 @@
                 </div>
 
                 <div>
-                    <p
-                        class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide mb-2"
-                    >
+                    <p class="section-heading mb-2">
                         {t("roomSettings.policyServer")}
                     </p>
                     <p class="text-sm text-zam-textPrimary">
@@ -2455,9 +2433,7 @@
     {:else if activeTab === "notifications"}
         <div class="space-y-5">
             <div>
-                <p
-                    class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide mb-2"
-                >
+                <p class="section-heading mb-2">
                     {t("common.notifications")}
                 </p>
                 <p class="text-xs text-zam-textMuted mb-3">
@@ -2478,9 +2454,7 @@
                 />
             </div>
             <div>
-                <p
-                    class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide mb-2"
-                >
+                <p class="section-heading mb-2">
                     {t("roomSettings.readReceipts")}
                 </p>
                 <p class="text-xs text-zam-textMuted mb-3">
@@ -2497,9 +2471,7 @@
                 />
             </div>
             <div>
-                <p
-                    class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide mb-2"
-                >
+                <p class="section-heading mb-2">
                     {t("roomSettings.mediaPreviews")}
                 </p>
                 <Select
@@ -2526,9 +2498,7 @@
     {:else if activeTab === "security"}
         <div class="space-y-5">
             <div>
-                <p
-                    class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide mb-2"
-                >
+                <p class="section-heading mb-2">
                     {t("roomSettings.encryption")}
                 </p>
                 <span
@@ -2550,9 +2520,7 @@
 
             {#if encrypted}
                 <div>
-                    <p
-                        class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide mb-2"
-                    >
+                    <p class="section-heading mb-2">
                         {t("roomSettings.roomKey")}
                     </p>
                     <p class="text-xs text-zam-textMuted mb-2">
@@ -2596,7 +2564,7 @@
                     <div class="space-y-2">
                         <label
                             for="room-settings-enc-confirm"
-                            class="block text-xs font-semibold text-zam-textMuted uppercase tracking-wide"
+                            class="section-heading block"
                             >{t("roomSettings.typeToConfirm", {
                                 ENABLE_ENCRYPTION_CONFIRM_PHRASE,
                             })}</label
@@ -2721,9 +2689,7 @@
                 {#each permGroups as { group, entries } (group)}
                     {#if entries.length > 0}
                         <div class="space-y-3">
-                            <h4
-                                class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide"
-                            >
+                            <h4 class="section-heading">
                                 {t(PERM_GROUP_LABEL_KEYS[group] as any)}
                             </h4>
                             <div class={permissionListClass}>
@@ -2856,9 +2822,7 @@
                 {/each}
 
                 <div class="space-y-3">
-                    <h4
-                        class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide"
-                    >
+                    <h4 class="section-heading">
                         {t("roomSettings.perm.groupModeration")}
                     </h4>
                     <div class={permissionListClass}>
@@ -2904,9 +2868,7 @@
                 </div>
 
                 <div class="space-y-3">
-                    <h4
-                        class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide"
-                    >
+                    <h4 class="section-heading">
                         {t("roomSettings.perm.groupDefaults")}
                     </h4>
                     <div class={permissionListClass}>
@@ -2926,9 +2888,7 @@
                 </div>
 
                 <div class="space-y-3">
-                    <h4
-                        class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide"
-                    >
+                    <h4 class="section-heading">
                         {t("roomSettings.perm.groupCustom")}
                     </h4>
                     <p class="text-xs text-zam-textMuted">
@@ -3038,9 +2998,7 @@
         <!-- ── Role tags (MSC3949) ─────────────────────────────── -->
         <div class="space-y-3 mt-6 pt-6 border-t border-zam-divider">
             <div class="space-y-1">
-                <h4
-                    class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide"
-                >
+                <h4 class="section-heading">
                     {t("roomSettings.roleTags")}
                 </h4>
                 <p class="text-xs text-zam-textMuted">
@@ -3316,9 +3274,7 @@
 
                 {#if canModerateKnocks && knockingMembers.length > 0}
                     <div>
-                        <p
-                            class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide"
-                        >
+                        <p class="section-heading">
                             {t("roomSettings.pendingJoinRequests", {
                                 length: knockingMembers.length,
                             })}

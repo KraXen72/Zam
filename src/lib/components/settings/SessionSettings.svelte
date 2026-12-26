@@ -413,8 +413,7 @@
 <div class="space-y-6">
     <section class="rounded bg-zam-raised px-4 py-3 space-y-1.5">
         <div class="flex items-center gap-2">
-            <span
-                class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide"
+            <span class="section-heading"
                 >{t("sessionSettings.encryption")}</span
             >
             <span
@@ -503,9 +502,7 @@
         </p>
     {/if}
     <section>
-        <p
-            class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide mb-3"
-        >
+        <p class="section-heading mb-3">
             {t("sessionSettings.otherSessions", {
                 value: loaded ? `(${others.length})` : "",
             })}

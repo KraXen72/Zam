@@ -544,9 +544,7 @@
 
 <div class="space-y-6">
     <section>
-        <p
-            class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide mb-3"
-        >
+        <p class="section-heading mb-3">
             {t("voiceAudioSettings.inputDevice")}
         </p>
         <SettingRow title={t("voiceAudioSettings.device")}>
@@ -618,9 +616,7 @@
     </section>
 
     <section>
-        <p
-            class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide mb-3"
-        >
+        <p class="section-heading mb-3">
             {t("voiceAudioSettings.outputDevice")}
         </p>
         <SettingRow
@@ -747,9 +743,7 @@
     </section>
 
     <section>
-        <p
-            class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide mb-3"
-        >
+        <p class="section-heading mb-3">
             {t("voiceAudioSettings.voiceProcessing")}
         </p>
         <SettingRow
@@ -911,9 +905,7 @@
     </section>
 
     <section>
-        <p
-            class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide mb-3"
-        >
+        <p class="section-heading mb-3">
             {t("voiceAudioSettings.camera")}
         </p>
         <SettingRow title={t("voiceAudioSettings.device")}>
@@ -1058,9 +1050,7 @@
     </section>
 
     <section>
-        <p
-            class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide mb-3"
-        >
+        <p class="section-heading mb-3">
             {t("voiceAudioSettings.callSounds")}
         </p>
         <SettingRow title={t("voiceAudioSettings.playCallSounds")}>
@@ -1129,9 +1119,7 @@
     </section>
 
     <section>
-        <p
-            class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide mb-3"
-        >
+        <p class="section-heading mb-3">
             {t("voiceAudioSettings.ringing")}
         </p>
         <SettingRow

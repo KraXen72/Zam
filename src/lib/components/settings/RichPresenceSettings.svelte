@@ -247,9 +247,7 @@
 
 <div class="space-y-8">
     <section data-setting-anchor="cust-rich-presence-widgets">
-        <p
-            class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide mb-3"
-        >
+        <p class="section-heading mb-3">
             {t("richPresence.widgetsTitle")}
         </p>
         <SettingRow
@@ -266,9 +264,7 @@
 
     {#if desktop || hasClientApps}
         <section data-setting-anchor="cust-rich-presence">
-            <p
-                class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide mb-3"
-            >
+            <p class="section-heading mb-3">
                 {t("richPresence.heading")}
             </p>
             {#if !desktop && richPresenceState.error}

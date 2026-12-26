@@ -518,9 +518,7 @@
 
 <section>
     <div class="mb-2 flex items-center gap-2">
-        <p
-            class="flex-1 text-xs font-semibold text-zam-textMuted uppercase tracking-wide"
-        >
+        <p class="section-heading flex-1">
             {t("gpuDebug.title")}
         </p>
         <button
@@ -802,9 +800,7 @@
             {t("common.loading")}
         </p>
     {:else}
-        <p
-            class="mt-3 mb-1 text-xs font-semibold text-zam-textMuted uppercase tracking-wide"
-        >
+        <p class="section-heading mt-3 mb-1">
             {t("gpuDebug.videoDecoding")}
         </p>
         {#each decode as [name, d]}
@@ -824,9 +820,7 @@
         {/each}
 
         {#if encode.length}
-            <p
-                class="mt-3 mb-1 text-xs font-semibold text-zam-textMuted uppercase tracking-wide"
-            >
+            <p class="section-heading mt-3 mb-1">
                 {t("gpuDebug.videoEncoding")}
             </p>
             {#each encode as [name, d]}
@@ -877,9 +871,7 @@
         {/if}
 
         {#if report}
-            <p
-                class="mt-3 mb-1 text-xs font-semibold text-zam-textMuted uppercase tracking-wide"
-            >
+            <p class="section-heading mt-3 mb-1">
                 {t("gpuDebug.featureStatus")}
             </p>
             {#each Object.entries(report.featureStatus) as [feature, status]}
@@ -898,8 +890,7 @@
             {/each}
 
             <details class="mt-3">
-                <summary
-                    class=" text-xs font-semibold text-zam-textMuted uppercase tracking-wide"
+                <summary class="section-heading"
                     ><DisclosureArrow />{t("gpuDebug.details")}</summary
                 >
                 <pre

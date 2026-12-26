@@ -822,6 +822,12 @@ details[open] > summary > .disclosure-arrow {
         padding: 4px 12px;
     }
 
+    /* The small capitals above a group of settings. Margins and layout come from
+       utilities. */
+    .section-heading {
+        @apply text-xs font-semibold uppercase tracking-wide text-zam-textMuted;
+    }
+
     /* A page that slides in over another one, see pageSlide. */
     .page-above {
         box-shadow: 0 0 20px rgb(0 0 0 / 0.5);

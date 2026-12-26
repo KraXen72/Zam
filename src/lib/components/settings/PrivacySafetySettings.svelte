@@ -149,9 +149,7 @@
 
 <div class="space-y-6">
     <section data-setting-anchor="notif-privacy">
-        <p
-            class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide mb-2"
-        >
+        <p class="section-heading mb-2">
             {t("privacySafetySettings.privacy")}
         </p>
         <SettingRow
@@ -273,9 +271,7 @@
     </section>
 
     <section data-setting-anchor="edit-history">
-        <p
-            class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide mb-2"
-        >
+        <p class="section-heading mb-2">
             {t("privacySafetySettings.editHistory")}
         </p>
         <ChoiceList
@@ -301,23 +297,17 @@
         </SettingRow>
     </section>
 
-    <h3
-        class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide"
-    >
+    <h3 class="section-heading">
         {t("ignoredUsers.title")}
     </h3>
     <IgnoredUsersSettings />
 
-    <h3
-        class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide"
-    >
+    <h3 class="section-heading">
         {t("privacySafetySettings.blockedUsers")}
     </h3>
     <BlockedUsersSettings />
 
-    <h3
-        class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide"
-    >
+    <h3 class="section-heading">
         {t("privacySafetySettings.hiddenStickerSenders")}
     </h3>
     <HiddenStickerSendersSettings />

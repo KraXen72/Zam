@@ -692,17 +692,13 @@
         </SettingRow>
     </section>
 
-    <h3
-        class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide mb-2"
-    >
+    <h3 class="section-heading mb-2">
         {t("notificationSettings.thisDevice")}
     </h3>
 
     {#if !iosNative && permission !== "granted"}
         <section data-setting-anchor="notif-system">
-            <p
-                class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide mb-2"
-            >
+            <p class="section-heading mb-2">
                 {t("notificationSettings.systemPermission")}
             </p>
             <SettingRow title={t("notificationSettings.pushNotifications")}>
@@ -744,9 +740,7 @@
 
     {#if pushServiceSupported && upStatus}
         <section data-setting-anchor="notif-push-service">
-            <p
-                class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide mb-2"
-            >
+            <p class="section-heading mb-2">
                 {t("notificationSettings.pushService")}
             </p>
             <SettingRow
@@ -802,9 +796,7 @@
 
     {#if iosNative}
         <section data-setting-anchor="notif-ios-push">
-            <p
-                class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide mb-2"
-            >
+            <p class="section-heading mb-2">
                 {t("notificationSettings.iosPushTitle")}
             </p>
             <SettingRow title={t("notificationSettings.iosPushModeLabel")}>
@@ -1039,9 +1031,7 @@
     {/if}
 
     <section data-setting-anchor="notif-sound">
-        <p
-            class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide mb-2"
-        >
+        <p class="section-heading mb-2">
             {t("notificationSettings.sound")}
         </p>
         <SettingRow
@@ -1058,9 +1048,7 @@
 
     {#if !nativeApp}
         <section data-setting-anchor="notif-desktop">
-            <p
-                class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide mb-2"
-            >
+            <p class="section-heading mb-2">
                 {taskbarFlash
                     ? t("notificationSettings.desktopAlerts")
                     : t("notificationSettings.popUps")}
@@ -1089,9 +1077,7 @@
     {/if}
 
     <section data-setting-anchor="notif-devices">
-        <p
-            class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide mb-2"
-        >
+        <p class="section-heading mb-2">
             {t("notificationSettings.multipleDevices")}
         </p>
         <SettingRow
@@ -1184,16 +1170,12 @@
         {/if}
     </section>
 
-    <h3
-        class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide mb-2"
-    >
+    <h3 class="section-heading mb-2">
         {t("notificationSettings.rules")}
     </h3>
 
     <section data-setting-anchor="notif-rules">
-        <p
-            class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide mb-1"
-        >
+        <p class="section-heading mb-1">
             {t("notificationSettings.notificationRules")}
         </p>
         <p class="text-xs text-zam-textMuted mb-3">
@@ -1218,9 +1200,7 @@
     </section>
 
     <section data-setting-anchor="notif-keywords">
-        <p
-            class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide mb-1"
-        >
+        <p class="section-heading mb-1">
             {t("notificationSettings.keywordHighlights")}
         </p>
         <p class="text-xs text-zam-textMuted mb-3">

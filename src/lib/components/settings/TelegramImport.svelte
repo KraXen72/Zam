@@ -148,9 +148,7 @@
 </script>
 
 <section class="space-y-2 pt-2 border-t border-zam-backgroundTertiary">
-    <h3
-        class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide"
-    >
+    <h3 class="section-heading">
         {t("telegramImport.title")}
     </h3>
     <label class="block text-xs text-zam-textMuted" for="telegram-import-link"

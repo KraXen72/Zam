@@ -410,9 +410,7 @@
 
 <div class="space-y-6">
     <section>
-        <p
-            class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide mb-2"
-        >
+        <p class="section-heading mb-2">
             {t("aboutSettings.version")}
         </p>
         <div class="setting-row">
@@ -535,9 +533,7 @@
     <WhatsNew />
 
     <section>
-        <p
-            class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide mb-2"
-        >
+        <p class="section-heading mb-2">
             {t("aboutSettings.troubleshooting")}
         </p>
         <SettingRow
@@ -559,8 +555,7 @@
     <!-- Attribution for the bundled sound bank's sources. Collapsed: it's
          for the record, not something anyone needs to see day to day. -->
     <details class="group">
-        <summary
-            class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide select-none hover:text-zam-textPrimary"
+        <summary class="section-heading select-none hover:text-zam-textPrimary"
             ><DisclosureArrow />
             {t("aboutSettings.credits")}
         </summary>

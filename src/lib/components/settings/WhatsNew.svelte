@@ -43,9 +43,7 @@
 </script>
 
 <section>
-    <p
-        class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide mb-2"
-    >
+    <p class="section-heading mb-2">
         {t("whatsNew.whatSNew")}
     </p>
 

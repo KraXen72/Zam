@@ -454,9 +454,7 @@
 </script>
 
 <div>
-    <p
-        class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide mb-3"
-    >
+    <p class="section-heading mb-3">
         {t("themeColorEditor.themeColors")}
     </p>
 
@@ -708,9 +706,7 @@
 
         {#each colorGroups as group (group.title)}
             <div class="mb-4">
-                <p
-                    class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide mb-2"
-                >
+                <p class="section-heading mb-2">
                     {group.title}
                 </p>
                 {#each THEME_TOKENS.filter( (token) => group.keys.includes(token.key) ) as token (token.key)}

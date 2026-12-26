@@ -150,9 +150,7 @@
         </p>
 
         <section>
-            <p
-                class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide mb-3"
-            >
+            <p class="section-heading mb-3">
                 {t("serverSettings.accountMessaging")}
             </p>
             {#each features as feature}
@@ -161,9 +159,7 @@
         </section>
 
         <section>
-            <p
-                class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide mb-3"
-            >
+            <p class="section-heading mb-3">
                 {t("serverSettings.voiceVideoCallingMatrixrtc")}
             </p>
             {#each callingFeatures as feature}
@@ -172,9 +168,7 @@
         </section>
 
         <section>
-            <p
-                class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide mb-3"
-            >
+            <p class="section-heading mb-3">
                 {t("serverSettings.server")}
             </p>
             <SettingRow title={t("serverSettings.latestSpecVersion")}>
@@ -193,9 +187,7 @@
 
         {#if unstableLabels.length > 0}
             <section>
-                <p
-                    class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide mb-3"
-                >
+                <p class="section-heading mb-3">
                     {t("serverSettings.advertisedFeatures", {
                         length: unstableLabels.length,
                     })}

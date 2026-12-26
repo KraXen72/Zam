@@ -331,9 +331,7 @@
 
 <div class="space-y-6">
     <section>
-        <p
-            class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide mb-3"
-        >
+        <p class="section-heading mb-3">
             {t("accountSettings.profile")}
         </p>
         <div class="flex items-center gap-4">
@@ -412,9 +410,7 @@
     />
 
     <section class="space-y-2 text-sm">
-        <p
-            class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide"
-        >
+        <p class="section-heading">
             {t("accountSettings.account")}
         </p>
         <div class="setting-row justify-between text-sm">
@@ -446,9 +442,7 @@
     </section>
 
     <section>
-        <p
-            class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide mb-3"
-        >
+        <p class="section-heading mb-3">
             {t("accountSettings.presence")}
         </p>
         {#if presenceControlsShown(settingsState.presenceUnsupported, settingsState.shareProfilePresence)}
@@ -499,9 +493,7 @@
     </section>
 
     <section>
-        <p
-            class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide mb-3"
-        >
+        <p class="section-heading mb-3">
             {t("accountSettings.password")}
         </p>
         {#if providerManaged}
@@ -580,9 +572,7 @@
     </section>
 
     <section>
-        <p
-            class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide mb-3"
-        >
+        <p class="section-heading mb-3">
             {t("accountSettings.emailPhoneNumbers")}
         </p>
         {#if !securityLoaded}
@@ -622,9 +612,7 @@
          are always there and moves none of them. -->
     {#if canLinkDevice || canShowQr}
         <section class="space-y-3">
-            <h3
-                class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide"
-            >
+            <h3 class="section-heading">
                 {t("qrLogin.loginSectionTitle")}
             </h3>
             <p class="text-sm text-zam-textMuted">

@@ -90,9 +90,7 @@
 
 {#if bridge && info?.supported === false}
     <section data-setting-anchor="cust-network" class="space-y-2">
-        <p
-            class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide"
-        >
+        <p class="section-heading">
             {t("proxySettings.network")}
         </p>
         <p class="text-sm text-zam-textMuted">
@@ -101,9 +99,7 @@
     </section>
 {:else if bridge}
     <section data-setting-anchor="cust-network" class="space-y-4">
-        <p
-            class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide"
-        >
+        <p class="section-heading">
             {t("proxySettings.network")}
         </p>
 
