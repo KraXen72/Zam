@@ -5,9 +5,7 @@
     import type EmojiPickerModule from "./EmojiPicker.svelte";
     import PickerPlaceholder from "./PickerPlaceholder.svelte";
     import { interfaceState } from "$lib/stores/interface.svelte";
-    import { lazyOnce } from "$lib/utils/lazyOnce";
-
-    const loadEmojiPicker = lazyOnce(() => import("./EmojiPicker.svelte"));
+    import { loadEmojiPicker } from "./loadEmojiPicker";
 
     let props: ComponentProps<typeof EmojiPickerModule> = $props();
 </script>

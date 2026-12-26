@@ -154,7 +154,9 @@
     const loadStickerPicker = lazyOnce(
         () => import("$lib/components/ui/StickerPicker.svelte"),
     );
-    import PickerPanel from "$lib/components/messages/PickerPanel.svelte";
+    import PickerPanel, {
+        preloadPickers,
+    } from "$lib/components/messages/PickerPanel.svelte";
     import PickerDock, {
         markPickerSwitch,
     } from "$lib/components/messages/PickerDock.svelte";
@@ -1262,6 +1264,14 @@
             : "p-1.5 rounded",
     );
     let textareaFocusedBeforePicker = false;
+
+    // Load the pickers once the room has settled, so that the first tap on the
+    // emoji button does not wait for them.
+    $effect(() => {
+        if (!interfaceState.isTouchscreen) return;
+        const timer = setTimeout(preloadPickers, 3000);
+        return () => clearTimeout(timer);
+    });
 
     // Track keyboard height on mobile so pickers stay above it
     let keyboardOffset = $state(0);

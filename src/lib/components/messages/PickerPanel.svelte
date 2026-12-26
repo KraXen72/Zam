@@ -1,15 +1,19 @@
 <script lang="ts" module>
+    import { loadEmojiPicker } from "$lib/components/ui/loadEmojiPicker";
     import { lazyOnce } from "$lib/utils/lazyOnce";
-
-    const loadEmoji = lazyOnce(
-        () => import("$lib/components/ui/EmojiPicker.svelte"),
-    );
     const loadSticker = lazyOnce(
         () => import("$lib/components/ui/StickerPicker.svelte"),
     );
     const loadGif = lazyOnce(
         () => import("$lib/components/ui/GifPicker.svelte"),
     );
+
+    /** Load the pickers ahead of the first tap. A failed one is retried when
+     *  it is opened. */
+    export function preloadPickers() {
+        for (const load of [loadEmojiPicker, loadSticker, loadGif])
+            void load().catch(() => {});
+    }
 </script>
 
 <script lang="ts">
@@ -80,11 +84,17 @@
         onTab(next);
     }
 
-    // The tab in view asks for its picker first; the others follow, so changing
-    // tabs does not wait for the network. A failed one is retried when opened.
+    // Rendering a picker blocks the main thread for a moment, and the slide can
+    // only start on a free one. So the panel opens with the placeholder, and the
+    // picker follows once the slide runs, two frames later.
+    let slideStarted = $state(false);
     onMount(() => {
-        for (const load of [loadEmoji, loadSticker, loadGif])
-            void load().catch(() => {});
+        preloadPickers();
+        requestAnimationFrame(() =>
+            requestAnimationFrame(() =>
+                setTimeout(() => (slideStarted = true)),
+            ),
+        );
     });
 </script>
 
@@ -135,8 +145,10 @@
         />
     </div>
 
-    {#if tab === "emoji"}
-        {#await loadEmoji()}
+    {#if !slideStarted}
+        <PickerPlaceholder kind={tab} />
+    {:else if tab === "emoji"}
+        {#await loadEmojiPicker()}
             <PickerPlaceholder kind="emoji" />
         {:then { default: EmojiPicker }}
             <EmojiPicker

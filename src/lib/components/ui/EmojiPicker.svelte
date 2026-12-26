@@ -1,16 +1,3 @@
-<script module lang="ts">
-    import { SvelteSet } from "svelte/reactivity";
-
-    // Custom thumbnails whose full image has loaded (or failed). Until a URL
-    // is in here its 16px placeholder stays behind it. Kept across mounts: the
-    // picker is rebuilt on every open, and a thumbnail the page already has
-    // comes from the memory cache, but its load event still lands a few frames
-    // after the first paint, so a per-mount set flashed every placeholder on
-    // each reopen.
-    const loadedThumbs = new SvelteSet<string>();
-    const LOADED_THUMBS_MAX = 5000;
-</script>
-
 <script lang="ts">
     import { t } from "$lib/i18n";
     import { tick, untrack } from "svelte";
@@ -48,6 +35,7 @@
     } from "$lib/utils/virtualGrid";
     import { isImageHealing } from "$lib/stores/mediaAuth.svelte";
     import { mxcToHttp, pickerThumbUrl } from "$lib/matrix/media";
+    import { settleThumb, thumbLoaded } from "$lib/utils/loadedThumbs.svelte";
     import { EMOJI_THUMB_SIZE } from "$lib/utils/pickerThumbCache";
     import {
         recentEmojiState,
@@ -185,9 +173,15 @@
         if (!interfaceState.isTouchscreen) searchEl?.focus();
     });
 
-    // Scroll the tab bar so the active tab button is visible
+    // Scroll the tab bar so the active tab button is visible. The first one is
+    // visible already, and asking would force a layout while the picker opens.
+    let tabShown = false;
     $effect(() => {
         if (!activeTab || !tabBarEl) return;
+        if (!tabShown) {
+            tabShown = true;
+            return;
+        }
         const btn = tabBarEl.querySelector<HTMLElement>(
             `[data-tabid="${activeTab}"]`,
         );
@@ -225,12 +219,17 @@
         untrack(() => ensurePackSheets("emoji", packs));
     });
 
+    // Custom emoji this picker already shows as an <img>. They stay that way
+    // until it closes: changing to a sprite when the sheet arrives would make
+    // them blink. Read only when the sheets change, so not reactive.
+    const drawnImages = new Set<string>();
+
     /** The pack sprite for a custom emoji. Reading the tick here is what makes
      *  the grid re-draw when a sheet loads; it runs during render, not in an
      *  effect. */
     function emojiSprite(mxc: string) {
         void packSheetsState.tick;
-        return spriteFor("emoji", mxc);
+        return drawnImages.has(mxc) ? null : spriteFor("emoji", mxc);
     }
 
     const ownAvatarUrl = $derived(getOwnAvatarUrl());
@@ -459,7 +458,13 @@
     const GAP = 4; // gap-1, between cells and between rows
     const HEADER_H = 28; // text-xs line (16) + pt-2 (8) + pb-1 (4)
     const SECTION_GAP = 8; // mb-2 under each section's grid
-    const OVERSCAN = 400; // px rendered above and below the viewport
+    // Extra px rendered above and below the viewport. None until the picker has
+    // slid in, which halves the work of opening it.
+    let overscan = $state(0);
+    $effect(() => {
+        const timer = setTimeout(() => (overscan = 400), 300);
+        return () => clearTimeout(timer);
+    });
     const cellSize = $derived(
         gridWidth > 0 ? (gridWidth - GAP * (cols - 1)) / cols : 0,
     );
@@ -523,7 +528,7 @@
         }),
     );
     const visibleRange = $derived(
-        visibleRowRange(layout.rows, scrollTop, viewHeight, OVERSCAN),
+        visibleRowRange(layout.rows, scrollTop, viewHeight, overscan),
     );
     const visibleRows = $derived(
         layout.rows.slice(visibleRange.from, visibleRange.to),
@@ -591,12 +596,6 @@
         recordRecentEmoji({ kind: "unicode", emoji });
         onSelect(emoji, { keepOpen });
         if (!keepOpen) onClose();
-    }
-
-    function settleThumb(url: string) {
-        if (loadedThumbs.has(url)) return;
-        if (loadedThumbs.size >= LOADED_THUMBS_MAX) loadedThumbs.clear();
-        loadedThumbs.add(url);
     }
 
     function pickCustom(emoji: CustomEmoji, shift = false) {
@@ -906,10 +905,6 @@
                                             item.data.mxcUrl,
                                             EMOJI_THUMB_SIZE,
                                         ) ?? item.data.url}
-                                    {@const lqip = pickerThumbUrl(
-                                        item.data.mxcUrl,
-                                        EMOJI_THUMB_SIZE,
-                                    )}
                                     {@const sprite = emojiSprite(
                                         item.data.mxcUrl,
                                     )}
@@ -924,21 +919,16 @@
                                         <span
                                             class="relative block w-full h-full"
                                         >
-                                            {#if !sprite && lqip && !loadedThumbs.has(thumb)}
-                                                <img
-                                                    src={lqip}
-                                                    alt=""
-                                                    aria-hidden="true"
-                                                    class="absolute inset-0 w-full h-full object-cover blur-md scale-110"
-                                                    decoding="async"
-                                                />
-                                            {/if}
                                             <!-- An animated sprite is a poster under the live image. -->
                                             <img
                                                 src={thumb}
                                                 alt={item.data.shortcode}
-                                                onload={() =>
-                                                    settleThumb(thumb)}
+                                                onload={() => {
+                                                    settleThumb(thumb);
+                                                    drawnImages.add(
+                                                        item.data.mxcUrl,
+                                                    );
+                                                }}
                                                 onerror={(e) => {
                                                     // Still being re-fetched with the token: keep the poster, not a broken glyph.
                                                     if (
@@ -949,11 +939,11 @@
                                                         settleThumb(thumb);
                                                 }}
                                                 class="relative w-full h-full object-contain transition-opacity duration-200"
-                                                style={loadedThumbs.has(thumb)
+                                                style={thumbLoaded(thumb)
                                                     ? undefined
                                                     : sprite?.style}
                                                 class:opacity-0={!sprite &&
-                                                    !loadedThumbs.has(thumb)}
+                                                    !thumbLoaded(thumb)}
                                                 decoding="async"
                                             />
                                         </span>

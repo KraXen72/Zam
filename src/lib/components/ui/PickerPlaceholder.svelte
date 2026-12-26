@@ -31,7 +31,7 @@
                 <i class="shape flex-1 rounded"></i>
             </div>
         {:else}
-            <div class="h-9 px-3 pt-1.5 flex gap-3.5">
+            <div class="h-9 px-3.5 pt-1.5 flex gap-3.5">
                 {#each range(categoryCount) as i (i)}
                     <i class="shape w-5 h-5 rounded-full"></i>
                 {/each}

@@ -1,7 +1,6 @@
 <script lang="ts">
     import { t } from "$lib/i18n";
     import { tick, untrack } from "svelte";
-    import { SvelteSet } from "svelte/reactivity";
     import {
         STICKER_ATTACHMENT_EVENT_TYPE,
         canSendEventType,
@@ -37,7 +36,7 @@
     } from "$lib/utils/virtualGrid";
     import { isImageHealing } from "$lib/stores/mediaAuth.svelte";
     import { pickerThumbUrl } from "$lib/matrix/media";
-    import { EMOJI_THUMB_SIZE } from "$lib/utils/pickerThumbCache";
+    import { settleThumb, thumbLoaded } from "$lib/utils/loadedThumbs.svelte";
     import {
         ensurePackSheets,
         sheetImagesOf,
@@ -120,8 +119,15 @@
         if (!interfaceState.isTouchscreen) searchEl?.focus();
     });
 
+    // The first tab is visible already, and asking would force a layout while
+    // the picker opens.
+    let tabShown = false;
     $effect(() => {
         if (!activeTab || !tabBarEl) return;
+        if (!tabShown) {
+            tabShown = true;
+            return;
+        }
         const btn = tabBarEl.querySelector<HTMLElement>(
             `[data-tabid="${activeTab}"]`,
         );
@@ -143,12 +149,17 @@
         untrack(() => ensurePackSheets("sticker", packs));
     });
 
+    // Stickers this picker already shows as an <img>. They stay that way until
+    // it closes: changing to a sprite when the sheet arrives would make them
+    // blink. Read only when the sheets change, so not reactive.
+    const drawnImages = new Set<string>();
+
     /** The pack sprite for a sticker. Reading the tick here is what makes the
      *  grid re-draw when a sheet loads; it runs during render, not in an
      *  effect. */
     function stickerSprite(mxc: string) {
         void packSheetsState.tick;
-        return spriteFor("sticker", mxc);
+        return drawnImages.has(mxc) ? null : spriteFor("sticker", mxc);
     }
 
     const ownAvatarUrl = $derived(getOwnAvatarUrl());
@@ -241,7 +252,13 @@
     const GAP = 4; // gap-1, between cells and between rows
     const HEADER_H = 28; // text-xs line (16) + pt-2 (8) + pb-1 (4)
     const SECTION_GAP = 8; // mb-2 under each pack's grid
-    const OVERSCAN = 400; // px rendered above and below the viewport
+    // Extra px rendered above and below the viewport. None until the picker has
+    // slid in, which halves the work of opening it.
+    let overscan = $state(0);
+    $effect(() => {
+        const timer = setTimeout(() => (overscan = 400), 300);
+        return () => clearTimeout(timer);
+    });
     // Stickers are drawn at most 56px (w-14); 192 covers a 3x screen without
     // fetching every original.
     const STICKER_THUMB_PX = 192;
@@ -278,7 +295,7 @@
         }),
     );
     const visibleRange = $derived(
-        visibleRowRange(layout.rows, scrollTop, viewHeight, OVERSCAN),
+        visibleRowRange(layout.rows, scrollTop, viewHeight, overscan),
     );
     const visibleRows = $derived(
         layout.rows.slice(visibleRange.from, visibleRange.to),
@@ -452,14 +469,6 @@
     function openEmoteSettings() {
         onClose();
         openAppSettingsTab("emotes");
-    }
-
-    // Thumbnails whose full image has loaded (or failed, so the broken image
-    // shows as it did before). Until a URL is in here its 16px placeholder
-    // stays behind it.
-    const loadedThumbs = new SvelteSet<string>();
-    function settleThumb(url: string) {
-        loadedThumbs.add(url);
     }
 
     function onKeydown(e: KeyboardEvent) {
@@ -718,10 +727,6 @@
                                         s.mxcUrl,
                                         STICKER_THUMB_PX,
                                     ) ?? s.url}
-                                {@const lqip = pickerThumbUrl(
-                                    s.mxcUrl,
-                                    EMOJI_THUMB_SIZE,
-                                )}
                                 {@const sprite = stickerSprite(s.mxcUrl)}
                                 <button
                                     data-item-index={idx}
@@ -753,23 +758,15 @@
                                         <span
                                             class="relative block w-full h-full max-w-14 max-h-14"
                                         >
-                                            {#if !sprite && lqip && !loadedThumbs.has(thumb)}
-                                                <img
-                                                    src={lqip}
-                                                    alt=""
-                                                    draggable={false}
-                                                    aria-hidden="true"
-                                                    class="absolute inset-0 w-full h-full object-cover blur-md scale-110"
-                                                    decoding="async"
-                                                />
-                                            {/if}
                                             <!-- An animated sprite is a poster under the live image. -->
                                             <img
                                                 src={thumb}
                                                 alt={s.shortcode}
                                                 draggable={false}
-                                                onload={() =>
-                                                    settleThumb(thumb)}
+                                                onload={() => {
+                                                    settleThumb(thumb);
+                                                    drawnImages.add(s.mxcUrl);
+                                                }}
                                                 onerror={(e) => {
                                                     // Still being re-fetched with the token: keep the poster, not a broken glyph.
                                                     if (
@@ -780,11 +777,11 @@
                                                         settleThumb(thumb);
                                                 }}
                                                 class="relative w-full h-full object-contain transition-opacity duration-200"
-                                                style={loadedThumbs.has(thumb)
+                                                style={thumbLoaded(thumb)
                                                     ? undefined
                                                     : sprite?.style}
                                                 class:opacity-0={!sprite &&
-                                                    !loadedThumbs.has(thumb)}
+                                                    !thumbLoaded(thumb)}
                                                 decoding="async"
                                             />
                                         </span>
