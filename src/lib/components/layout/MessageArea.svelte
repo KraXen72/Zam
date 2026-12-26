@@ -4718,7 +4718,7 @@
             {#if isMobile}
                 <div
                     transition:pageSlide|global
-                    class="absolute inset-0 z-40 pt-safe bg-zam-background"
+                    class="absolute inset-0 z-40 pt-safe bg-zam-background page-above"
                 >
                     <ThreadPanel
                         bind:this={threadPanelEl}

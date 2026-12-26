@@ -778,6 +778,11 @@ details[open] > summary > .disclosure-arrow {
         padding: 4px 12px;
     }
 
+    /* A page that slides in over another one, see pageSlide. */
+    .page-above {
+        box-shadow: 0 0 20px rgb(0 0 0 / 0.5);
+    }
+
     /* Grouped rows: 2px apart, large corners outside the group and small ones
        inside. A row keeps its corners whatever its state. */
     .row-group {
