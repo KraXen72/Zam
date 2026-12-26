@@ -1082,7 +1082,7 @@
                         onclick={toggleIgnore}
                         disabled={pending !== null}
                         title={t("ignoredUsers.ignoreHint")}
-                        class="{actionSize} {quietAction} rounded hover:bg-zam-messageHover text-sm font-semibold transition-colors disabled:opacity-50 {asSheet
+                        class="{actionSize} {quietAction} rounded hover:bg-hover text-sm font-semibold transition-colors disabled:opacity-50 {asSheet
                             ? ''
                             : 'text-zam-textPrimary'}"
                     >

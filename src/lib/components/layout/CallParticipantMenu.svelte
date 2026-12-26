@@ -693,7 +693,7 @@
             onclick={onToggleIgnore}
             disabled={pending !== null}
             title={t("ignoredUsers.ignoreHint")}
-            class="w-full text-start px-3 py-1.5 text-sm text-zam-textPrimary hover:bg-zam-messageHover transition-colors disabled:opacity-50"
+            class="w-full text-start px-3 py-1.5 text-sm text-zam-textPrimary hover:bg-hover transition-colors disabled:opacity-50"
             >{pending === "ignore"
                 ? t("common.saving")
                 : ignored
