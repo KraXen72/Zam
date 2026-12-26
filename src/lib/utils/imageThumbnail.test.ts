@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import {
     fitThumbnail,
+    isAnimatedAttachment,
     isAnimatedImageInfo,
     THUMBNAIL_TARGET_BYTES,
 } from "./imageThumbnail";
@@ -51,6 +52,24 @@ describe("fitThumbnail", () => {
 
     it("returns null when the encoder never produces anything", async () => {
         expect(await fitThumbnail(800, 600, async () => null)).toBeNull();
+    });
+});
+
+describe("isAnimatedAttachment", () => {
+    it("knows a GIF by its type or its name", () => {
+        expect(isAnimatedAttachment({ mimetype: "image/GIF" })).toBe(true);
+        expect(isAnimatedAttachment({}, "cat.GIF")).toBe(true);
+        expect(isAnimatedAttachment(undefined, "cat.gif")).toBe(true);
+    });
+
+    it("follows the animated flag and leaves stills alone", () => {
+        expect(isAnimatedAttachment({ is_animated: true }, "a.webp")).toBe(
+            true,
+        );
+        expect(isAnimatedAttachment({ mimetype: "image/png" }, "a.png")).toBe(
+            false,
+        );
+        expect(isAnimatedAttachment(null, null)).toBe(false);
     });
 });
 

@@ -73,6 +73,23 @@ export function isAnimatedImageInfo(info: unknown): boolean {
 }
 
 /**
+ * Whether an image attachment animates as far as its event says: a GIF (by
+ * type or file name) or anything isAnimatedImageInfo recognises.
+ */
+export function isAnimatedAttachment(
+    info: unknown,
+    filename?: string | null,
+): boolean {
+    if (isAnimatedImageInfo(info)) return true;
+    const mime = (info as { mimetype?: unknown } | null | undefined)?.mimetype;
+    return (
+        (typeof mime === "string" &&
+            mime.split(";")[0].trim().toLowerCase() === "image/gif") ||
+        /\.gif$/i.test((filename ?? "").trim())
+    );
+}
+
+/**
  * The animation MIME type of `file` when it animates, else null. Errs as
  * isAnimatedImage does for formats it cannot walk; the transcode settles it.
  */

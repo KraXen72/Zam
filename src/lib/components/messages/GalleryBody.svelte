@@ -12,6 +12,7 @@
     import { currentImageLimits } from "$lib/stores/settings.svelte";
     import {
         mxcToHttp,
+        fetchDecryptedAttachment,
         fetchDecryptedAttachmentBlob,
         saveAttachment,
     } from "$lib/matrix/client";
@@ -34,6 +35,8 @@
         layoutAspect,
         thumbnailBox,
     } from "$lib/utils/galleryLayout";
+    import { isAnimatedAttachment } from "$lib/utils/imageThumbnail";
+    import { createTileImage, isAnimatedImage } from "$lib/utils/tileImage";
     import { showErrorToast } from "$lib/stores/toasts.svelte";
     import LazyLightbox from "$lib/components/ui/LazyLightbox.svelte";
     import { fullImage, type FullImageSource } from "$lib/actions/fullImage";
@@ -173,6 +176,48 @@
     }
     $effect(() => () => releaseDecryptedBlobs());
 
+    /** An image that animates: its tile must not be a still thumbnail. */
+    function isAnimatedEntry(entry: Entry): boolean {
+        return (
+            entry.media.kind === "image" &&
+            isAnimatedAttachment(entry.info, entry.media.name)
+        );
+    }
+
+    /** Whether an image's tile loads the original: the server's thumbnail
+     *  would fail, or drop the animation. */
+    function tileNeedsOriginal(entry: Entry): boolean {
+        return (
+            shouldSkipServerThumbnail(entry.media.mimetype, entry.media.name) ||
+            isAnimatedEntry(entry)
+        );
+    }
+
+    /** A blob URL for an encrypted animation's tile, owned by the caller: the
+     *  sender's thumbnail when that animates too, else a tile-sized copy of
+     *  the original. */
+    async function animatedTileUrl(media: RoomMediaItem): Promise<string> {
+        if (media.encryptedThumbnailFile) {
+            const thumb = await fetchDecryptedAttachment(
+                media.encryptedThumbnailFile,
+                media.thumbnailMimetype ?? undefined,
+            ).catch(() => null);
+            if (
+                thumb &&
+                isAnimatedImage(new Uint8Array(await thumb.arrayBuffer()))
+            )
+                return URL.createObjectURL(thumb);
+        }
+        const original = await fetchDecryptedAttachment(
+            media.encryptedFile!,
+            imageMimeHint(media.mimetype, media.name),
+            { expectedSize: media.size },
+        );
+        return URL.createObjectURL(
+            (await createTileImage(original)) ?? original,
+        );
+    }
+
     // Decrypt each encrypted tile once: an image's own file, a video's
     // thumbnail_file (never the video itself; see mediaTileSource).
     $effect(() => {
@@ -193,17 +238,26 @@
                           mimetype: e.media.thumbnailMimetype ?? null,
                       }
                     : mediaTileSource(e.media, currentImageLimits());
-            return source?.kind === "encrypted" ? [{ key: e.key, source }] : [];
+            if (source?.kind !== "encrypted") return [];
+            const animated =
+                isAnimatedEntry(e) &&
+                !!e.media.encryptedFile &&
+                !imageTooLargeForTile(e.media, currentImageLimits());
+            return [
+                { key: e.key, source, animated: animated ? e.media : null },
+            ];
         });
         untrack(() => {
             const gen = blobGen;
-            for (const { key, source } of wanted) {
-                if (source.kind !== "encrypted") continue;
+            for (const { key, source, animated } of wanted) {
                 if (decryptedThumbs[key] || thumbPending.has(key)) continue;
                 thumbPending.add(key);
-                fetchDecryptedAttachmentBlob(
-                    source.file,
-                    source.mimetype ?? undefined,
+                (animated
+                    ? animatedTileUrl(animated)
+                    : fetchDecryptedAttachmentBlob(
+                          source.file,
+                          source.mimetype ?? undefined,
+                      )
                 )
                     .then((url) => {
                         if (gen !== blobGen) {
@@ -356,8 +410,7 @@
         const mxc = mediaThumbnailMxc(media);
         if (
             media.kind === "image" &&
-            (thumbUseFull[entry.key] ||
-                shouldSkipServerThumbnail(media.mimetype, media.name))
+            (thumbUseFull[entry.key] || tileNeedsOriginal(entry))
         ) {
             // Too big to decode for a tile: the sender's thumbnail, if any.
             if (imageTooLargeForTile(media, currentImageLimits()))
@@ -508,10 +561,7 @@
                                             !media.encrypted &&
                                             media.kind === "image" &&
                                             !thumbUseFull[entry.key] &&
-                                            !shouldSkipServerThumbnail(
-                                                media.mimetype,
-                                                media.name,
-                                            )
+                                            !tileNeedsOriginal(entry)
                                         ) {
                                             thumbUseFull[entry.key] = true;
                                             return;
