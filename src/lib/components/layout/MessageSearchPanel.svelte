@@ -1,4 +1,5 @@
 <script lang="ts">
+    import { hiddenSenderText } from "$lib/stores/softIgnore.svelte";
     import { untrack } from "svelte";
     import { t } from "$lib/i18n";
     import { Menu, X } from "lucide-svelte";
@@ -1002,7 +1003,7 @@
                         <p
                             class="text-xs text-zam-textMuted line-clamp-3 break-words"
                         >
-                            {#each buildSnippetSegments(row.body, highlights) as segment, i (i)}
+                            {#each buildSnippetSegments(hiddenSenderText(sender) ?? row.body, highlights) as segment, i (i)}
                                 {#if segment.highlight}<mark
                                         class="bg-zam-accent/40 text-zam-textPrimary rounded-sm px-px"
                                         >{segment.text}</mark

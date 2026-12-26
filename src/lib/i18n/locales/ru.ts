@@ -52,6 +52,8 @@ const messages: Partial<Record<MessageKey, string>> = {
     "common.saving": "Сохранение…",
     "common.unblock": "Разблокировать",
     "common.block": "Заблокировать",
+    "common.ignore": "Игнорировать",
+    "common.stopIgnoring": "Не игнорировать",
     "common.closeMenu": "Закрыть меню",
     "common.openRoomList": "Открыть список комнат",
     "common.uploading": "Загрузка…",
@@ -314,10 +316,29 @@ const messages: Partial<Record<MessageKey, string>> = {
 
     // src/lib/components/settings/BlockedUsersSettings.svelte
     "blockedUsersSettings.messagesFromBlockedUsersAreHidden":
-        "Сообщения заблокированных пользователей скрыты во всех комнатах. Список хранится в вашей учётной записи и действует во всех ваших сеансах.",
+        "Ваш сервер перестаёт присылать сообщения заблокированных пользователей, поэтому новые показать нельзя. Чтобы скрыть чьи-то сообщения, но иметь возможность их прочитать, игнорируйте пользователя. Список хранится в вашей учётной записи и действует во всех ваших сеансах.",
     "blockedUsersSettings.youHavenTBlockedAnyone":
         "Вы никого не заблокировали.",
     "blockedUsersSettings.failed": "Не удалось",
+
+    // src/lib/components/settings/IgnoredUsersSettings.svelte and other places
+    "ignoredUsers.title": "Игнорируемые пользователи",
+    "ignoredUsers.description":
+        "Сообщения игнорируемых пользователей свёрнуты, и любое из них можно показать. Уведомления о них не приходят, а личные чаты и приглашения от них скрыты. Список действует во всех ваших сеансах, но другие приложения могут ничего не скрывать.",
+    "ignoredUsers.enabled": "Скрывать игнорируемых пользователей",
+    "ignoredUsers.none": "Вы никого не игнорируете.",
+    "ignoredUsers.failed":
+        "Не удалось изменить список игнорируемых. Попробуйте ещё раз.",
+    "ignoredUsers.messageFrom": "Сообщение игнорируемого пользователя",
+    "ignoredUsers.showMessage": "Показать сообщение",
+    "ignoredUsers.invitesHidden":
+        "Приглашения от игнорируемых пользователей. Скрыто: {count}.",
+    "ignoredUsers.invitesShown":
+        "Показаны приглашения от игнорируемых пользователей.",
+    "ignoredUsers.ignoreHint":
+        "Сворачивает сообщения этого пользователя. Их можно будет показать.",
+    "ignoredUsers.blockHint":
+        "Ваш сервер перестанет присылать вам сообщения этого пользователя.",
     "hiddenStickerSendersSettings.stickersAreHiddenOnThisDevice":
         "Стикеры этих пользователей скрыты на этом устройстве. Их сообщения остаются видимыми.",
     "hiddenStickerSendersSettings.noneHidden":

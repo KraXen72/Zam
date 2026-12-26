@@ -1,4 +1,8 @@
 <script lang="ts">
+    import {
+        isUserIgnored,
+        setUserIgnored,
+    } from "$lib/stores/softIgnore.svelte";
     import SearchField from "$lib/components/ui/SearchField.svelte";
     import PermissionRow from "$lib/components/layout/PermissionRow.svelte";
     import SettingRow from "$lib/components/settings/SettingRow.svelte";
@@ -1332,6 +1336,19 @@
             showReasonFor = null;
         } catch (e: any) {
             memberError = e?.message ?? t("roomSettings.failed");
+        } finally {
+            memberActionPending = null;
+        }
+    }
+
+    async function doToggleIgnore(userId: string) {
+        memberActionPending = userId;
+        memberError = "";
+        try {
+            await setUserIgnored(userId, !isUserIgnored(userId));
+        } catch (e) {
+            console.error("Failed to change the ignore list", e);
+            memberError = t("ignoredUsers.failed");
         } finally {
             memberActionPending = null;
         }
@@ -3691,6 +3708,23 @@
                                                     )}</button
                                                 >
                                             {/if}
+                                            <button
+                                                onclick={() =>
+                                                    doToggleIgnore(
+                                                        member.userId,
+                                                    )}
+                                                disabled={memberActionPending ===
+                                                    member.userId}
+                                                title={t(
+                                                    "ignoredUsers.ignoreHint",
+                                                )}
+                                                class="button button-small button-secondary"
+                                                >{isUserIgnored(member.userId)
+                                                    ? t("common.stopIgnoring")
+                                                    : t(
+                                                          "common.ignore",
+                                                      )}</button
+                                            >
                                             {#if isUserBlocked(member.userId)}
                                                 <button
                                                     onclick={() =>

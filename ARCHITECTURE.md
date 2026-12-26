@@ -211,7 +211,8 @@ deviceId, homeserverUrl, displayName?, avatarUrl?}]}`. Defensively parsed: a bad
   here rather than inventing another.
 
 Plus focused stores for verification, security status, voice calls, incoming calls, live location
-and its map, composer drafts, GIF search, ignored users, presence, push-rule revisions, the update
+and its map, composer drafts, GIF search, blocked users (`ignoredUsers`), soft-ignored users
+(`softIgnore`), presence, push-rule revisions, the update
 banner, the profile card, and the dialog-target stores (invite/location/poll).
 
 **Never persist a session key by hand.** `matrix_session` (the pre-multi-account key) is read once
@@ -334,6 +335,20 @@ event id: while the invite is pending, deleting or editing that message (here, o
 over sync) sends a second one that withdraws or replaces the copy. A deletion is stored as a tombstone, so
 it wins over a copy that arrives later. Previews live in IndexedDB because the push decryptor can be the
 one to receive them.
+
+### Blocking and ignoring people
+
+Two separate things:
+
+- **Block** (`stores/ignoredUsers.svelte.ts`) is the spec's `m.ignored_user_list`. The homeserver stops
+  sending that person's messages and invites, so only messages loaded before the block can still be shown.
+- **Ignore** (`stores/softIgnore.svelte.ts`, `utils/softIgnore.ts`) is MSC4584's soft ignore, kept in
+  `net.f0rest.msc4584.soft_ignore_config`. The messages still arrive, and the client collapses them
+  (`HiddenMessageRow`), hides DMs and invites with that person, and keeps one override push rule per
+  ignored user (`im.zam.soft_ignore.*`, no actions, matched on `sender`) so the homeserver neither pushes
+  nor counts them.
+
+Anything that shows another person's text asks `hiddenSender` / `hiddenSenderText`, which cover both.
 
 ### Native vault (`nativeVault.ts`, `idbMirror.ts`)
 

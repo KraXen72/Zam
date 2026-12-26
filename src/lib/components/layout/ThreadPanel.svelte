@@ -1,4 +1,6 @@
 <script lang="ts">
+    import HiddenMessageRow from "$lib/components/messages/HiddenMessageRow.svelte";
+    import { hiddenSender } from "$lib/stores/softIgnore.svelte";
     import { roomLabel } from "$lib/utils/roomLabel";
     import { t } from "$lib/i18n";
     import { tick, untrack } from "svelte";
@@ -58,6 +60,9 @@
         jumpToEventId = null,
         onJumped,
     }: Props = $props();
+
+    // Messages of blocked and ignored users the user chose to show, by id.
+    let revealedHiddenIds = $state<Record<string, boolean>>({});
 
     let scrollEl: HTMLDivElement | undefined = $state(undefined);
     let threadTick = $state(0);
@@ -406,19 +411,27 @@
         <div
             class="py-1 border-b border-zam-divider flex-shrink-0 bg-zam-backgroundSecondary max-h-60 overflow-y-auto"
         >
-            <MessageItem
-                event={rootEvent}
-                {room}
-                showHeader={true}
-                onStartEdit={(ev) => (editEvent = ev)}
-                isBeingEdited={!!editEvent &&
-                    editEvent.getId() === rootEvent.getId()}
-                onReply={(e) => {
-                    replyToEvent = e;
-                    messageInputEl?.focus();
-                }}
-                {jumpToReply}
-            />
+            {#if hiddenSender(rootEvent.getSender()) && !revealedHiddenIds[rootEvent.getId() ?? ""]}
+                <HiddenMessageRow
+                    reason={hiddenSender(rootEvent.getSender()) ?? "blocked"}
+                    onShow={() =>
+                        (revealedHiddenIds[rootEvent.getId() ?? ""] = true)}
+                />
+            {:else}
+                <MessageItem
+                    event={rootEvent}
+                    {room}
+                    showHeader={true}
+                    onStartEdit={(ev) => (editEvent = ev)}
+                    isBeingEdited={!!editEvent &&
+                        editEvent.getId() === rootEvent.getId()}
+                    onReply={(e) => {
+                        replyToEvent = e;
+                        messageInputEl?.focus();
+                    }}
+                    {jumpToReply}
+                />
+            {/if}
         </div>
     {/if}
 
@@ -448,21 +461,30 @@
             </div>
         {/if}
         {#each messages as event, i (timelineKey(event))}
-            <MessageItem
-                {event}
-                {room}
-                showHeader={shouldShowHeader(messages, i)}
-                timelineEvents={messages}
-                timelineIndex={i}
-                onStartEdit={(ev) => (editEvent = ev)}
-                isBeingEdited={!!editEvent &&
-                    editEvent.getId() === event.getId()}
-                onReply={(e) => {
-                    replyToEvent = e;
-                    messageInputEl?.focus();
-                }}
-                {jumpToReply}
-            />
+            {#if hiddenSender(event.getSender()) && !revealedHiddenIds[event.getId() ?? ""]}
+                <HiddenMessageRow
+                    reason={hiddenSender(event.getSender()) ?? "blocked"}
+                    onShow={() =>
+                        (revealedHiddenIds[event.getId() ?? ""] = true)}
+                />
+            {:else}
+                <MessageItem
+                    {event}
+                    {room}
+                    showHeader={shouldShowHeader(messages, i) ||
+                        !!revealedHiddenIds[event.getId() ?? ""]}
+                    timelineEvents={messages}
+                    timelineIndex={i}
+                    onStartEdit={(ev) => (editEvent = ev)}
+                    isBeingEdited={!!editEvent &&
+                        editEvent.getId() === event.getId()}
+                    onReply={(e) => {
+                        replyToEvent = e;
+                        messageInputEl?.focus();
+                    }}
+                    {jumpToReply}
+                />
+            {/if}
         {/each}
     </div>
 

@@ -128,8 +128,8 @@
         type SidebarId,
     } from "$lib/stores/interface.svelte";
     import { getLoudNotificationCount } from "$lib/stores/notifications.svelte";
-    import { ignoredUsersState } from "$lib/stores/ignoredUsers.svelte";
-    import { shouldHideMessage } from "$lib/utils/ignoredUsers";
+    import { hiddenSender } from "$lib/stores/softIgnore.svelte";
+    import HiddenMessageRow from "$lib/components/messages/HiddenMessageRow.svelte";
     import {
         isEditableContent,
         lastEditableOwnMessage,
@@ -388,16 +388,16 @@
         setThreadClose(closeThread);
         return () => clearThreadCloseIfOwner(closeThread);
     });
-    // Blocked-message placeholders the user chose to reveal, by event id.
-    let revealedBlockedIds = $state<Record<string, boolean>>({});
+    // Messages of blocked and ignored users the user chose to show, by event id.
+    let revealedHiddenIds = $state<Record<string, boolean>>({});
 
-    // Close any open thread and re-collapse blocked messages when switching rooms.
+    // Close any open thread and re-collapse hidden messages when switching rooms.
     $effect(() => {
         void room.roomId;
         threadRootId = null;
         threadJumpEventId = null;
         threadFullscreen = false;
-        revealedBlockedIds = {};
+        revealedHiddenIds = {};
     });
 
     // Bridged/quiet senders whose m.room.member event wasn't lazy-loaded render
@@ -4245,38 +4245,21 @@
                     {/if}
                     {#if isRawDebugEvent(event)}
                         <DebugEventItem {event} />
-                    {:else if shouldHideMessage(event.getSender(), ignoredUsersState.userIds, auth.userId) && !revealedBlockedIds[event.getId() ?? ""]}
-                        <div
-                            class="px-4 py-1.5 flex items-center gap-2 text-xs text-zam-textMuted"
-                        >
-                            <svg
-                                class="w-3.5 h-3.5 flex-shrink-0"
-                                fill="currentColor"
-                                viewBox="0 0 24 24"
-                                ><path
-                                    d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zM4 12c0-4.42 3.58-8 8-8 1.85 0 3.55.63 4.9 1.69L5.69 16.9A7.902 7.902 0 0 1 4 12zm8 8c-1.85 0-3.55-.63-4.9-1.69L18.31 7.1A7.902 7.902 0 0 1 20 12c0 4.42-3.58 8-8 8z"
-                                /></svg
-                            >
-                            <span class="italic"
-                                >{t(
-                                    "messageArea.messageFromABlockedUser",
-                                )}</span
-                            >
-                            <button
-                                onclick={() =>
-                                    (revealedBlockedIds[event.getId() ?? ""] =
-                                        true)}
-                                class="text-zam-accent hover:underline font-medium"
-                                >{t("messageArea.showBlockedMessage")}</button
-                            >
-                        </div>
+                    {:else if hiddenSender(event.getSender()) && !revealedHiddenIds[event.getId() ?? ""]}
+                        <HiddenMessageRow
+                            reason={hiddenSender(event.getSender()) ??
+                                "blocked"}
+                            onShow={() =>
+                                (revealedHiddenIds[event.getId() ?? ""] = true)}
+                        />
                     {:else if event.getType() === "m.room.member"}
                         <MembershipLine {event} {room} />
                     {:else}
                         <MessageItem
                             {event}
                             {room}
-                            showHeader={shouldShowHeader(messages, i)}
+                            showHeader={shouldShowHeader(messages, i) ||
+                                !!revealedHiddenIds[event.getId() ?? ""]}
                             timelineEvents={messages}
                             timelineIndex={i}
                             onReply={(e) => {

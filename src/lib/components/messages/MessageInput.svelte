@@ -1,4 +1,5 @@
 <script lang="ts">
+    import { hiddenSender } from "$lib/stores/softIgnore.svelte";
     import { watchKeyboardInset } from "$lib/actions/aboveKeyboard";
     import Portal from "$lib/components/ui/Portal.svelte";
     import BottomSheet from "$lib/components/ui/BottomSheet.svelte";
@@ -1090,7 +1091,7 @@
         const currentRoom = room;
         typingUsers = [];
         return onTypingEvent(currentRoom, (userIds) => {
-            typingUsers = userIds;
+            typingUsers = userIds.filter((id) => !hiddenSender(id));
         });
     });
 

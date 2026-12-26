@@ -1,4 +1,8 @@
 <script module>
+    import {
+        hiddenSender,
+        initSoftIgnore,
+    } from "$lib/stores/softIgnore.svelte";
     import { watchKeyboard } from "$lib/stores/keyboard.svelte";
     let handledLaunchDeepLink: string | null = null;
 </script>
@@ -1320,6 +1324,7 @@
         // Do Not Disturb: no popup, sound or inbox ping on this device either
         // (the master push rule only silences the server's pushes).
         if (settingsState.doNotDisturb) return;
+        if (hiddenSender(event.getSender())) return;
         // A hidden-history placeholder ("_") shows its real text only once the
         // edit carrying it arrives: wait up to 3 s, then fall back to the
         // generic "sent a message" body. Never the "_".
@@ -3133,6 +3138,7 @@
         const unsubIgnored = initIgnoredUsers();
         // Hidden invites follow the block (stores/inviteBlocking.svelte.ts).
         const unsubInviteBlocking = initInviteBlocking(() => refreshRooms());
+        const unsubSoftIgnore = initSoftIgnore(() => refreshRooms());
         const unsubServerNotices = watchServerNotices();
         const unsubPresence = initPresence();
         const unsubVoice = initVoiceCall();
@@ -3324,6 +3330,7 @@
             unsubInitialsShift();
             unsubIgnored();
             unsubInviteBlocking();
+            unsubSoftIgnore();
             unsubServerNotices();
             unsubPresence();
             unsubVoice();

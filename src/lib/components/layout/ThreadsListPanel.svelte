@@ -1,4 +1,5 @@
 <script lang="ts">
+    import { hiddenSenderText } from "$lib/stores/softIgnore.svelte";
     import { t } from "$lib/i18n";
     import type { Room } from "matrix-js-sdk";
     import {
@@ -296,7 +297,8 @@
                                 ? 'line-clamp-1'
                                 : 'line-clamp-2'}"
                         >
-                            {item.rootPreview}
+                            {hiddenSenderText(item.rootSenderId) ??
+                                item.rootPreview}
                         </p>
                         <div
                             class="flex items-center gap-1 mt-1 text-xs text-zam-textMuted"
@@ -307,7 +309,10 @@
                                 })}</span
                             >
                             <span>·</span>
-                            <span class="truncate">{item.latestPreview}</span>
+                            <span class="truncate"
+                                >{hiddenSenderText(item.latestSenderId) ??
+                                    item.latestPreview}</span
+                            >
                         </div>
                     </button>
                 {/each}

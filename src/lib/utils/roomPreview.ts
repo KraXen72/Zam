@@ -21,11 +21,14 @@ const SCAN_LIMIT = 50;
  */
 export function latestMessage(
     events: readonly MatrixEvent[],
+    /** Senders to pass over: a hidden message is no row's newest. */
+    isHidden?: (senderId: string | undefined) => boolean,
 ): { event: MatrixEvent; text: string } | null {
     const stop = Math.max(0, events.length - SCAN_LIMIT);
     for (let i = events.length - 1; i >= stop; i--) {
         const ev = events[i];
         if (ev.isState() || ev.isRedacted()) continue;
+        if (isHidden?.(ev.getSender())) continue;
         const relatesTo = ev.getOriginalContent()?.["m.relates_to"];
         if (relatesTo?.rel_type === "m.replace") continue;
         // A hidden-history placeholder whose real content has not arrived is

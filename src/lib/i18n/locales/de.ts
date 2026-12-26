@@ -54,6 +54,8 @@ const messages: Partial<Record<MessageKey, string>> = {
     "common.saving": "Speichern…",
     "common.unblock": "Entsperren",
     "common.block": "Blockieren",
+    "common.ignore": "Ignorieren",
+    "common.stopIgnoring": "Nicht mehr ignorieren",
     "common.closeMenu": "Menü schließen",
     "common.openRoomList": "Raumliste öffnen",
     "common.uploading": "Hochladen…",
@@ -317,10 +319,29 @@ const messages: Partial<Record<MessageKey, string>> = {
 
     // src/lib/components/settings/BlockedUsersSettings.svelte
     "blockedUsersSettings.messagesFromBlockedUsersAreHidden":
-        "Nachrichten blockierter Benutzer werden in allen Räumen ausgeblendet. Die Liste wird in deinem Konto gespeichert und gilt für alle deine Sitzungen.",
+        "Dein Homeserver sendet dir keine Nachrichten blockierter Benutzer mehr, neue können also nicht angezeigt werden. Wenn du Nachrichten einer Person ausblenden, aber weiterhin lesen können möchtest, ignoriere sie stattdessen. Die Liste wird in deinem Konto gespeichert und gilt für alle deine Sitzungen.",
     "blockedUsersSettings.youHavenTBlockedAnyone":
         "Du hast niemanden blockiert.",
     "blockedUsersSettings.failed": "Fehlgeschlagen",
+
+    // src/lib/components/settings/IgnoredUsersSettings.svelte and other places
+    "ignoredUsers.title": "Ignorierte Benutzer",
+    "ignoredUsers.description":
+        "Nachrichten ignorierter Benutzer werden eingeklappt und lassen sich einzeln anzeigen. Du wirst nicht über sie benachrichtigt, und Direktnachrichten und Einladungen dieser Benutzer sind ausgeblendet. Die Liste gilt für alle deine Sitzungen, andere Apps blenden aber möglicherweise nichts aus.",
+    "ignoredUsers.enabled": "Ignorierte Benutzer ausblenden",
+    "ignoredUsers.none": "Du ignorierst niemanden.",
+    "ignoredUsers.failed":
+        "Deine Ignorierliste konnte nicht geändert werden. Versuche es erneut.",
+    "ignoredUsers.messageFrom": "Nachricht von einem ignorierten Benutzer",
+    "ignoredUsers.showMessage": "Nachricht anzeigen",
+    "ignoredUsers.invitesHidden":
+        "Einladungen ignorierter Benutzer: {count} ausgeblendet.",
+    "ignoredUsers.invitesShown":
+        "Einladungen ignorierter Benutzer werden angezeigt.",
+    "ignoredUsers.ignoreHint":
+        "Klappt die Nachrichten dieser Person ein. Du kannst sie weiterhin anzeigen.",
+    "ignoredUsers.blockHint":
+        "Dein Homeserver sendet dir keine Nachrichten dieser Person mehr.",
     "hiddenStickerSendersSettings.stickersAreHiddenOnThisDevice":
         "Sticker von diesen Personen sind auf diesem Gerät ausgeblendet. Ihre Nachrichten bleiben sichtbar.",
     "hiddenStickerSendersSettings.noneHidden":

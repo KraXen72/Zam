@@ -1,4 +1,5 @@
 <script module lang="ts">
+    import { hiddenSenderText } from "$lib/stores/softIgnore.svelte";
     import { createLruMemo } from "$lib/utils/lruMemo";
     import { isPendingSendStatus } from "$lib/utils/pendingSend";
     import { lazyOnce } from "$lib/utils/lazyOnce";
@@ -2152,7 +2153,10 @@
         if (!replyTarget) return null;
         // Parents with no text of their own get a type placeholder instead of
         // falling through to "Original message unavailable".
-        return eventPreviewText(replyTarget);
+        return (
+            hiddenSenderText(replyTarget.getSender()) ??
+            eventPreviewText(replyTarget)
+        );
     });
 
     // Sticker URL

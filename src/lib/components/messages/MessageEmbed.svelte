@@ -1,4 +1,5 @@
 <script lang="ts">
+    import { hiddenSenderText } from "$lib/stores/softIgnore.svelte";
     import { t } from "$lib/i18n";
     import type { MatrixEvent, Room } from "matrix-js-sdk";
     import Avatar from "$lib/components/ui/Avatar.svelte";
@@ -88,13 +89,14 @@
         void messagesState.timelineTick;
         if (!target) return null;
         if (target.isRedacted()) return t("messageEmbed.deleted");
-        return eventPreviewText(target);
+        return hiddenSenderText(sender) ?? eventPreviewText(target);
     });
 
     // The linked message's clear content, read on the same tick as `text`.
     const targetContent = $derived.by((): Record<string, unknown> => {
         void messagesState.timelineTick;
-        if (!target || target.isRedacted()) return {};
+        if (!target || target.isRedacted() || hiddenSenderText(sender))
+            return {};
         return (target.getContent() ?? {}) as Record<string, unknown>;
     });
 

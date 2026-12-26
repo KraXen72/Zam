@@ -1,4 +1,8 @@
 <script lang="ts">
+    import {
+        isUserIgnored,
+        setUserIgnored,
+    } from "$lib/stores/softIgnore.svelte";
     import { roomLabel } from "$lib/utils/roomLabel";
     import { bannerThumbSize } from "$lib/utils/bannerThumb";
     import { untrack } from "svelte";
@@ -373,9 +377,10 @@
         canActOnTarget && !!pl && myPowerRank >= pl.ban,
     );
     const blocked = $derived(isUserBlocked(userId));
+    const ignored = $derived(isUserIgnored(userId));
 
     let pending = $state<
-        null | "message" | "block" | "kick" | "ban" | "verify"
+        null | "message" | "ignore" | "block" | "kick" | "ban" | "verify"
     >(null);
     let confirming = $state<null | "kick" | "ban">(null);
     let errorMsg = $state<string | null>(null);
@@ -645,6 +650,19 @@
                     ? outcome.error.message
                     : t("userProfileCard.couldNotOpenDm");
         }
+    }
+
+    async function toggleIgnore() {
+        pending = "ignore";
+        errorMsg = null;
+        const target = userId;
+        const wasIgnored = ignored;
+        const outcome = await actionRequests.run(() =>
+            setUserIgnored(target, !wasIgnored),
+        );
+        if (outcome.status === "stale") return;
+        pending = null;
+        if (outcome.status === "error") errorMsg = t("ignoredUsers.failed");
     }
 
     async function toggleBlock() {
@@ -1061,8 +1079,23 @@
                 </div>
                 <div class={asSheet ? "flex gap-2" : "contents"}>
                     <button
+                        onclick={toggleIgnore}
+                        disabled={pending !== null}
+                        title={t("ignoredUsers.ignoreHint")}
+                        class="{actionSize} {quietAction} rounded hover:bg-zam-messageHover text-sm font-semibold transition-colors disabled:opacity-50 {asSheet
+                            ? ''
+                            : 'text-zam-textPrimary'}"
+                    >
+                        {pending === "ignore"
+                            ? t("common.saving")
+                            : ignored
+                              ? t("common.stopIgnoring")
+                              : t("common.ignore")}
+                    </button>
+                    <button
                         onclick={toggleBlock}
                         disabled={pending !== null}
+                        title={t("ignoredUsers.blockHint")}
                         class="{actionSize} {quietAction} rounded hover:bg-zam-messageHover text-sm font-semibold transition-colors disabled:opacity-50 {asSheet
                             ? ''
                             : blocked

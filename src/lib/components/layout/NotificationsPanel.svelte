@@ -1,4 +1,5 @@
 <script lang="ts">
+    import { hiddenSender } from "$lib/stores/softIgnore.svelte";
     import { roomLabel } from "$lib/utils/roomLabel";
     import { t } from "$lib/i18n";
     import { displayContent } from "$lib/utils/displayContent";
@@ -121,9 +122,13 @@
     const items = $derived.by(() => {
         void notificationsState.tick;
         if (serverSupport === "yes") {
-            return serverNotifications.map(fromServer);
+            return serverNotifications
+                .map(fromServer)
+                .filter((n) => !hiddenSender(n.sender));
         }
-        return getAllNotifications().map(fromLocal);
+        return getAllNotifications()
+            .map(fromLocal)
+            .filter((n) => !hiddenSender(n.sender));
     });
 
     const days = $derived(groupByDay(items, (ts) => daySeparator(ts)));

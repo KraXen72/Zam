@@ -3,6 +3,13 @@ import { t } from "$lib/i18n";
 import { clearPrivateAccountDataLocal } from "$lib/utils/privateAccountDataStorage";
 import { clearInvitePreviews } from "$lib/utils/invitePreview";
 import { updateInvitePreview } from "$lib/matrix/invitePreview";
+import {
+    SOFT_IGNORE_TYPE,
+    isUserSoftIgnored,
+    parseSoftIgnore,
+    planSoftIgnoreRules,
+    softIgnoredRoomIds,
+} from "$lib/utils/softIgnore";
 import { clearThemeCacheLocal } from "$lib/utils/themeStorage";
 import {
     groupReactionDetails,
@@ -3620,6 +3627,7 @@ export function getDirectParentSpaceIds(roomId: string): string[] {
 
 export function getRoomsInSpace(spaceId: string): Room[] {
     const childIds = getSpaceChildIds(spaceId);
+    const hidden = getSoftIgnoredRoomIds();
     return childIds
         .map((id) => lookupRoom(id))
         .filter(
@@ -3627,7 +3635,8 @@ export function getRoomsInSpace(spaceId: string): Room[] {
                 !!r &&
                 !r.isSpaceRoom() &&
                 r.getMyMembership() === "join" &&
-                !pendingLeaves.has(r.roomId),
+                !pendingLeaves.has(r.roomId) &&
+                !hidden.has(r.roomId),
         );
 }
 
@@ -3739,10 +3748,15 @@ export function getOrphanRooms(): Room[] {
     );
 }
 
+/** Joined DMs, without those hidden by a soft ignore (which must not ring). */
 export function getDirectRooms(): Room[] {
     const directIds = getDirectRoomIds();
+    const hidden = getSoftIgnoredRoomIds();
     return getRooms().filter(
-        (r) => directIds.has(r.roomId) && !r.isSpaceRoom(),
+        (r) =>
+            directIds.has(r.roomId) &&
+            !r.isSpaceRoom() &&
+            !hidden.has(r.roomId),
     );
 }
 
@@ -3771,7 +3785,7 @@ export function getRoomClassification(
             // A rejected invite the server never cleared reads as left.
             membership:
                 membership === "invite" &&
-                (isDismissedInvite(r) || isInviteHiddenByBlock())
+                (isDismissedInvite(r) || isInviteHidden(r))
                     ? "leave"
                     : membership,
             pendingLeave: pendingLeaves.has(r.roomId),
@@ -3787,7 +3801,7 @@ export function getRoomClassification(
         spaceChildIds.set(d.roomId, getSpaceChildIds(d.roomId));
     }
 
-    return classifyRooms({
+    const buckets = classifyRooms({
         rooms,
         directIds: getDirectRoomIds(),
         spaceChildIds,
@@ -3800,6 +3814,18 @@ export function getRoomClassification(
             ? getSpaceChildIds(activeSpaceId)
             : [],
     });
+    // Only now: a hidden space must still keep its rooms from being orphans.
+    const hidden = getSoftIgnoredRoomIds();
+    if (hidden.size === 0) return buckets;
+    const shown = (list: Room[]) => list.filter((r) => !hidden.has(r.roomId));
+    return {
+        spaces: shown(buckets.spaces),
+        orphanRooms: shown(buckets.orphanRooms),
+        directRooms: shown(buckets.directRooms),
+        invitedRooms: buckets.invitedRooms,
+        knockedRooms: buckets.knockedRooms,
+        roomsInSpace: shown(buckets.roomsInSpace),
+    };
 }
 
 // ── Room tags (favourites / low priority) ──────────────────────────────────
@@ -4589,6 +4615,7 @@ export function getRoomThreads(room: Room): ThreadInfo[] {
             replyCount: thread.length,
             latestTs: latest?.getTs() ?? root?.getTs() ?? 0,
             latestPreview: eventBodyText(latest),
+            latestSenderId: latest?.getSender() ?? null,
             // Not thread.hasCurrentUserParticipated alone: servers without
             // bundled thread relations never set it (see isThreadParticipant).
             participated: isThreadParticipant(room, thread.id),
@@ -11666,7 +11693,7 @@ export function getInvitedRooms(): Room[] {
             (r) =>
                 r.getMyMembership() === "invite" &&
                 !isDismissedInvite(r) &&
-                !isInviteHiddenByBlock(),
+                !isInviteHidden(r),
         );
 }
 
@@ -14450,31 +14477,141 @@ export async function setIgnoredUsers(userIds: string[]): Promise<void> {
     await matrixClient.setIgnoredUsers(userIds);
 }
 
+// ── Soft ignores (MSC4584) ─────────────────────────────────────────────────
+// The rules are in utils/softIgnore.ts, the UI state in
+// stores/softIgnore.svelte.ts.
+
+/** The soft-ignore account data; undefined when there is none (yet). */
+export function getSoftIgnoreContent(): unknown {
+    return lookupAccountData(SOFT_IGNORE_TYPE)?.getContent();
+}
+
+/** The same straight from the server, for a write before sync delivered it. */
+export async function fetchSoftIgnoreContent(): Promise<unknown> {
+    if (!matrixClient) throw new Error(t("client.notLoggedIn"));
+    return (
+        (await matrixClient.getAccountDataFromServer(
+            SOFT_IGNORE_TYPE as never,
+        )) ?? undefined
+    );
+}
+
+export async function setSoftIgnoreContent(
+    content: Record<string, unknown>,
+): Promise<void> {
+    if (!matrixClient) throw new Error(t("client.notLoggedIn"));
+    await matrixClient.setAccountData(
+        SOFT_IGNORE_TYPE as never,
+        content as never,
+    );
+}
+
+/** Rooms a soft ignore keeps out of the room lists (DMs and ignored rooms). */
+function getSoftIgnoredRoomIds(): Set<string> {
+    const content = getSoftIgnoreContent();
+    if (!content) return new Set();
+    return softIgnoredRoomIds(
+        parseSoftIgnore(content),
+        lookupAccountData(EventType.Direct)?.getContent(),
+        matrixClient?.getUserId() ?? null,
+    );
+}
+
+/**
+ * Bring the push rules that silence ignored people in line with the account
+ * data. Best-effort, never throws: the app's own notifications check the
+ * sender anyway, so a failure only lets the homeserver push and count them.
+ */
+export async function syncSoftIgnorePushRules(): Promise<void> {
+    const client = matrixClient;
+    if (!client) return;
+    return pushRuleWriteQueue.run(async () => {
+        const plan = () => {
+            // Live data only: a missing event is not an empty list.
+            const event = client.getAccountData(SOFT_IGNORE_TYPE as never);
+            const rules = client.pushRules?.global?.override;
+            if (!event || !rules) return null;
+            return planSoftIgnoreRules(
+                rules.map((r) => r.rule_id),
+                parseSoftIgnore(event.getContent()),
+            );
+        };
+        const differs = (p: ReturnType<typeof plan>) =>
+            !!p && p.add.length + p.remove.length > 0;
+        try {
+            if (!differs(plan())) return;
+            // The cached rules may be behind another session's change.
+            await refreshCachedPushRules(client);
+            const todo = plan();
+            if (!todo || !differs(todo)) return;
+            for (const rule of todo.add)
+                await client.addPushRule(
+                    "global",
+                    PushRuleKind.Override,
+                    rule.ruleId,
+                    {
+                        conditions: [
+                            {
+                                kind: "event_match",
+                                key: "sender",
+                                pattern: rule.pattern,
+                            },
+                        ],
+                        actions: [],
+                    } as never,
+                );
+            for (const ruleId of todo.remove)
+                await client.deletePushRule(
+                    "global",
+                    PushRuleKind.Override,
+                    ruleId,
+                );
+            await refreshCachedPushRules(client);
+        } catch (e) {
+            console.warn("[soft ignore] couldn't update push rules", e);
+        } finally {
+            pushRulesState.revision++;
+        }
+    });
+}
+
 // ── Invite blocking (MSC4380) ──────────────────────────────────────────────
 // Account data that blocks every invite (utils/inviteBlocking.ts). A server
 // that advertises MSC4380 enforces it and rejects invites. Otherwise the app
 // hides pending invites itself (classification, inbox, notifications) and the
 // invites still reach the server.
 
-/** Show invites while blocked: this session only, set from the inbox. */
+/** Show hidden invites: this session only, set from the inbox. */
 let showBlockedInvites = false;
 
 export function setShowBlockedInvites(show: boolean): void {
     showBlockedInvites = show;
 }
 
-/** Whether pending invites are hidden here: blocked, and not shown anyway. */
-export function isInviteHiddenByBlock(): boolean {
-    return !showBlockedInvites && getInvitesBlocked();
+/** Whether an invite is one to hide: all are blocked, or its sender is
+ *  soft-ignored (the homeserver only withholds invites from blocked users). */
+function isUnwantedInvite(room: Room): boolean {
+    if (getInvitesBlocked()) return true;
+    const content = getSoftIgnoreContent();
+    const sender = content ? getInviteSender(room) : null;
+    return !!sender && isUserSoftIgnored(parseSoftIgnore(content), sender);
 }
 
-/** Pending invites that the block is hiding, for the inbox note. */
-export function getBlockedInviteCount(): number {
-    if (!matrixClient || !getInvitesBlocked()) return 0;
+/** Whether a pending invite is hidden here: unwanted, and not shown anyway. */
+export function isInviteHidden(room: Room): boolean {
+    return !showBlockedInvites && isUnwantedInvite(room);
+}
+
+/** Pending invites that are hidden unless shown anyway, for the inbox note. */
+export function getUnwantedInviteCount(): number {
+    if (!matrixClient) return 0;
     return matrixClient
         .getRooms()
         .filter(
-            (r) => r.getMyMembership() === "invite" && !isDismissedInvite(r),
+            (r) =>
+                r.getMyMembership() === "invite" &&
+                !isDismissedInvite(r) &&
+                isUnwantedInvite(r),
         ).length;
 }
 

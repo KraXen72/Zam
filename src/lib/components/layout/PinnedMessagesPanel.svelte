@@ -1,4 +1,5 @@
 <script lang="ts">
+    import { hiddenSenderText } from "$lib/stores/softIgnore.svelte";
     import { policyErrorText } from "$lib/utils/policyRejection";
     import { t } from "$lib/i18n";
     import type { Room, MatrixEvent } from "matrix-js-sdk";
@@ -168,7 +169,13 @@
                                 >{pinnedDate(event.getTs())}</span
                             >
                         </div>
-                        <PinnedMessageContent {event} />
+                        {#if hiddenSenderText(sender)}
+                            <p class="text-xs italic text-zam-textMuted">
+                                {hiddenSenderText(sender)}
+                            </p>
+                        {:else}
+                            <PinnedMessageContent {event} />
+                        {/if}
                         <div
                             class="flex mt-1.5 {interfaceState.isTouchscreen
                                 ? 'gap-3.5 -mb-1'

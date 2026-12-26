@@ -1,4 +1,5 @@
 <script lang="ts">
+    import { softIgnoreConfig } from "$lib/stores/softIgnore.svelte";
     import { t } from "$lib/i18n";
     import Avatar from "$lib/components/ui/Avatar.svelte";
     import RoomlessTools from "$lib/components/layout/RoomlessTools.svelte";
@@ -11,7 +12,7 @@
         cancelKnock,
         getInviteSender,
         getMemberName,
-        getBlockedInviteCount,
+        getUnwantedInviteCount,
     } from "$lib/matrix/client";
     import { roomsState, setActiveRoom } from "$lib/stores/rooms.svelte";
     import { showErrorToast } from "$lib/stores/toasts.svelte";
@@ -32,13 +33,13 @@
 
     let busyIds = $state(new Set<string>());
 
-    // Invites the block hides right now; the note shows while blocked.
-    const blockedCount = $derived.by(() => {
+    // Invites hidden unless shown anyway: all while blocked, otherwise those
+    // from ignored users. The note shows while there are any.
+    const unwantedCount = $derived.by(() => {
         void roomsState.roomsTick;
         void inviteBlockingState.blocked;
-        if (!inviteBlockingState.blocked || inviteBlockingState.showAnyway)
-            return 0;
-        return getBlockedInviteCount();
+        void softIgnoreConfig();
+        return getUnwantedInviteCount();
     });
 
     async function accept(roomId: string) {
@@ -107,16 +108,24 @@
     </div>
 
     <div class="flex-1 overflow-y-auto p-4">
-        {#if inviteBlockingState.blocked && (blockedCount > 0 || inviteBlockingState.showAnyway)}
+        {#if unwantedCount > 0 || (inviteBlockingState.blocked && inviteBlockingState.showAnyway)}
             <div
                 class="max-w-lg mx-auto mb-3 flex items-center gap-3 p-3 rounded-lg bg-zam-backgroundSecondary border border-zam-divider"
             >
                 <p class="flex-1 text-sm text-zam-textMuted">
-                    {inviteBlockingState.showAnyway
-                        ? t("inviteBlocking.showingAnyway")
-                        : t("inviteBlocking.hiddenNote", {
-                              count: blockedCount,
-                          })}
+                    {#if inviteBlockingState.blocked}
+                        {inviteBlockingState.showAnyway
+                            ? t("inviteBlocking.showingAnyway")
+                            : t("inviteBlocking.hiddenNote", {
+                                  count: unwantedCount,
+                              })}
+                    {:else}
+                        {inviteBlockingState.showAnyway
+                            ? t("ignoredUsers.invitesShown")
+                            : t("ignoredUsers.invitesHidden", {
+                                  count: unwantedCount,
+                              })}
+                    {/if}
                 </p>
                 <button
                     type="button"

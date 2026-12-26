@@ -54,6 +54,8 @@ const messages: Partial<Record<MessageKey, string>> = {
     "common.saving": "Guardando…",
     "common.unblock": "Desbloquear",
     "common.block": "Bloquear",
+    "common.ignore": "Ignorar",
+    "common.stopIgnoring": "Dejar de ignorar",
     "common.closeMenu": "Cerrar el menú",
     "common.openRoomList": "Abrir la lista de salas",
     "common.uploading": "Subiendo…",
@@ -315,9 +317,27 @@ const messages: Partial<Record<MessageKey, string>> = {
 
     // src/lib/components/settings/BlockedUsersSettings.svelte
     "blockedUsersSettings.messagesFromBlockedUsersAreHidden":
-        "Los mensajes de los usuarios bloqueados se ocultan en todas las salas. La lista se guarda en tu cuenta y se aplica a todas tus sesiones.",
+        "Tu servidor deja de enviarte los mensajes de los usuarios bloqueados, así que los nuevos no se pueden mostrar. Para ocultar los mensajes de alguien y poder seguir leyéndolos, ignóralo. La lista se guarda en tu cuenta y se aplica a todas tus sesiones.",
     "blockedUsersSettings.youHavenTBlockedAnyone": "No has bloqueado a nadie.",
     "blockedUsersSettings.failed": "Error",
+
+    // src/lib/components/settings/IgnoredUsersSettings.svelte and other places
+    "ignoredUsers.title": "Usuarios ignorados",
+    "ignoredUsers.description":
+        "Los mensajes de los usuarios ignorados se contraen y puedes mostrar cualquiera de ellos. No recibes notificaciones suyas, y sus mensajes directos e invitaciones se ocultan. La lista se aplica a todas tus sesiones, pero es posible que otras aplicaciones no oculten nada.",
+    "ignoredUsers.enabled": "Ocultar a los usuarios ignorados",
+    "ignoredUsers.none": "No estás ignorando a nadie.",
+    "ignoredUsers.failed":
+        "No se pudo cambiar tu lista de ignorados. Inténtalo de nuevo.",
+    "ignoredUsers.messageFrom": "Mensaje de un usuario ignorado",
+    "ignoredUsers.showMessage": "Mostrar mensaje",
+    "ignoredUsers.invitesHidden":
+        "Invitaciones de usuarios ignorados: {count} ocultas.",
+    "ignoredUsers.invitesShown":
+        "Mostrando invitaciones de usuarios ignorados.",
+    "ignoredUsers.ignoreHint":
+        "Contrae sus mensajes. Puedes seguir mostrándolos.",
+    "ignoredUsers.blockHint": "Tu servidor deja de enviarte sus mensajes.",
     "hiddenStickerSendersSettings.stickersAreHiddenOnThisDevice":
         "Los stickers de estas personas están ocultos en este dispositivo. Sus mensajes siguen visibles.",
     "hiddenStickerSendersSettings.noneHidden":

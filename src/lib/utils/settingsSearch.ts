@@ -798,6 +798,11 @@ export const SETTINGS_SEARCH_INDEX: readonly SettingsSearchEntry[] = [
     // privacy (blocked users)
     {
         tab: "privacy",
+        label: t("ignoredUsers.title"),
+        keywords: ["ignore", "soft ignore", "hide messages", "unignore"],
+    },
+    {
+        tab: "privacy",
         label: t("settingsSearch.blockedUsers"),
         keywords: ["ignore", "unblock", "block a user"],
     },

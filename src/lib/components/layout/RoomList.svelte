@@ -1,4 +1,5 @@
 <script lang="ts">
+    import { hiddenSender } from "$lib/stores/softIgnore.svelte";
     import { untrack } from "svelte";
     import SoundConfetti from "./SoundConfetti.svelte";
     import { roomPrefetchRow } from "$lib/actions/roomPrefetchRow";
@@ -219,12 +220,16 @@
     /** Newest showable message in a room without copying its event arrays:
      *  pending local sends come after the live timeline, so check them first. */
     function latestRoomMessage(room: Room) {
+        const isSenderHidden = (id: string | undefined) => !!hiddenSender(id);
         const pending = room.getPendingEvents();
         if (pending.length > 0) {
-            const found = latestMessage(pending);
+            const found = latestMessage(pending, isSenderHidden);
             if (found) return found;
         }
-        return latestMessage(room.getLiveTimeline().getEvents());
+        return latestMessage(
+            room.getLiveTimeline().getEvents(),
+            isSenderHidden,
+        );
     }
 
     // Newest showable message per DM, shared by the preview line and the

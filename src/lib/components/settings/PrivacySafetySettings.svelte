@@ -1,4 +1,5 @@
 <script lang="ts">
+    import IgnoredUsersSettings from "$lib/components/settings/IgnoredUsersSettings.svelte";
     import SettingRow from "$lib/components/settings/SettingRow.svelte";
     import { t } from "$lib/i18n";
     import OptionSelector from "$lib/components/ui/OptionSelector.svelte";
@@ -317,6 +318,13 @@
             />
         </SettingRow>
     </section>
+
+    <h3
+        class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide"
+    >
+        {t("ignoredUsers.title")}
+    </h3>
+    <IgnoredUsersSettings />
 
     <h3
         class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide"

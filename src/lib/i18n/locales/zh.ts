@@ -51,6 +51,8 @@ const messages: Partial<Record<MessageKey, string>> = {
     "common.saving": "正在保存…",
     "common.unblock": "取消屏蔽",
     "common.block": "屏蔽",
+    "common.ignore": "忽略",
+    "common.stopIgnoring": "取消忽略",
     "common.closeMenu": "关闭菜单",
     "common.openRoomList": "打开房间列表",
     "common.uploading": "正在上传…",
@@ -285,9 +287,23 @@ const messages: Partial<Record<MessageKey, string>> = {
 
     // src/lib/components/settings/BlockedUsersSettings.svelte
     "blockedUsersSettings.messagesFromBlockedUsersAreHidden":
-        "被屏蔽用户的消息在所有房间中都会被隐藏。此列表存储在你的账户中，适用于你的所有会话。",
+        "你的服务器将不再向你发送被屏蔽用户的消息，因此无法显示新消息。如果想隐藏某人的消息但仍能阅读，请改为忽略此用户。此列表存储在你的账户中，适用于你的所有会话。",
     "blockedUsersSettings.youHavenTBlockedAnyone": "你还没有屏蔽任何人。",
     "blockedUsersSettings.failed": "失败",
+
+    // src/lib/components/settings/IgnoredUsersSettings.svelte and other places
+    "ignoredUsers.title": "已忽略的用户",
+    "ignoredUsers.description":
+        "被忽略用户的消息会被折叠，你可以逐条显示。你不会收到他们的通知，他们的私聊和邀请也会被隐藏。此列表适用于你的所有会话，但其他应用可能不会隐藏任何内容。",
+    "ignoredUsers.enabled": "隐藏已忽略的用户",
+    "ignoredUsers.none": "你没有忽略任何人。",
+    "ignoredUsers.failed": "无法更改忽略列表，请重试。",
+    "ignoredUsers.messageFrom": "来自被忽略用户的消息",
+    "ignoredUsers.showMessage": "显示消息",
+    "ignoredUsers.invitesHidden": "来自被忽略用户的邀请：已隐藏 {count} 条。",
+    "ignoredUsers.invitesShown": "正在显示来自被忽略用户的邀请。",
+    "ignoredUsers.ignoreHint": "折叠此用户的消息，你仍可以显示它们。",
+    "ignoredUsers.blockHint": "你的服务器将不再向你发送此用户的消息。",
     "hiddenStickerSendersSettings.stickersAreHiddenOnThisDevice":
         "来自这些用户的贴纸已在此设备上隐藏，其消息仍然可见。",
     "hiddenStickerSendersSettings.noneHidden": "你没有隐藏任何人的贴纸。",

@@ -51,6 +51,8 @@ const messages: Partial<Record<MessageKey, string>> = {
     "common.saving": "保存中…",
     "common.unblock": "ブロック解除",
     "common.block": "ブロック",
+    "common.ignore": "無視",
+    "common.stopIgnoring": "無視を解除",
     "common.closeMenu": "メニューを閉じる",
     "common.openRoomList": "ルーム一覧を開く",
     "common.uploading": "アップロード中…",
@@ -303,10 +305,28 @@ const messages: Partial<Record<MessageKey, string>> = {
     "appShell.yourNotificationReplyWasSavedAs":
         "通知からの返信を下書きとして保存しました",
     "blockedUsersSettings.messagesFromBlockedUsersAreHidden":
-        "ブロックしたユーザーのメッセージは、すべてのルームで非表示になります。リストはアカウントに保存され、すべてのセッションに適用されます。",
+        "ブロックしたユーザーのメッセージはホームサーバーから送信されなくなるため、新しいメッセージは表示できません。非表示にしつつ後から読めるようにするには、代わりに無視してください。リストはアカウントに保存され、すべてのセッションに適用されます。",
     "blockedUsersSettings.youHavenTBlockedAnyone":
         "ブロックしているユーザーはいません。",
     "blockedUsersSettings.failed": "失敗しました",
+
+    // src/lib/components/settings/IgnoredUsersSettings.svelte and other places
+    "ignoredUsers.title": "無視したユーザー",
+    "ignoredUsers.description":
+        "無視したユーザーのメッセージは折りたたまれ、個別に表示できます。通知は届かず、ダイレクトメッセージと招待も非表示になります。リストはすべてのセッションに適用されますが、他のアプリでは非表示にならない場合があります。",
+    "ignoredUsers.enabled": "無視したユーザーを非表示にする",
+    "ignoredUsers.none": "誰も無視していません。",
+    "ignoredUsers.failed":
+        "無視リストを変更できませんでした。もう一度お試しください。",
+    "ignoredUsers.messageFrom": "無視したユーザーからのメッセージ",
+    "ignoredUsers.showMessage": "メッセージを表示",
+    "ignoredUsers.invitesHidden":
+        "無視したユーザーからの招待: {count} 件を非表示にしました。",
+    "ignoredUsers.invitesShown": "無視したユーザーからの招待を表示しています。",
+    "ignoredUsers.ignoreHint":
+        "メッセージを折りたたみます。後から表示できます。",
+    "ignoredUsers.blockHint":
+        "ホームサーバーがこのユーザーのメッセージを送信しなくなります。",
     "hiddenStickerSendersSettings.stickersAreHiddenOnThisDevice":
         "これらのユーザーのスタンプはこの端末で非表示になります。メッセージは引き続き表示されます。",
     "hiddenStickerSendersSettings.noneHidden":

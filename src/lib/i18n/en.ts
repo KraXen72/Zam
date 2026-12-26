@@ -80,6 +80,8 @@ export const en = {
     "common.saving": "Saving…",
     "common.unblock": "Unblock",
     "common.block": "Block",
+    "common.ignore": "Ignore",
+    "common.stopIgnoring": "Stop ignoring",
     "common.closeMenu": "Close menu",
     "common.openRoomList": "Open room list",
     "common.uploading": "Uploading…",
@@ -326,10 +328,26 @@ export const en = {
 
     // src/lib/components/settings/BlockedUsersSettings.svelte
     "blockedUsersSettings.messagesFromBlockedUsersAreHidden":
-        "Messages from blocked users are hidden in every room. The list is stored on your account and applies to all your sessions.",
+        "Your homeserver stops sending you messages from blocked users, so new ones can't be shown. To hide someone's messages but still be able to read them, ignore them instead. The list is stored on your account and applies to all your sessions.",
     "blockedUsersSettings.youHavenTBlockedAnyone":
         "You haven't blocked anyone.",
     "blockedUsersSettings.failed": "Failed",
+
+    // src/lib/components/settings/IgnoredUsersSettings.svelte and other places
+    "ignoredUsers.title": "Ignored users",
+    "ignoredUsers.description":
+        "Messages from ignored users are collapsed, and you can show any of them. You aren't notified about them, and DMs and invites from these users are hidden. The list applies to all your sessions, but other apps may not hide anything.",
+    "ignoredUsers.enabled": "Hide ignored users",
+    "ignoredUsers.none": "You aren't ignoring anyone.",
+    "ignoredUsers.failed": "Couldn't change your ignore list. Try again.",
+    "ignoredUsers.messageFrom": "Message from an ignored user",
+    "ignoredUsers.showMessage": "Show message",
+    "ignoredUsers.invitesHidden": "Invites from ignored users: {count} hidden.",
+    "ignoredUsers.invitesShown": "Showing invites from ignored users.",
+    "ignoredUsers.ignoreHint":
+        "Collapses their messages. You can still show them.",
+    "ignoredUsers.blockHint":
+        "Your homeserver stops sending you their messages.",
 
     // src/lib/components/settings/HiddenStickerSendersSettings.svelte
     "hiddenStickerSendersSettings.stickersAreHiddenOnThisDevice":

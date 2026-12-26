@@ -1,4 +1,8 @@
 <script lang="ts">
+    import {
+        isUserIgnored,
+        setUserIgnored,
+    } from "$lib/stores/softIgnore.svelte";
     import { t } from "$lib/i18n";
     import type { Room } from "matrix-js-sdk";
     import Portal from "$lib/components/ui/Portal.svelte";
@@ -115,6 +119,7 @@
     // matters while they are sharing sound.
     const sharesAudio = $derived(participantHasShareAudio(userId));
     const blocked = $derived(isUserBlocked(userId));
+    const ignored = $derived(isUserIgnored(userId));
 
     // Device enumeration for self audio device switching.
     let mics = $state<{ id: string; label: string }[]>([]);
@@ -252,7 +257,8 @@
     // SDK store (up to 15s), so an unguarded second click would run the action
     // twice: two concurrent createDirectMessage calls can both miss the
     // existing-DM check and leave the user with two DM rooms for one contact.
-    type MenuAction = "message" | "block" | "kick" | "ban" | "disconnect";
+    type MenuAction =
+        "message" | "ignore" | "block" | "kick" | "ban" | "disconnect";
     let pending = $state<MenuAction | null>(null);
     // Which moderation action is armed for confirmation — mirrors
     // UserProfileCard's `confirming` flow (UX-07).
@@ -350,6 +356,11 @@
             setActiveRoom(roomId);
         },
         t("callParticipantMenu.couldNotOpenADirectMessage"),
+    );
+    const onToggleIgnore = act(
+        "ignore",
+        async () => setUserIgnored(userId, !ignored),
+        t("ignoredUsers.failed"),
     );
     const onToggleBlock = act(
         "block",
@@ -679,7 +690,19 @@
         <div class="w-full h-px bg-zam-divider my-1"></div>
 
         <button
+            onclick={onToggleIgnore}
+            disabled={pending !== null}
+            title={t("ignoredUsers.ignoreHint")}
+            class="w-full text-start px-3 py-1.5 text-sm text-zam-textPrimary hover:bg-zam-messageHover transition-colors disabled:opacity-50"
+            >{pending === "ignore"
+                ? t("common.saving")
+                : ignored
+                  ? t("common.stopIgnoring")
+                  : t("common.ignore")}</button
+        >
+        <button
             onclick={onToggleBlock}
+            title={t("ignoredUsers.blockHint")}
             disabled={pending !== null}
             class="w-full text-start px-3 py-1.5 text-sm text-zam-danger hover:bg-zam-danger hover:text-white transition-colors disabled:opacity-50"
             >{pending === "block"
