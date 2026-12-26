@@ -1373,7 +1373,13 @@ details[open] > summary > .disclosure-arrow {
 }
 
 /* AMOLED: every surface is #000, so the server rail needs a hairline to
-   separate it from the channel list beside it. */
+   separate it from the channel list beside it. The rail also lies behind the
+   phone's status bar, where the line would show, so it starts below that. */
 :root[data-theme="amoled"] .space-rail {
-    border-inline-end: 1px solid rgba(255, 255, 255, 0.15);
+    border-inline-end: 1px solid;
+    border-image: linear-gradient(
+            transparent env(safe-area-inset-top, 0px),
+            rgba(255, 255, 255, 0.15) 0
+        )
+        0 1;
 }
