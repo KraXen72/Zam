@@ -2476,13 +2476,10 @@
                         setReceiptOverride(room.roomId, choice)}
                 />
             </div>
-            <div>
-                <p class="section-heading mb-2">
-                    {t("roomSettings.mediaPreviews")}
-                </p>
+            <SettingRow title={t("roomSettings.mediaPreviews")}>
                 <Select
                     label={t("roomSettings.mediaPreviews")}
-                    class="w-full"
+                    variant="row"
                     value={mediaPreviewOverride ?? "default"}
                     onchange={onRoomMediaPreviewsChange}
                 >
@@ -2497,7 +2494,7 @@
                     >
                     <option value="off">{mediaPreviewLabel("off")}</option>
                 </Select>
-            </div>
+            </SettingRow>
         </div>
 
         <!-- ── Security ────────────────────────────────────────── -->
