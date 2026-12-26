@@ -791,18 +791,14 @@ details[open] > summary > .disclosure-arrow {
 
     @media (hover: hover) {
         .icon-button:hover:not(:disabled) {
-            background-image: linear-gradient(
-                var(--zam-hover),
-                var(--zam-hover)
-            );
+            background-image: theme("backgroundImage.hover");
             color: var(--zam-text-primary);
         }
     }
 
     .icon-button:active:not(:disabled) {
         background-image:
-            linear-gradient(var(--zam-hover), var(--zam-hover)),
-            linear-gradient(var(--zam-hover), var(--zam-hover));
+            theme("backgroundImage.hover"), theme("backgroundImage.hover");
         color: var(--zam-text-primary);
     }
 
@@ -998,10 +994,7 @@ details[open] > summary > .disclosure-arrow {
 
     @media (hover: hover) {
         .row-control:hover:enabled {
-            background-image: linear-gradient(
-                var(--zam-hover),
-                var(--zam-hover)
-            );
+            background-image: theme("backgroundImage.hover");
         }
     }
 
@@ -1121,10 +1114,7 @@ details[open] > summary > .disclosure-arrow {
         }
 
         .button-secondary:hover:enabled {
-            background-image: linear-gradient(
-                var(--zam-hover),
-                var(--zam-hover)
-            );
+            background-image: theme("backgroundImage.hover");
         }
 
         .button-danger:hover:enabled {
