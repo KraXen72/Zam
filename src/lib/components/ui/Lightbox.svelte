@@ -128,6 +128,7 @@
     import {
         authedMediaBlobUrl,
         fallbackDecodedUrl,
+        isAuthedMediaUrl,
     } from "$lib/stores/mediaAuth.svelte";
     import { isSvg } from "$lib/utils/attachmentMime";
     import type { EncryptedFileInfo } from "$lib/utils/decryptAttachment";
@@ -300,7 +301,22 @@
                 await saveObjectUrl(videoBlobUrl, name, { quiet });
                 return;
             }
-            if (encryptedFile && (vector || !src.startsWith("blob:"))) {
+            if (encryptedFile) {
+                // Already decrypted: save that copy. Reading a blob URL back
+                // can fail, and then the file is downloaded again.
+                const held =
+                    !vector && src.startsWith("blob:")
+                        ? await fetch(src)
+                              .then((res) => res.blob())
+                              .catch(() => null)
+                        : null;
+                if (held) {
+                    await saveBlob(held, name, {
+                        quiet,
+                        mime: held.type || mimetype || undefined,
+                    });
+                    return;
+                }
                 await saveAttachment(encryptedFile, name, {
                     quiet,
                     mime: mimetype || undefined,
@@ -349,7 +365,10 @@
             console.error("Failed to download media", err);
             if (
                 err instanceof NotMediaError ||
-                err instanceof StorageFullError
+                err instanceof StorageFullError ||
+                encryptedFile ||
+                !/^https?:/i.test(src) ||
+                isAuthedMediaUrl(src)
             ) {
                 showErrorToast(
                     saveErrorText(
@@ -360,7 +379,7 @@
                 return;
             }
             // Last resort (e.g. a CORS-blocked foreign image): open it.
-            if (src) window.open(src, "_blank", "noopener,noreferrer");
+            window.open(src, "_blank", "noopener,noreferrer");
         }
     }
 
