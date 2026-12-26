@@ -6,6 +6,8 @@ This file provides guidance to coding agents working with code in this repositor
 TypeScript + Tailwind, built on matrix-js-sdk (rust-crypto) and livekit-client. One static build
 ships to the web/PWA, Electron (`electron/`), and Android and iOS via Capacitor (`android/`, `ios/`).
 
+ownership: instrumental
+
 **Read [ARCHITECTURE.md](ARCHITECTURE.md) before non-trivial work.** It is the authoritative
 design document (data flow, SDK boundary, stores, UI slot system, subsystems such as E2EE, calls,
 push, service worker, plugins, updates). This file only summarises what you need most often.
