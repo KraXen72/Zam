@@ -71,6 +71,18 @@ html,
     animation: message-highlight-fade 2s ease-out forwards;
 }
 
+/* Fades back to the element's own background, which a setting row has. */
+@keyframes setting-highlight-fade {
+    0%,
+    70% {
+        background-color: rgb(var(--zam-mention-highlight-rgb) / 0.35);
+    }
+}
+
+.setting-highlight {
+    animation: setting-highlight-fade 2s ease-out;
+}
+
 :root {
     color-scheme: dark;
     /* Outer corners of grouped rows and tiles (.row-group, .setting-row). */

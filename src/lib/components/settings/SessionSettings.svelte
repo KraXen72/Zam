@@ -512,7 +512,10 @@
             </SettingRow>
         {/if}
     </div>
-    <div class="flex items-center justify-between gap-3">
+    <div
+        class="flex items-center justify-between gap-3"
+        data-setting-anchor="security-sessions"
+    >
         <p class="text-xs text-zam-textMuted">
             {t("sessionSettings.devicesCurrentlySignedInToThis")}
         </p>

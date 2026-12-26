@@ -1460,7 +1460,7 @@
         </section>
 
         <!-- Repos -->
-        <section>
+        <section data-setting-anchor="plugins-repos">
             <p class="section-heading mb-3">
                 {t("pluginsSettings.repos")}
             </p>

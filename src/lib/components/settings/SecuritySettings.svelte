@@ -790,7 +790,7 @@
          placeholder underneath it is indistinguishable from a fresh account.
          While the first read is on its way the rows are already there, so that
          nothing below them moves. -->
-    <section>
+    <section data-setting-anchor="security-status">
         {#if panel.state === "loading" || (status && showRows)}
             {#if panel.stale}
                 {@render staleMarker()}
@@ -1340,7 +1340,7 @@
          means "we don't know" — and that line is what talks users into resetting
          recovery they still have (audit CRYPTO-02). The notice above covers it. -->
     {#if showSections && backup}
-        <section class="space-y-3">
+        <section class="space-y-3" data-setting-anchor="security-backup">
             {#if badge}
                 {@render statusLine(
                     t("securitySettings.messageHistoryBackup"),
