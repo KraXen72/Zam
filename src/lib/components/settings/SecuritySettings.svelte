@@ -1004,7 +1004,7 @@
                         </p>
                     {/if}
                     <label
-                        class="flex items-start gap-2 text-xs text-zam-textMuted cursor-pointer"
+                        class="flex items-start gap-2 text-xs text-zam-textMuted"
                     >
                         <input
                             type="checkbox"

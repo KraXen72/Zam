@@ -2129,7 +2129,7 @@
                 >
                 <button
                     onclick={closeModal}
-                    class="flex-1 py-1.5 rounded text-sm font-semibold bg-zam-backgroundTertiary hover:bg-zam-messageHover text-zam-textPrimary transition-colors"
+                    class="flex-1 py-1.5 rounded text-sm font-semibold bg-zam-backgroundTertiary hover:bg-hover text-zam-textPrimary transition-colors"
                     >{t("common.cancel")}</button
                 >
             </div>
@@ -2152,7 +2152,7 @@
                     {#each candidates as room}
                         <button
                             onclick={() => submitAddRoom(room.roomId)}
-                            class="w-full text-start px-3 py-2 rounded text-sm text-zam-textSecondary hover:bg-zam-messageHover hover:text-zam-textPrimary transition-colors flex items-center gap-2"
+                            class="w-full text-start px-3 py-2 rounded text-sm text-zam-textSecondary hover:bg-hover hover:text-zam-textPrimary transition-colors flex items-center gap-2"
                         >
                             <Avatar
                                 src={getRoomAvatar(room)}
@@ -2187,24 +2187,24 @@
             {#if cm.kind === "space"}
                 <button
                     onclick={() => handleOpenSpaceSettings(cm.spaceId)}
-                    class="menu-row w-full flex items-center gap-2 text-zam-textPrimary hover:bg-zam-accent hover:text-white text-start"
+                    class="menu-row w-full flex items-center gap-2 text-zam-textPrimary hover:bg-hover text-start"
                     >{t("spaceSidebar.spaceSettings")}</button
                 >
                 {#if (void roomsState.roomsTick, canInviteToRoom(cm.spaceId))}
                     <button
                         onclick={() => handleInviteToSpace(cm.spaceId)}
-                        class="menu-row w-full flex items-center gap-2 text-zam-textPrimary hover:bg-zam-accent hover:text-white text-start"
+                        class="menu-row w-full flex items-center gap-2 text-zam-textPrimary hover:bg-hover text-start"
                         >{t("common.invitePeople")}</button
                     >
                 {/if}
                 <button
                     onclick={() => handleCopySpaceLink(cm.spaceId)}
-                    class="menu-row w-full flex items-center gap-2 text-zam-textPrimary hover:bg-zam-accent hover:text-white text-start"
+                    class="menu-row w-full flex items-center gap-2 text-zam-textPrimary hover:bg-hover text-start"
                     >{t("spaceSidebar.copySpaceLink")}</button
                 >
                 <button
                     onclick={() => handleMarkSpaceRead(cm.spaceId)}
-                    class="menu-row w-full flex items-center gap-2 text-zam-textPrimary hover:bg-zam-accent hover:text-white text-start"
+                    class="menu-row w-full flex items-center gap-2 text-zam-textPrimary hover:bg-hover text-start"
                     >{t("spaceSidebar.markAsRead")}</button
                 >
                 <div class="w-full h-px bg-zam-divider my-1"></div>
@@ -2223,7 +2223,7 @@
                                 val as RoomNotificationSetting,
                             )}
                         aria-pressed={currentNotif === val}
-                        class="menu-row w-full flex items-center gap-2 text-zam-textPrimary hover:bg-zam-accent hover:text-white text-start"
+                        class="menu-row w-full flex items-center gap-2 text-zam-textPrimary hover:bg-hover text-start"
                     >
                         <span class="w-3 flex items-center justify-center">
                             {#if currentNotif === val}<Circle
@@ -2242,7 +2242,7 @@
                                 "create-room",
                                 cm.spaceId,
                             )}
-                        class="menu-row w-full flex items-center gap-2 text-zam-textPrimary hover:bg-zam-accent hover:text-white text-start"
+                        class="menu-row w-full flex items-center gap-2 text-zam-textPrimary hover:bg-hover text-start"
                         >{t("spaceSidebar.createRoom")}</button
                     >
                     <button
@@ -2251,12 +2251,12 @@
                                 "create-space",
                                 cm.spaceId,
                             )}
-                        class="menu-row w-full flex items-center gap-2 text-zam-textPrimary hover:bg-zam-accent hover:text-white text-start"
+                        class="menu-row w-full flex items-center gap-2 text-zam-textPrimary hover:bg-hover text-start"
                         >{t("spaceSidebar.createSubspace")}</button
                     >
                     <button
                         onclick={() => openAddRoom(cm.spaceId)}
-                        class="menu-row w-full flex items-center gap-2 text-zam-textPrimary hover:bg-zam-accent hover:text-white text-start"
+                        class="menu-row w-full flex items-center gap-2 text-zam-textPrimary hover:bg-hover text-start"
                         >{t("spaceSidebar.addExistingRoom")}</button
                     >
                 {/if}
@@ -2265,14 +2265,14 @@
                     <button
                         onclick={() =>
                             handleRemoveFromFolder(cm.spaceId, cm.folderId!)}
-                        class="menu-row w-full flex items-center gap-2 text-zam-textPrimary hover:bg-zam-accent hover:text-white text-start"
+                        class="menu-row w-full flex items-center gap-2 text-zam-textPrimary hover:bg-hover text-start"
                         >{t("spaceSidebar.removeFromFolder")}</button
                     >
                     <div class="w-full h-px bg-zam-divider my-1"></div>
                 {:else}
                     <button
                         onclick={() => handleNewFolder(cm.spaceId)}
-                        class="menu-row w-full flex items-center gap-2 text-zam-textPrimary hover:bg-zam-accent hover:text-white text-start"
+                        class="menu-row w-full flex items-center gap-2 text-zam-textPrimary hover:bg-hover text-start"
                         >{t("spaceSidebar.newFolder")}</button
                     >
                     <div class="w-full h-px bg-zam-divider my-1"></div>
@@ -2288,26 +2288,26 @@
                 {:else}
                     <button
                         onclick={() => (leaveConfirmId = cm.spaceId)}
-                        class="menu-row w-full flex items-center gap-2 text-zam-danger hover:bg-zam-danger hover:text-white text-start"
+                        class="menu-row w-full flex items-center gap-2 text-zam-danger hover:bg-hover text-start"
                         >{t("spaceSidebar.leaveSpace")}</button
                     >
                 {/if}
             {:else if cm.kind === "pinned"}
                 <button
                     onclick={() => handleUnpinRoom(cm.roomId)}
-                    class="menu-row w-full flex items-center gap-2 text-zam-textPrimary hover:bg-zam-accent hover:text-white text-start"
+                    class="menu-row w-full flex items-center gap-2 text-zam-textPrimary hover:bg-hover text-start"
                     >{t("pinnedRooms.unpinFromSidebar")}</button
                 >
             {:else if cm.kind === "folder"}
                 <button
                     onclick={() => openColorPicker(cm.folderId)}
-                    class="menu-row w-full flex items-center gap-2 text-zam-textPrimary hover:bg-zam-accent hover:text-white text-start"
+                    class="menu-row w-full flex items-center gap-2 text-zam-textPrimary hover:bg-hover text-start"
                     >{t("spaceSidebar.setColor")}</button
                 >
                 <div class="w-full h-px bg-zam-divider my-1"></div>
                 <button
                     onclick={() => handleDissolveFolder(cm.folderId)}
-                    class="menu-row w-full flex items-center gap-2 text-zam-danger hover:bg-zam-danger hover:text-white text-start"
+                    class="menu-row w-full flex items-center gap-2 text-zam-danger hover:bg-hover text-start"
                     >{t("spaceSidebar.dissolveFolder")}</button
                 >
             {/if}

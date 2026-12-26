@@ -39,7 +39,7 @@
     onclick={() => onChange(!checked)}
     class="relative flex-shrink-0 rounded-full transition-colors {size.track} {checked
         ? 'bg-zam-accent'
-        : 'bg-zam-switchOff'} disabled:opacity-50 disabled:cursor-not-allowed"
+        : 'bg-zam-switchOff'} disabled:opacity-50"
     {title}
 >
     <span

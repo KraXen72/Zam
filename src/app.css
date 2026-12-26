@@ -768,7 +768,48 @@ details[open] > summary > .disclosure-arrow {
     }
 }
 
+/* Controls keep the arrow cursor, as in a desktop app. Only links in text get
+   the hand. */
+@layer base {
+    button,
+    [role="button"],
+    select,
+    summary,
+    label {
+        cursor: default;
+    }
+}
+
 @layer components {
+    /* A button that is only an icon: muted, without a background until it is
+       hovered. Size and padding come from utilities. Touchscreens keep `:hover`
+       on the last thing tapped, so there it shows while the finger is down. */
+    .icon-button {
+        border-radius: 4px;
+        color: var(--zam-text-muted);
+    }
+
+    @media (hover: hover) {
+        .icon-button:hover:not(:disabled) {
+            background-image: linear-gradient(
+                var(--zam-hover),
+                var(--zam-hover)
+            );
+            color: var(--zam-text-primary);
+        }
+    }
+
+    .icon-button:active:not(:disabled) {
+        background-image:
+            linear-gradient(var(--zam-hover), var(--zam-hover)),
+            linear-gradient(var(--zam-hover), var(--zam-hover));
+        color: var(--zam-text-primary);
+    }
+
+    .icon-button:disabled {
+        opacity: 0.5;
+    }
+
     /* Rows of a context menu. BottomSheet shows the same rows on phones, with
        larger text and the sheet's wider margin. */
     .menu-row {
@@ -1039,6 +1080,7 @@ details[open] > summary > .disclosure-arrow {
         padding: 0 14px;
         font-weight: 500;
         white-space: nowrap;
+        cursor: default;
         transition: background-color 0.15s;
     }
 
@@ -1050,7 +1092,6 @@ details[open] > summary > .disclosure-arrow {
 
     .button:disabled {
         opacity: 0.5;
-        cursor: not-allowed;
     }
 
     .button-primary {
@@ -1074,7 +1115,10 @@ details[open] > summary > .disclosure-arrow {
         }
 
         .button-secondary:hover:enabled {
-            filter: brightness(1.12);
+            background-image: linear-gradient(
+                var(--zam-hover),
+                var(--zam-hover)
+            );
         }
 
         .button-danger:hover:enabled {

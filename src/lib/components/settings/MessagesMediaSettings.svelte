@@ -941,7 +941,7 @@
                     }}
                 >
                     <summary
-                        class="cursor-pointer text-xs text-zam-textMuted hover:text-zam-textPrimary"
+                        class=" text-xs text-zam-textMuted hover:text-zam-textPrimary"
                         ><DisclosureArrow />{t(
                             "messagesMediaSettings.discordRefreshServiceUseOwn",
                         )}</summary
@@ -1014,7 +1014,7 @@
                 {#if customBank}
                     <button
                         type="button"
-                        class="px-2 py-1 rounded text-xs text-zam-danger hover:bg-zam-danger hover:text-white disabled:opacity-50 transition-colors"
+                        class="px-2 py-1 rounded text-xs text-zam-danger hover:bg-hover disabled:opacity-50 transition-colors"
                         onclick={removeCustomBank}
                         disabled={bankUploadBusy}
                     >

@@ -539,7 +539,7 @@
                             disabled={uploading}
                             aria-expanded={stagedPicker}
                             aria-label={t("soundboard.emoji")}
-                            class="min-w-[2.5rem] px-2 py-1 rounded bg-zam-backgroundSecondary hover:bg-zam-messageHover disabled:opacity-50"
+                            class="min-w-[2.5rem] px-2 py-1 rounded bg-zam-backgroundSecondary hover:bg-hover disabled:opacity-50"
                         >
                             {#if stagedEmoji}
                                 <span class="inline-flex align-middle"
@@ -559,7 +559,7 @@
                                 type="button"
                                 onclick={() => (stagedEmoji = "")}
                                 disabled={uploading}
-                                class="px-2 py-1 rounded text-xs text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover disabled:opacity-50"
+                                class="px-2 py-1 rounded text-xs text-zam-textMuted hover:text-zam-textPrimary hover:bg-hover disabled:opacity-50"
                             >
                                 {t("soundboard.clearEmoji")}
                             </button>
@@ -607,7 +607,7 @@
                             disabled={pending === `${pack.id}:global`}
                             aria-pressed={!!pack.global}
                             title={t("soundboard.useEverywhereHint")}
-                            class="px-2 py-1 rounded text-xs hover:bg-zam-messageHover disabled:opacity-50 {pack.global
+                            class="px-2 py-1 rounded text-xs hover:bg-hover disabled:opacity-50 {pack.global
                                 ? 'text-zam-accent font-semibold'
                                 : 'text-zam-textPrimary'}"
                         >
@@ -617,7 +617,7 @@
                         </button>
                         <button
                             onclick={() => addToMine(pack.sounds)}
-                            class="px-2 py-1 rounded text-xs text-zam-textPrimary hover:bg-zam-messageHover"
+                            class="px-2 py-1 rounded text-xs text-zam-textPrimary hover:bg-hover"
                         >
                             {t("soundboard.addToMine")}
                         </button>
@@ -626,7 +626,7 @@
                                 onclick={() =>
                                     (question = { kind: "delete", pack })}
                                 disabled={pending === `${pack.id}:pack`}
-                                class="px-2 py-1 rounded text-xs text-zam-danger hover:bg-zam-messageHover disabled:opacity-50"
+                                class="px-2 py-1 rounded text-xs text-zam-danger hover:bg-hover disabled:opacity-50"
                             >
                                 {t("soundboard.deletePack")}
                             </button>
@@ -642,7 +642,7 @@
                             </span>
                             <button
                                 onclick={stopNormalizing}
-                                class="px-2 py-1 rounded text-xs text-zam-textPrimary hover:bg-zam-messageHover"
+                                class="px-2 py-1 rounded text-xs text-zam-textPrimary hover:bg-hover"
                             >
                                 {t("soundboard.normalizeStop")}
                             </button>
@@ -651,7 +651,7 @@
                                 onclick={() =>
                                     (question = { kind: "normalize", pack })}
                                 disabled={normalizing !== null || uploading}
-                                class="px-2 py-1 rounded text-xs text-zam-textPrimary hover:bg-zam-messageHover disabled:opacity-50"
+                                class="px-2 py-1 rounded text-xs text-zam-textPrimary hover:bg-hover disabled:opacity-50"
                             >
                                 {t("soundboard.normalize")}
                             </button>
@@ -662,7 +662,7 @@
                     <div class="setting-row">
                         <button
                             onclick={() => previewSound(sound)}
-                            class="p-2 rounded-full text-zam-textPrimary hover:bg-zam-messageHover"
+                            class="p-2 rounded-full text-zam-textPrimary hover:bg-hover"
                             title={t("soundboard.preview")}
                             aria-label={t("soundboard.preview")}
                         >
@@ -700,7 +700,7 @@
                         {#if room}
                             <button
                                 onclick={() => addToMine([sound])}
-                                class="px-2 py-1 rounded text-xs text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover"
+                                class="px-2 py-1 rounded text-xs text-zam-textMuted hover:text-zam-textPrimary hover:bg-hover"
                             >
                                 {t("soundboard.addToMine")}
                             </button>
@@ -710,7 +710,7 @@
                                 onclick={() =>
                                     (renamingKey = soundKey(pack, sound))}
                                 disabled={pending !== null}
-                                class="px-2 py-1 rounded text-xs text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover disabled:opacity-50"
+                                class="px-2 py-1 rounded text-xs text-zam-textMuted hover:text-zam-textPrimary hover:bg-hover disabled:opacity-50"
                             >
                                 {t("common.rename")}
                             </button>
@@ -719,7 +719,7 @@
                                 disabled={pending === soundKey(pack, sound)}
                                 aria-expanded={emojiEditKey ===
                                     soundKey(pack, sound)}
-                                class="px-2 py-1 rounded text-xs text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover disabled:opacity-50"
+                                class="px-2 py-1 rounded text-xs text-zam-textMuted hover:text-zam-textPrimary hover:bg-hover disabled:opacity-50"
                             >
                                 {t("soundboard.editEmoji")}
                             </button>
@@ -727,7 +727,7 @@
                                 onclick={() => remove(pack, sound)}
                                 disabled={pending ===
                                     `${pack.id}:${sound.name}`}
-                                class="p-1 rounded text-zam-textMuted hover:text-zam-danger hover:bg-zam-messageHover disabled:opacity-50"
+                                class="icon-button p-1"
                                 title={t("soundboard.remove")}
                                 aria-label={t("soundboard.remove")}
                             >
@@ -743,7 +743,7 @@
                                     onclick={() =>
                                         setSoundEmoji(pack, sound, undefined)}
                                     disabled={pending === soundKey(pack, sound)}
-                                    class="px-2 py-1 rounded text-xs text-zam-danger hover:bg-zam-messageHover disabled:opacity-50"
+                                    class="px-2 py-1 rounded text-xs text-zam-danger hover:bg-hover disabled:opacity-50"
                                 >
                                     {t("soundboard.clearEmoji")}
                                 </button>

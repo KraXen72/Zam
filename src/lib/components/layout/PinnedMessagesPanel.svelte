@@ -151,7 +151,7 @@
                     {@const avatarUrl = getMemberAvatar(room, sender)}
                     {@const name = getMemberName(room, sender)}
                     <div
-                        class="p-2 rounded-lg hover:bg-zam-messageHover transition-colors group"
+                        class="p-2 rounded-lg hover:bg-hover transition-colors group"
                     >
                         <div class="flex items-center gap-2 mb-1">
                             <Avatar
@@ -223,7 +223,7 @@
                                         }
                                     }}
                                     disabled={pendingUnpin.has(event.getId()!)}
-                                    class="{linkSize} text-zam-textMuted hover:text-zam-danger transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                                    class="{linkSize} text-zam-textMuted hover:text-zam-danger transition-colors disabled:opacity-50"
                                     >{t("pinnedMessagesPanel.unpin")}</button
                                 >
                             {/if}

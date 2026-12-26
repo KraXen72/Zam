@@ -99,7 +99,7 @@
             ? "!hidden"
             : desktopRow
               ? "row-control row-select"
-              : `field cursor-pointer ${className}`}
+              : `field ${className}`}
     >
         {@render children()}
     </select>
@@ -157,7 +157,7 @@
                         aria-selected={option.selected}
                         disabled={option.disabled}
                         onclick={() => choose(start + optionIndex)}
-                        class="menu-row w-full min-h-11 flex items-center gap-3 text-start text-zam-textPrimary active:bg-zam-messageHover disabled:opacity-40"
+                        class="menu-row w-full min-h-11 flex items-center gap-3 text-start text-zam-textPrimary hover:bg-hover disabled:opacity-40"
                     >
                         <span class="flex-1 min-w-0">{option.label}</span>
                         {#if option.selected}

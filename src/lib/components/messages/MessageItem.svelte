@@ -575,7 +575,7 @@
     // Elements that own their own tap/gesture — a row tap/hold must defer to
     // them (links, buttons, media, reaction pills, the composer, etc.).
     const INTERACTIVE_TARGET_SELECTOR =
-        "button, a, input, textarea, select, video, audio, [role='button'], [contenteditable='true'], .cursor-pointer";
+        "button, a, input, textarea, select, video, audio, [role='button'], [contenteditable='true'], .";
 
     let previousTap: TapPoint | null = null;
 
@@ -3670,7 +3670,7 @@
     isBeingEdited
         ? ''
         : 'rounded'} transition-colors touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-zam-accent {selectionOn
-        ? '!ps-12 cursor-pointer'
+        ? '!ps-12'
         : ''} {selected ? 'bg-zam-accent/10' : ''} {mentionHighlight
         ? 'bg-zam-warning/10 shadow-[inset_3px_0_0_var(--zam-warning)] mirror:shadow-[inset_-3px_0_0_var(--zam-warning)]'
         : isBeingEdited
@@ -3813,7 +3813,7 @@
                         }}
                         title={displayName}
                         style:color={nameColour}
-                        class="min-w-0 truncate font-semibold text-sm text-zam-textPrimary hover:underline cursor-pointer"
+                        class="min-w-0 truncate font-semibold text-sm text-zam-textPrimary hover:underline"
                     >
                         {displayName}
                     </button>
@@ -4000,7 +4000,7 @@
                     {#if msgtype !== "m.file" && (content?.file || content?.url)}
                         <button
                             onclick={downloadAttachment}
-                            class="p-1.5 rounded text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover transition-colors flex-shrink-0"
+                            class="icon-button p-1.5 flex-shrink-0"
                             title={t("messageItem.download")}
                             aria-label={t("messageItem.download")}
                         >
@@ -4051,7 +4051,7 @@
                         {#if isEdited}
                             <button
                                 type="button"
-                                class="ms-1 cursor-pointer bg-transparent p-0 text-xs text-zam-textMuted hover:underline"
+                                class="ms-1 bg-transparent p-0 text-xs text-zam-textMuted hover:underline"
                                 title={t("editHistory.open")}
                                 aria-label={t("editHistory.open")}
                                 onclick={onEditedLabelClick}
@@ -4125,7 +4125,7 @@
                         -->
                             <button
                                 type="button"
-                                class="reply-quote flex w-full text-start items-start gap-1 mb-1 rounded cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-zam-accent"
+                                class="reply-quote flex w-full text-start items-start gap-1 mb-1 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-zam-accent"
                                 class:justify-end={bubble.alignOwn}
                                 onclick={(e) => {
                                     e.preventDefault();
@@ -4173,7 +4173,7 @@
                              from the keyboard and read identically to assistive tech. -->
                             <button
                                 type="button"
-                                class="reply-quote flex w-full text-start items-start gap-1 mb-1 rounded cursor-pointer opacity-60 hover:opacity-80 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-zam-accent"
+                                class="reply-quote flex w-full text-start items-start gap-1 mb-1 rounded opacity-60 hover:opacity-80 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-zam-accent"
                                 class:justify-end={bubble.alignOwn}
                                 onclick={(e) => {
                                     e.preventDefault();
@@ -4369,7 +4369,7 @@
                                 {#if spoilerHidden}
                                     <button
                                         type="button"
-                                        class="absolute inset-x-0 bottom-0 top-1 z-10 flex items-center justify-center rounded-lg bg-zam-backgroundDark text-sm font-bold uppercase tracking-wide text-zam-textPrimary hover:bg-zam-backgroundTertiary"
+                                        class="absolute inset-x-0 bottom-0 top-1 z-10 flex items-center justify-center rounded-lg bg-zam-backgroundDark text-sm font-bold uppercase tracking-wide text-zam-textPrimary hover:bg-hover"
                                         aria-label={t(
                                             "messageItem.revealSpoiler",
                                         )}
@@ -4413,7 +4413,7 @@
                                             {#if senderThumbUrl}
                                                 <button
                                                     type="button"
-                                                    class="block cursor-pointer"
+                                                    class="block"
                                                     title={mediaFilename ||
                                                         undefined}
                                                     onclick={openImageUpload}
@@ -4499,7 +4499,7 @@
                                                             undefined}
                                                         width={imageBox.width}
                                                         height={imageBox.height}
-                                                        class="max-w-full h-auto rounded-lg object-contain cursor-pointer block"
+                                                        class="max-w-full h-auto rounded-lg object-contain block"
                                                         loading="lazy"
                                                         use:fullImage={imageOriginal}
                                                         data-own-retry
@@ -4518,8 +4518,8 @@
                                                         title={mediaFilename ||
                                                             undefined}
                                                         class={isSvgImage
-                                                            ? "w-96 max-w-full max-h-96 h-auto rounded-lg object-contain cursor-pointer block"
-                                                            : "max-w-lg w-full max-h-96 rounded-lg object-contain cursor-pointer block"}
+                                                            ? "w-96 max-w-full max-h-96 h-auto rounded-lg object-contain block"
+                                                            : "max-w-lg w-full max-h-96 rounded-lg object-contain block"}
                                                         loading="lazy"
                                                         use:fullImage={imageOriginal}
                                                         data-own-retry
@@ -4793,7 +4793,7 @@
                                 {#if fileUrl || file}
                                     <button
                                         onclick={downloadAttachment}
-                                        class="p-1.5 rounded text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover transition-colors flex-shrink-0"
+                                        class="icon-button p-1.5 flex-shrink-0"
                                         title={t("messageItem.download")}
                                     >
                                         <svg
@@ -4813,7 +4813,7 @@
                                     type="button"
                                     onclick={addFileAsWidget}
                                     disabled={addingWidget}
-                                    class="mt-1 flex items-center gap-1.5 px-2.5 py-1.5 rounded text-xs font-medium text-zam-accent bg-zam-backgroundTertiary hover:bg-zam-messageHover transition-colors disabled:opacity-50"
+                                    class="mt-1 flex items-center gap-1.5 px-2.5 py-1.5 rounded text-xs font-medium text-zam-accent bg-zam-backgroundTertiary hover:bg-hover transition-colors disabled:opacity-50"
                                 >
                                     <LayoutGrid size={14} aria-hidden="true" />
                                     {t("widgets.bundle.addAsWidget")}
@@ -4861,7 +4861,7 @@
                                 {#if isEdited}
                                     <button
                                         type="button"
-                                        class="ms-1 cursor-pointer bg-transparent p-0 text-xs text-zam-textMuted hover:underline"
+                                        class="ms-1 bg-transparent p-0 text-xs text-zam-textMuted hover:underline"
                                         title={t("editHistory.open")}
                                         aria-label={t("editHistory.open")}
                                         onclick={onEditedLabelClick}
@@ -4958,7 +4958,7 @@
                 <button
                     type="button"
                     onclick={launchWidget}
-                    class="mt-1 flex items-center gap-1.5 px-2.5 py-1.5 rounded text-xs font-medium text-zam-accent bg-zam-backgroundTertiary hover:bg-zam-messageHover transition-colors"
+                    class="mt-1 flex items-center gap-1.5 px-2.5 py-1.5 rounded text-xs font-medium text-zam-accent bg-zam-backgroundTertiary hover:bg-hover transition-colors"
                 >
                     <LayoutGrid size={14} aria-hidden="true" />
                     {t("widgetLaunch.open")}
@@ -5319,7 +5319,7 @@
                 <button
                     data-message-action
                     onclick={() => onStartEdit?.(event)}
-                    class="p-1.5 rounded text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover transition-colors"
+                    class="icon-button p-1.5"
                     title={t("messageItem.editMessage")}
                     aria-label={t("messageItem.editMessage")}
                 >
@@ -5334,7 +5334,7 @@
                 <button
                     data-message-action
                     onclick={() => quickReact(item)}
-                    class="p-1.5 rounded hover:bg-zam-messageHover transition-colors flex items-center justify-center"
+                    class="p-1.5 rounded hover:bg-hover transition-colors flex items-center justify-center"
                     title={t("messageItem.reactWith", { emoji: label })}
                     aria-label={t("messageItem.reactWith", { emoji: label })}
                 >
@@ -5357,7 +5357,7 @@
                                 openReactionPicker();
                             }
                         }}
-                        class="p-1.5 rounded text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover transition-colors"
+                        class="icon-button p-1.5"
                         title={t("messageItem.addReaction")}
                         aria-label={t("messageItem.addReaction")}
                         aria-expanded={showEmojiPicker}
@@ -5399,7 +5399,7 @@
             <button
                 data-message-action
                 onclick={() => onReply(event)}
-                class="p-1.5 rounded text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover transition-colors"
+                class="icon-button p-1.5"
                 title={t("messageItem.reply")}
                 aria-label={t("messageItem.reply")}
             >
@@ -5412,7 +5412,7 @@
                 <button
                     data-message-action
                     onclick={() => onStartEdit?.(event)}
-                    class="p-1.5 rounded text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover transition-colors"
+                    class="icon-button p-1.5"
                     title={t("messageItem.editMessage")}
                     aria-label={t("messageItem.editMessage")}
                 >
@@ -5422,7 +5422,7 @@
                 <button
                     data-message-action
                     onclick={() => onOpenThread(threadRootId)}
-                    class="p-1.5 rounded text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover transition-colors"
+                    class="icon-button p-1.5"
                     title={isThreadReply
                         ? t("messageItem.openThread")
                         : t("messageItem.replyInThread")}
@@ -5437,7 +5437,7 @@
                 <button
                     data-message-action
                     onclick={openForwardDialog}
-                    class="p-1.5 rounded text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover transition-colors"
+                    class="icon-button p-1.5"
                     title={t("messageItem.forwardMessage")}
                     aria-label={t("messageItem.forwardMessage")}
                 >
@@ -5456,7 +5456,7 @@
                 aria-expanded={interfaceState.isTouchscreen
                     ? undefined
                     : showMoreMenu}
-                class="p-1.5 rounded text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover transition-colors"
+                class="icon-button p-1.5"
                 title={t("messageItem.moreActions")}
                 aria-label={t("messageItem.moreActions")}
                 aria-haspopup="menu"
@@ -5490,7 +5490,7 @@
                         bind:this={deleteNoEl}
                         onclick={() => resolveDelete(false)}
                         onkeydown={onDeleteKeydown}
-                        class="px-2 py-1 rounded text-xs font-semibold text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover transition-colors focus:outline-none focus:ring-2 focus:ring-zam-accent"
+                        class="px-2 py-1 rounded text-xs font-semibold text-zam-textMuted hover:text-zam-textPrimary hover:bg-hover transition-colors focus:outline-none focus:ring-2 focus:ring-zam-accent"
                         aria-label={t("messageItem.noKeepMessage")}
                         >{t("messageItem.no")}</button
                     >
@@ -5502,7 +5502,7 @@
                             if (e.shiftKey) resolveDelete(true);
                             else confirmingDelete = true;
                         }}
-                        class="p-1.5 rounded text-zam-textMuted hover:text-zam-danger hover:bg-zam-messageHover transition-colors"
+                        class="icon-button p-1.5"
                         title={t("messageItem.deleteMessage")}
                         aria-label={t("messageItem.deleteMessage")}
                     >
@@ -5544,7 +5544,7 @@
 {#snippet mediaRetryButton(onRetry: () => void)}
     <button
         type="button"
-        class="ms-auto flex flex-shrink-0 items-center gap-1 rounded px-2 py-1 text-xs font-medium text-zam-accent hover:bg-zam-backgroundTertiary"
+        class="ms-auto flex flex-shrink-0 items-center gap-1 rounded px-2 py-1 text-xs font-medium text-zam-accent hover:bg-hover"
         onclick={onRetry}
     >
         <RotateCw size={12} />
@@ -5576,7 +5576,7 @@
         {#if cardThumb && !oversizedThumbFailed}
             <button
                 type="button"
-                class="block w-full cursor-pointer"
+                class="block w-full"
                 title={t("messageItem.openLargeImage")}
                 onclick={openImageUpload}
             >
@@ -5611,7 +5611,7 @@
             <button
                 type="button"
                 onclick={downloadAttachment}
-                class="p-1.5 rounded text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover transition-colors flex-shrink-0"
+                class="icon-button p-1.5 flex-shrink-0"
                 title={t("messageItem.download")}
                 aria-label={t("messageItem.download")}
             >
@@ -5713,7 +5713,7 @@
         {#if isEdited}
             <button
                 type="button"
-                class="ms-1 cursor-pointer bg-transparent p-0 text-xs text-zam-textMuted hover:underline"
+                class="ms-1 bg-transparent p-0 text-xs text-zam-textMuted hover:underline"
                 title={t("editHistory.open")}
                 aria-label={t("editHistory.open")}
                 onclick={onEditedLabelClick}>{t("messageItem.edited")}</button
@@ -5806,7 +5806,6 @@
         color: transparent;
         border-radius: 3px;
         padding: 0 3px;
-        cursor: pointer;
         user-select: none;
         transition:
             color 0.15s,
@@ -5936,7 +5935,6 @@
         border: 1px solid var(--zam-divider);
         background: var(--zam-bg-secondary);
         color: var(--zam-text-primary);
-        cursor: pointer;
     }
     :global(.message-body .code-block-toggle-btn:hover) {
         border-color: var(--zam-accent);

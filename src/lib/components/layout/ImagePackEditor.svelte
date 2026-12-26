@@ -616,7 +616,7 @@
                         <button
                             onclick={() => addToMine(pack)}
                             disabled={packBusy === packBusyKey(pack, "mine")}
-                            class="px-2 py-1 rounded text-xs text-zam-textPrimary hover:bg-zam-messageHover disabled:opacity-50"
+                            class="px-2 py-1 rounded text-xs text-zam-textPrimary hover:bg-hover disabled:opacity-50"
                             title={t("imagePackEditor.addAllToMyPack")}
                         >
                             {t("imagePackEditor.addToMine")}
@@ -627,7 +627,7 @@
                                     editingKey === pack.id
                                         ? (editingKey = null)
                                         : startEdit(pack)}
-                                class="px-2 py-1 rounded text-xs text-zam-textPrimary hover:bg-zam-messageHover"
+                                class="px-2 py-1 rounded text-xs text-zam-textPrimary hover:bg-hover"
                             >
                                 {t("imagePackEditor.editDetails")}
                             </button>
@@ -635,7 +635,7 @@
                                 onclick={() => (packToDelete = pack)}
                                 disabled={packBusy ===
                                     packBusyKey(pack, "delete")}
-                                class="px-2 py-1 rounded text-xs text-zam-danger hover:bg-zam-messageHover disabled:opacity-50"
+                                class="px-2 py-1 rounded text-xs text-zam-danger hover:bg-hover disabled:opacity-50"
                             >
                                 {t("imagePackEditor.deletePack")}
                             </button>
@@ -678,9 +678,7 @@
                             class="field min-w-0"
                         />
                         <div class="flex items-center gap-2 sm:col-span-2">
-                            <label
-                                class="button button-small button-secondary cursor-pointer"
-                            >
+                            <label class="button button-small button-secondary">
                                 {t("imagePackEditor.uploadPackAvatar")}
                                 <input
                                     type="file"
@@ -807,7 +805,7 @@
                             onclick={() => addToMine(pack, item)}
                             disabled={packBusy ===
                                 packBusyKey(pack, `mine:${item.shortcode}`)}
-                            class="px-2 py-1 rounded text-xs text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover disabled:opacity-50"
+                            class="px-2 py-1 rounded text-xs text-zam-textMuted hover:text-zam-textPrimary hover:bg-hover disabled:opacity-50"
                             title={t("imagePackEditor.addImageToMyPack")}
                         >
                             {t("imagePackEditor.addToMine")}
@@ -818,7 +816,7 @@
                                     renamingKey = renameKey(pack, item);
                                 }}
                                 disabled={emoteActionPending !== null}
-                                class="px-2 py-1 rounded text-xs text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover disabled:opacity-50"
+                                class="px-2 py-1 rounded text-xs text-zam-textMuted hover:text-zam-textPrimary hover:bg-hover disabled:opacity-50"
                             >
                                 {t("common.rename")}
                             </button>
@@ -827,7 +825,7 @@
                                     doRemoveEmote(pack, item.shortcode)}
                                 disabled={emoteActionPending ===
                                     `${packKey(pack)}:${item.shortcode}:remove`}
-                                class="p-1 rounded text-zam-textMuted hover:text-zam-danger hover:bg-zam-messageHover transition-colors disabled:opacity-50"
+                                class="icon-button p-1"
                                 title={t("imagePackEditor.removeImage")}
                             >
                                 <svg

@@ -241,7 +241,7 @@
     <button
         type="button"
         onclick={() => jump(n.roomId, n.eventId)}
-        class="w-full flex gap-2.5 px-3 py-[7px] text-start hover:bg-zam-messageHover transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-zam-accent"
+        class="w-full flex gap-2.5 px-3 py-[7px] text-start hover:bg-hover transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-zam-accent"
     >
         <span class="sr-only">{t("notificationsPanel.jumpToMessage")}</span>
         <Avatar

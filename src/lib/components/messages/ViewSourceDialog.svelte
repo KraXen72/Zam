@@ -58,7 +58,7 @@
             <button
                 type="button"
                 onclick={closeModal}
-                class="p-1.5 rounded text-zam-textMuted hover:bg-zam-messageHover hover:text-zam-textPrimary"
+                class="icon-button p-1.5"
                 aria-label={t("common.close")}
                 title={t("common.close")}><X size={20} /></button
             >
@@ -75,7 +75,7 @@
                     <button
                         type="button"
                         onclick={() => copy("decrypted", decryptedJson)}
-                        class="flex items-center gap-1 rounded px-2 py-1 text-xs font-medium text-zam-textMuted hover:bg-zam-messageHover hover:text-zam-textPrimary"
+                        class="flex items-center gap-1 rounded px-2 py-1 text-xs font-medium text-zam-textMuted hover:bg-hover hover:text-zam-textPrimary"
                     >
                         {#if copied === "decrypted"}
                             <Check size={14} />
@@ -101,7 +101,7 @@
                         <button
                             type="button"
                             onclick={() => copy("encrypted", encryptedJson)}
-                            class="flex items-center gap-1 rounded px-2 py-1 text-xs font-medium text-zam-textMuted hover:bg-zam-messageHover hover:text-zam-textPrimary"
+                            class="flex items-center gap-1 rounded px-2 py-1 text-xs font-medium text-zam-textMuted hover:bg-hover hover:text-zam-textPrimary"
                         >
                             {#if copied === "encrypted"}
                                 <Check size={14} />

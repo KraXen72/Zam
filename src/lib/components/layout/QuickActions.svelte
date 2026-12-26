@@ -571,7 +571,7 @@
                     {#if mode === "create-room"}
                         <details class="group">
                             <summary
-                                class="min-h-9 cursor-pointer select-none text-sm text-zam-textPrimary"
+                                class="min-h-9 select-none text-sm text-zam-textPrimary"
                                 ><DisclosureArrow />{t(
                                     "quickActions.additionalCreators",
                                 )}
@@ -772,7 +772,7 @@
                     <button
                         onclick={close}
                         disabled={loading}
-                        class="px-4 py-2 rounded text-sm font-medium text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover transition-colors disabled:opacity-50"
+                        class="px-4 py-2 rounded text-sm font-medium text-zam-textMuted hover:text-zam-textPrimary hover:bg-hover transition-colors disabled:opacity-50"
                         >{mode === "join-room" && knockSent
                             ? t("common.close")
                             : mode === "join-room" && activeJoin

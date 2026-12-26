@@ -89,6 +89,11 @@ export default {
                     dangerHover: "var(--zam-danger-text)",
                 },
             },
+            // The one hover style: `hover:bg-hover` puts a translucent layer
+            // over the element's own background, so it shows on any surface.
+            backgroundImage: {
+                hover: "linear-gradient(var(--zam-hover), var(--zam-hover))",
+            },
             fontFamily: {
                 sans: [
                     "Whitney",

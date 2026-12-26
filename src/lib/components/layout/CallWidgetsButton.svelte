@@ -140,7 +140,7 @@
                                 : t("callView.openWidgetInCall", {
                                       widget: w.name,
                                   })}
-                            class="w-full flex items-center gap-2 px-2 py-1.5 rounded text-start hover:bg-zam-messageHover transition-colors"
+                            class="w-full flex items-center gap-2 px-2 py-1.5 rounded text-start hover:bg-hover transition-colors"
                         >
                             <span class="flex-1 min-w-0">
                                 <span

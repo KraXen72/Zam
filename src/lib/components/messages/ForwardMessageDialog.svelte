@@ -181,7 +181,7 @@
                 <button
                     type="button"
                     onclick={closeModal}
-                    class="p-1.5 rounded text-zam-textMuted hover:bg-zam-messageHover hover:text-zam-textPrimary"
+                    class="icon-button p-1.5"
                     aria-label={t("common.close")}
                     title={t("common.close")}><X size={20} /></button
                 >
@@ -205,7 +205,7 @@
                         class="flex w-full items-center gap-3 rounded px-2 py-2 text-start transition-colors {selectedRoomId ===
                         room.roomId
                             ? 'bg-zam-accent/20'
-                            : 'hover:bg-zam-messageHover'}"
+                            : 'hover:bg-hover'}"
                     >
                         <Avatar
                             src={getRoomAvatar(room)}

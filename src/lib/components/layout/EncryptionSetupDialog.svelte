@@ -394,7 +394,7 @@
         type="button"
         {onclick}
         {disabled}
-        class="w-full py-2.5 bg-zam-accent hover:bg-zam-accentHover text-white font-semibold rounded text-sm disabled:opacity-60 disabled:cursor-not-allowed"
+        class="w-full py-2.5 bg-zam-accent hover:bg-zam-accentHover text-white font-semibold rounded text-sm disabled:opacity-60"
         >{label}</button
     >
 {/snippet}
@@ -404,7 +404,7 @@
         type="button"
         {onclick}
         {disabled}
-        class="w-full py-2.5 bg-zam-backgroundSecondary hover:bg-zam-messageHover text-zam-textPrimary font-semibold rounded border border-zam-divider text-sm disabled:opacity-60"
+        class="w-full py-2.5 bg-zam-backgroundSecondary hover:bg-hover text-zam-textPrimary font-semibold rounded border border-zam-divider text-sm disabled:opacity-60"
         >{label}</button
     >
 {/snippet}
@@ -502,7 +502,7 @@
                 <button
                     type="button"
                     onclick={copyKey}
-                    class="flex-1 py-2 bg-zam-backgroundSecondary hover:bg-zam-messageHover text-zam-textPrimary rounded border border-zam-divider text-sm"
+                    class="flex-1 py-2 bg-zam-backgroundSecondary hover:bg-hover text-zam-textPrimary rounded border border-zam-divider text-sm"
                     >{#if copied}<Check
                             size={14}
                             class="inline-block align-[-2px]"
@@ -514,12 +514,12 @@
                 <button
                     type="button"
                     onclick={downloadKey}
-                    class="flex-1 py-2 bg-zam-backgroundSecondary hover:bg-zam-messageHover text-zam-textPrimary rounded border border-zam-divider text-sm"
+                    class="flex-1 py-2 bg-zam-backgroundSecondary hover:bg-hover text-zam-textPrimary rounded border border-zam-divider text-sm"
                     >{t("encryptionSetup.downloadKey")}</button
                 >
             </div>
             <label
-                class="flex items-start gap-2 text-sm text-zam-textSecondary cursor-pointer"
+                class="flex items-start gap-2 text-sm text-zam-textSecondary"
             >
                 <input
                     type="checkbox"

@@ -162,7 +162,7 @@
             onpointerdown={() => (scrubbing = true)}
             onchange={() => (scrubbing = false)}
             aria-label={t("midiPlayer.seek")}
-            class="w-full h-1 accent-zam-accent cursor-pointer"
+            class="w-full h-1 accent-zam-accent"
         />
         <div class="flex items-center gap-2">
             <button
@@ -201,7 +201,7 @@
                 value={shownVolume}
                 oninput={setVolume}
                 aria-label={t("midiPlayer.volume")}
-                class="ms-auto w-20 h-1 accent-zam-accent cursor-pointer"
+                class="ms-auto w-20 h-1 accent-zam-accent"
             />
         </div>
     </div>

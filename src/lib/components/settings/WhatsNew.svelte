@@ -83,8 +83,7 @@
         {/if}
         {#each older as r (r.tag_name)}
             <details class="setting-row setting-row-tall">
-                <summary
-                    class="text-sm text-zam-textPrimary cursor-pointer select-none"
+                <summary class="text-sm text-zam-textPrimary select-none"
                     ><DisclosureArrow />
                     {r.name}
                     {#if formatDate(r.published_at)}

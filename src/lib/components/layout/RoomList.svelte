@@ -1686,7 +1686,7 @@
         <!-- Filter this view's rooms by name. -->
         <button
             onclick={() => (filterOpen ? closeFilter() : (filterOpen = true))}
-            class="{headerButtonSize} rounded flex items-center justify-center transition-colors flex-shrink-0 hover:bg-zam-messageHover {filterOpen
+            class="{headerButtonSize} rounded flex items-center justify-center transition-colors flex-shrink-0 hover:bg-hover {filterOpen
                 ? 'text-zam-accent'
                 : 'text-zam-textMuted hover:text-zam-textPrimary'}"
             title={t("roomList.search")}
@@ -1700,7 +1700,7 @@
         {#if canReorderAnything && (reorderMode || !interfaceState.isMobile)}
             <button
                 onclick={toggleReorderMode}
-                class="{headerButtonSize} rounded flex items-center justify-center transition-colors flex-shrink-0 hover:bg-zam-messageHover {reorderMode
+                class="{headerButtonSize} rounded flex items-center justify-center transition-colors flex-shrink-0 hover:bg-hover {reorderMode
                     ? 'text-zam-accent'
                     : 'text-zam-textMuted hover:text-zam-textPrimary'}"
                 title={reorderMode
@@ -1740,7 +1740,7 @@
                     headerMenuOpen
                         ? closeModal()
                         : openModal("room-header-menu", () => {})}
-                class="{headerButtonSize} rounded flex items-center justify-center text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover transition-colors"
+                class="icon-button {headerButtonSize} flex items-center justify-center"
                 title={t("common.actions")}
                 aria-expanded={headerMenuOpen}
             >
@@ -1814,7 +1814,7 @@
                                             sortScope,
                                             order,
                                         )}
-                                    class="w-full flex items-center gap-2 pe-2 py-1.5 text-start text-sm hover:text-zam-textPrimary hover:bg-zam-messageHover transition-colors {selected
+                                    class="w-full flex items-center gap-2 pe-2 py-1.5 text-start text-sm hover:text-zam-textPrimary hover:bg-hover transition-colors {selected
                                         ? 'text-zam-textPrimary'
                                         : 'text-zam-textMuted'}"
                                     style="padding-inline-start: 0.5rem;"
@@ -1849,7 +1849,7 @@
                                     role="radio"
                                     aria-checked={selected}
                                     onclick={() => setDmSortOrder(order)}
-                                    class="w-full flex items-center gap-2 pe-2 py-1.5 text-start text-sm hover:text-zam-textPrimary hover:bg-zam-messageHover transition-colors {selected
+                                    class="w-full flex items-center gap-2 pe-2 py-1.5 text-start text-sm hover:text-zam-textPrimary hover:bg-hover transition-colors {selected
                                         ? 'text-zam-textPrimary'
                                         : 'text-zam-textMuted'}"
                                     style="padding-inline-start: 0.5rem;"
@@ -1872,7 +1872,7 @@
                             onclick={() =>
                                 activeSpaceRoom &&
                                 onOpenSpaceSettings?.(activeSpaceRoom)}
-                            class="w-full flex items-center gap-2 pe-2 py-1.5 text-start text-sm text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover transition-colors"
+                            class="w-full flex items-center gap-2 pe-2 py-1.5 text-start text-sm text-zam-textMuted hover:text-zam-textPrimary hover:bg-hover transition-colors"
                             style="padding-inline-start: 0.5rem;"
                         >
                             <svg
@@ -1922,7 +1922,7 @@
                 {#if filterText}
                     <button
                         type="button"
-                        class="p-0.5 rounded text-zam-textMuted hover:text-zam-textPrimary"
+                        class="icon-button p-0.5"
                         title={t("roomList.filterClear")}
                         aria-label={t("roomList.filterClear")}
                         onclick={() => (filterText = "")}
@@ -1954,7 +1954,7 @@
                 class="mb-2 w-full flex items-center gap-2 pe-2 py-1.5 transition-colors text-start"
                 class:text-zam-textPrimary={roomsState.showInbox}
                 class:text-zam-textSecondary={!roomsState.showInbox}
-                class:hover:bg-zam-messageHover={!roomsState.showInbox}
+                class:hover:bg-hover={!roomsState.showInbox}
                 class:hover:text-zam-textPrimary={!roomsState.showInbox}
                 class:selected-room={roomsState.showInbox}
                 style={roomsState.showInbox
@@ -2020,7 +2020,7 @@
                             devices,
                         )}
                         <button
-                            class="w-full flex items-center gap-2 ps-8 pe-2 py-0.5 text-start rounded hover:bg-zam-messageHover"
+                            class="w-full flex items-center gap-2 ps-8 pe-2 py-0.5 text-start rounded hover:bg-hover"
                             onclick={() => {
                                 setActiveRoom(room.roomId);
                                 showCallView(room.roomId);
@@ -2157,7 +2157,7 @@
             <!-- svelte-ignore a11y_no_static_element_interactions -->
             <div
                 class="group/room flex items-center transition-colors"
-                class:hover:bg-zam-messageHover={!isActive}
+                class:hover:bg-hover={!isActive}
                 class:touch-none={draggable}
                 class:cursor-grab={draggable}
                 class:select-none={isVideo}
@@ -2337,7 +2337,7 @@
                         e.stopPropagation();
                         onOpenRoomSettings?.(room);
                     }}
-                    class="flex-shrink-0 p-1 me-1 rounded text-zam-textMuted hover:text-zam-textPrimary transition-colors opacity-0 group-hover/room:opacity-100 touch:hidden"
+                    class="icon-button flex-shrink-0 p-1 me-1 opacity-0 group-hover/room:opacity-100 touch:hidden"
                     title={t("roomList.roomSettings")}
                 >
                     <svg
@@ -2440,7 +2440,7 @@
                         class:text-zam-textPrimary={isActive || unread}
                         class:text-zam-textSecondary={!isActive && !unread}
                         class:font-semibold={unread}
-                        class:hover:bg-zam-messageHover={!isActive}
+                        class:hover:bg-hover={!isActive}
                         class:hover:text-zam-textPrimary={!isActive}
                         class:selected-room={isActive}
                         style={isActive
@@ -2719,7 +2719,7 @@
                  share height, hover and spacing. The member count lives in
                  the tooltip rather than a second line. -->
                 <div
-                    class="group flex items-center transition-colors hover:bg-zam-messageHover"
+                    class="group flex items-center transition-colors hover:bg-hover"
                 >
                     <div
                         class="flex-1 flex items-center gap-2 py-1.5 min-w-0"
@@ -2755,7 +2755,7 @@
                         <button
                             onclick={() => handleCancelKnock(room.roomId)}
                             disabled={isJoining}
-                            class="flex-shrink-0 me-1 px-2 py-0.5 text-xs font-semibold rounded border border-zam-divider text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover transition-colors disabled:opacity-60 disabled:cursor-not-allowed hidden group-hover:block touch:block"
+                            class="flex-shrink-0 me-1 px-2 py-0.5 text-xs font-semibold rounded border border-zam-divider text-zam-textMuted hover:text-zam-textPrimary hover:bg-hover transition-colors disabled:opacity-60 hidden group-hover:block touch:block"
                         >
                             {t("roomList.cancelRequest")}
                         </button>
@@ -2764,7 +2764,7 @@
                         <button
                             onclick={() => handleJoin(room)}
                             disabled={isJoining}
-                            class="flex-shrink-0 me-1 px-2 py-0.5 text-xs font-semibold rounded bg-zam-accent hover:bg-zam-accentHover text-white transition-colors disabled:opacity-60 disabled:cursor-not-allowed opacity-0 group-hover:opacity-100 touch:opacity-100"
+                            class="flex-shrink-0 me-1 px-2 py-0.5 text-xs font-semibold rounded bg-zam-accent hover:bg-zam-accentHover text-white transition-colors disabled:opacity-60 opacity-0 group-hover:opacity-100 touch:opacity-100"
                         >
                             {#if isJoining}
                                 <span class="flex items-center gap-1">
@@ -2913,7 +2913,7 @@
                                     )}
                                 title={t("roomList.createRoomInSubspace")}
                                 aria-label={t("roomList.createRoomInSubspace")}
-                                class="p-1 me-1 rounded text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover opacity-0 group-hover/cat:opacity-100 touch:opacity-100 focus-visible:opacity-100 transition-opacity flex-shrink-0"
+                                class="icon-button p-1 me-1 opacity-0 group-hover/cat:opacity-100 touch:opacity-100 focus-visible:opacity-100 transition-opacity flex-shrink-0"
                             >
                                 <svg
                                     class="w-3.5 h-3.5"
@@ -3055,30 +3055,30 @@
         {#snippet menuItems()}
             <button
                 onclick={() => handleOpenSettings(cm.roomId)}
-                class="w-full text-start menu-row text-zam-textSecondary hover:bg-zam-messageHover hover:text-zam-textPrimary transition-colors"
+                class="w-full text-start menu-row text-zam-textSecondary hover:bg-hover hover:text-zam-textPrimary transition-colors"
                 >{t("common.settings")}</button
             >
             {#if (void roomsState.roomsTick, canInviteToRoom(cm.roomId))}
                 <button
                     onclick={() => handleInvite(cm.roomId)}
-                    class="w-full text-start menu-row text-zam-textSecondary hover:bg-zam-messageHover hover:text-zam-textPrimary transition-colors"
+                    class="w-full text-start menu-row text-zam-textSecondary hover:bg-hover hover:text-zam-textPrimary transition-colors"
                     >{t("common.invitePeople")}</button
                 >
             {/if}
             <button
                 onclick={() => handleCopyLink(cm.roomId)}
-                class="w-full text-start menu-row text-zam-textSecondary hover:bg-zam-messageHover hover:text-zam-textPrimary transition-colors"
+                class="w-full text-start menu-row text-zam-textSecondary hover:bg-hover hover:text-zam-textPrimary transition-colors"
                 >{t("roomList.copyRoomLink")}</button
             >
             {#if !isSpaceMenu}
                 <button
                     onclick={() => handleMarkRead(cm.roomId)}
-                    class="w-full text-start menu-row text-zam-textSecondary hover:bg-zam-messageHover hover:text-zam-textPrimary transition-colors"
+                    class="w-full text-start menu-row text-zam-textSecondary hover:bg-hover hover:text-zam-textPrimary transition-colors"
                     >{t("roomList.markAsRead")}</button
                 >
                 <button
                     onclick={() => handleMarkUnread(cm.roomId)}
-                    class="w-full text-start menu-row text-zam-textSecondary hover:bg-zam-messageHover hover:text-zam-textPrimary transition-colors"
+                    class="w-full text-start menu-row text-zam-textSecondary hover:bg-hover hover:text-zam-textPrimary transition-colors"
                     >{t("roomList.markAsUnread")}</button
                 >
                 <div class="w-full h-px bg-zam-divider my-1"></div>
@@ -3095,7 +3095,7 @@
                         class="w-full text-start menu-row transition-colors flex items-center gap-2"
                         class:text-zam-textPrimary={currentSetting === val}
                         class:text-zam-textSecondary={currentSetting !== val}
-                        class:hover:bg-zam-messageHover={true}
+                        class:hover:bg-hover={true}
                     >
                         <span class="w-3 flex items-center justify-center">
                             {#if currentSetting === val}<Circle
@@ -3117,7 +3117,7 @@
                         class="w-full text-start menu-row transition-colors flex items-center gap-2"
                         class:text-zam-textPrimary={activeTagKind === kind}
                         class:text-zam-textSecondary={activeTagKind !== kind}
-                        class:hover:bg-zam-messageHover={true}
+                        class:hover:bg-hover={true}
                     >
                         <span class="w-3 flex items-center justify-center">
                             {#if activeTagKind === kind}<Circle
@@ -3136,7 +3136,7 @@
                 <button
                     onclick={() => handleTogglePin(cm.roomId)}
                     aria-pressed={pinned}
-                    class="w-full text-start menu-row transition-colors flex items-center gap-2 hover:bg-zam-messageHover hover:text-zam-textPrimary {pinned
+                    class="w-full text-start menu-row transition-colors flex items-center gap-2 hover:bg-hover hover:text-zam-textPrimary {pinned
                         ? 'text-zam-textPrimary'
                         : 'text-zam-textSecondary'}"
                     >{pinned
@@ -3152,7 +3152,7 @@
                             "create-room",
                             cm.roomId,
                         )}
-                    class="w-full text-start menu-row text-zam-textSecondary hover:bg-zam-messageHover hover:text-zam-textPrimary transition-colors"
+                    class="w-full text-start menu-row text-zam-textSecondary hover:bg-hover hover:text-zam-textPrimary transition-colors"
                     >{t("spaceSidebar.createRoom")}</button
                 >
                 <button
@@ -3161,7 +3161,7 @@
                             "create-space",
                             cm.roomId,
                         )}
-                    class="w-full text-start menu-row text-zam-textSecondary hover:bg-zam-messageHover hover:text-zam-textPrimary transition-colors"
+                    class="w-full text-start menu-row text-zam-textSecondary hover:bg-hover hover:text-zam-textPrimary transition-colors"
                     >{t("spaceSidebar.createSubspace")}</button
                 >
             {/if}
@@ -3181,7 +3181,7 @@
                         .join(" › ")}
                     <button
                         onclick={() => handleAddToSpace(cm.roomId, sid)}
-                        class="w-full text-start menu-row text-zam-textSecondary hover:bg-zam-messageHover hover:text-zam-textPrimary transition-colors truncate"
+                        class="w-full text-start menu-row text-zam-textSecondary hover:bg-hover hover:text-zam-textPrimary transition-colors truncate"
                         >{@html renderPlainTextWithTwemoji(spaceLabel)}</button
                     >
                 {/each}
@@ -3202,7 +3202,7 @@
             {:else}
                 <button
                     onclick={() => (leaveConfirmId = cm.roomId)}
-                    class="w-full text-start menu-row text-zam-danger hover:bg-zam-danger hover:text-white transition-colors"
+                    class="w-full text-start menu-row text-zam-danger hover:bg-hover transition-colors"
                     >{isSpaceMenu
                         ? t("spaceSidebar.leaveSpace")
                         : t("roomList.leaveRoom")}</button
@@ -3214,7 +3214,7 @@
                     <button
                         onclick={() => runPluginRoomAction(entry.run)}
                         data-zam-plugin={entry.pluginId}
-                        class="w-full text-start menu-row text-zam-textSecondary hover:bg-zam-messageHover hover:text-zam-textPrimary transition-colors"
+                        class="w-full text-start menu-row text-zam-textSecondary hover:bg-hover hover:text-zam-textPrimary transition-colors"
                         >{entry.label}</button
                     >
                 {/each}
@@ -3262,7 +3262,7 @@
             choose();
             closeModal();
         }}
-        class="menu-row w-full min-h-11 flex items-center gap-3 text-start text-zam-textPrimary active:bg-zam-messageHover"
+        class="menu-row w-full min-h-11 flex items-center gap-3 text-start text-zam-textPrimary hover:bg-hover"
     >
         <span class="flex-1 min-w-0">{label}</span>
         {#if selected}

@@ -74,7 +74,7 @@
             <button
                 type="button"
                 onclick={closeModal}
-                class="p-1.5 rounded text-zam-textMuted hover:bg-zam-messageHover hover:text-zam-textPrimary"
+                class="icon-button p-1.5"
                 aria-label={t("common.close")}
                 title={t("common.close")}><X size={20} /></button
             >

@@ -127,7 +127,7 @@
         <div class="flex flex-1 min-w-0 flex-col">
             <button
                 type="button"
-                class="flex w-full min-w-0 flex-col p-2.5 gap-1 text-start hover:bg-zam-messageHover transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zam-accent"
+                class="flex w-full min-w-0 flex-col p-2.5 gap-1 text-start hover:bg-hover transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zam-accent"
                 onclick={(e) => {
                     e.preventDefault();
                     onOpen();

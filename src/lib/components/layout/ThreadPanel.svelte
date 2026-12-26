@@ -315,7 +315,7 @@
                     type="button"
                     onclick={openRename}
                     aria-label={renameLabel}
-                    class="w-11 h-11 flex-shrink-0 grid place-items-center rounded text-zam-textMuted hover:text-zam-textPrimary transition-colors"
+                    class="icon-button w-11 h-11 flex-shrink-0 grid place-items-center"
                 >
                     <Pencil size={18} />
                 </button>
@@ -339,7 +339,7 @@
                 {#if mayName}
                     <button
                         onclick={openRename}
-                        class="p-1.5 rounded text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover transition-colors"
+                        class="icon-button p-1.5"
                         title={renameLabel}
                         aria-label={renameLabel}
                     >
@@ -357,7 +357,7 @@
                 {#if onToggleFullscreen}
                     <button
                         onclick={onToggleFullscreen}
-                        class="p-1.5 rounded text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover transition-colors"
+                        class="icon-button p-1.5"
                         title={fullscreen
                             ? t("threadPanel.collapseThread")
                             : t("threadPanel.expandThread")}
@@ -387,7 +387,7 @@
                 {/if}
                 <button
                     onclick={onClose}
-                    class="p-1.5 rounded text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover transition-colors"
+                    class="icon-button p-1.5"
                     title={t("threadPanel.closeThread")}
                 >
                     <svg

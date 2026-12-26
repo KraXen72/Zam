@@ -151,7 +151,7 @@
                 <span class="text-sm text-white text-center">{label}</span>
                 <button
                     onclick={watch}
-                    class="relative z-20 flex items-center gap-1.5 px-3 py-1.5 rounded bg-zam-accent text-white text-sm hover:opacity-90"
+                    class="relative z-20 flex items-center gap-1.5 px-3 py-1.5 rounded bg-zam-accent text-white text-sm hover:bg-zam-accentHover"
                 >
                     <Eye size={16} />
                     {t("videoTile.watchStream")}

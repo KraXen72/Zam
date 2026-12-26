@@ -140,7 +140,7 @@
         >
             <button
                 onclick={onMenuOpen}
-                class="p-1.5 rounded text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover transition-colors"
+                class="icon-button p-1.5"
                 aria-label={t("common.openRoomList")}
             >
                 <Menu size={20} />
@@ -196,7 +196,7 @@
                     {@const Icon = action.icon}
                     <button
                         onclick={action.run}
-                        class="flex items-center gap-4 p-4 min-h-[4.5rem] rounded-lg bg-zam-backgroundSecondary hover:bg-zam-messageHover text-start transition-colors"
+                        class="flex items-center gap-4 p-4 min-h-[4.5rem] rounded-lg bg-zam-backgroundSecondary hover:bg-hover text-start transition-colors"
                     >
                         <span
                             class="shrink-0 w-11 h-11 rounded-full bg-zam-background flex items-center justify-center text-zam-accent"
@@ -228,7 +228,7 @@
                                 href={link.url}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                class="flex items-center gap-4 p-3 min-w-0 rounded-lg bg-zam-backgroundSecondary hover:bg-zam-messageHover transition-colors"
+                                class="flex items-center gap-4 p-3 min-w-0 rounded-lg bg-zam-backgroundSecondary hover:bg-hover transition-colors"
                             >
                                 <span
                                     class="shrink-0 w-11 h-11 rounded-full overflow-hidden bg-zam-background flex items-center justify-center text-xl text-zam-accent"

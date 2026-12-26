@@ -542,7 +542,7 @@
                 <button
                     onclick={copyLogs}
                     disabled={logsBusy}
-                    class="px-2.5 py-1 rounded text-xs font-semibold bg-zam-backgroundSecondary hover:bg-zam-messageHover text-zam-textPrimary disabled:opacity-50"
+                    class="px-2.5 py-1 rounded text-xs font-semibold bg-zam-backgroundSecondary hover:bg-hover text-zam-textPrimary disabled:opacity-50"
                     >{logsCopied
                         ? t("debugSettings.copied")
                         : t("debugSettings.copyLogs")}</button
@@ -550,7 +550,7 @@
                 <button
                     onclick={saveLogs}
                     disabled={logsBusy}
-                    class="px-2.5 py-1 rounded text-xs font-semibold bg-zam-backgroundSecondary hover:bg-zam-messageHover text-zam-textPrimary disabled:opacity-50"
+                    class="px-2.5 py-1 rounded text-xs font-semibold bg-zam-backgroundSecondary hover:bg-hover text-zam-textPrimary disabled:opacity-50"
                     >{t("debugSettings.saveLogs")}</button
                 >
             </div>
@@ -581,7 +581,7 @@
             </p>
             <button
                 onclick={copyBootTiming}
-                class="px-2.5 py-1 rounded text-xs font-semibold bg-zam-backgroundSecondary hover:bg-zam-messageHover text-zam-textPrimary"
+                class="px-2.5 py-1 rounded text-xs font-semibold bg-zam-backgroundSecondary hover:bg-hover text-zam-textPrimary"
                 >{bootCopied
                     ? t("debugSettings.copied")
                     : t("debugSettings.copyTiming")}</button
@@ -847,12 +847,12 @@
             </p>
             <button
                 onclick={() => (syncLog = getSyncLog())}
-                class="px-2.5 py-1 rounded text-xs font-semibold bg-zam-backgroundSecondary hover:bg-zam-messageHover text-zam-textPrimary"
+                class="px-2.5 py-1 rounded text-xs font-semibold bg-zam-backgroundSecondary hover:bg-hover text-zam-textPrimary"
                 >{t("debugSettings.refresh")}</button
             >
             <button
                 onclick={copySyncLog}
-                class="px-2.5 py-1 rounded text-xs font-semibold bg-zam-backgroundSecondary hover:bg-zam-messageHover text-zam-textPrimary"
+                class="px-2.5 py-1 rounded text-xs font-semibold bg-zam-backgroundSecondary hover:bg-hover text-zam-textPrimary"
                 >{syncLogCopied
                     ? t("debugSettings.copied")
                     : t("common.copy")}</button
@@ -883,7 +883,7 @@
                     indexSync = getIndexSyncStatus();
                 }}
                 disabled={!indexSync.attached}
-                class="px-2.5 py-1 rounded text-xs font-semibold bg-zam-backgroundSecondary hover:bg-zam-messageHover text-zam-textPrimary disabled:opacity-50"
+                class="px-2.5 py-1 rounded text-xs font-semibold bg-zam-backgroundSecondary hover:bg-hover text-zam-textPrimary disabled:opacity-50"
                 >{t("debugSettings.indexSyncNow")}</button
             >
         </div>
@@ -922,14 +922,14 @@
             {#if buildState.status === "running"}
                 <button
                     onclick={cancelFullIndexBuild}
-                    class="px-2.5 py-1 rounded text-xs font-semibold bg-zam-backgroundSecondary hover:bg-zam-messageHover text-zam-textPrimary"
+                    class="px-2.5 py-1 rounded text-xs font-semibold bg-zam-backgroundSecondary hover:bg-hover text-zam-textPrimary"
                     >{t("debugSettings.searchIndexCancel")}</button
                 >
             {:else}
                 <button
                     onclick={startFullIndexBuild}
                     disabled={!buildAllowed}
-                    class="px-2.5 py-1 rounded text-xs font-semibold bg-zam-backgroundSecondary hover:bg-zam-messageHover text-zam-textPrimary disabled:opacity-50"
+                    class="px-2.5 py-1 rounded text-xs font-semibold bg-zam-backgroundSecondary hover:bg-hover text-zam-textPrimary disabled:opacity-50"
                     >{t("debugSettings.searchIndexBuild")}</button
                 >
             {/if}
@@ -1020,7 +1020,7 @@
                     <button
                         onclick={refreshPrefetch}
                         disabled={prefetchBusy}
-                        class="px-2.5 py-1 rounded text-xs font-semibold bg-zam-backgroundSecondary hover:bg-zam-messageHover text-zam-textPrimary disabled:opacity-50"
+                        class="px-2.5 py-1 rounded text-xs font-semibold bg-zam-backgroundSecondary hover:bg-hover text-zam-textPrimary disabled:opacity-50"
                         >{t("debugSettings.prefetchRefresh")}</button
                     >
                 </div>

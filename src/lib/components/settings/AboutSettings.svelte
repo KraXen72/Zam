@@ -560,7 +560,7 @@
          for the record, not something anyone needs to see day to day. -->
     <details class="group">
         <summary
-            class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide cursor-pointer select-none hover:text-zam-textPrimary"
+            class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide select-none hover:text-zam-textPrimary"
             ><DisclosureArrow />
             {t("aboutSettings.credits")}
         </summary>

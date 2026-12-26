@@ -122,7 +122,7 @@
             onclick={() => toggle(pack.roomId ?? "", packKey(pack), !enabled)}
             disabled={busy === `${pack.roomId}:${packKey(pack)}`}
             class="px-3 py-1.5 rounded text-xs font-semibold disabled:opacity-50 {enabled
-                ? 'bg-zam-backgroundSecondary text-zam-textPrimary hover:bg-zam-messageHover'
+                ? 'bg-zam-backgroundSecondary text-zam-textPrimary hover:bg-hover'
                 : 'bg-zam-accent hover:bg-zam-accentHover text-white'}"
         >
             {enabled
@@ -164,7 +164,7 @@
                 />
             {/if}
             <label
-                class="cursor-pointer px-3 py-1.5 rounded bg-zam-raised hover:bg-zam-messageHover text-xs text-zam-textPrimary {avatarUploading
+                class=" px-3 py-1.5 rounded bg-zam-raised hover:bg-hover text-xs text-zam-textPrimary {avatarUploading
                     ? 'opacity-50 pointer-events-none'
                     : ''}"
             >

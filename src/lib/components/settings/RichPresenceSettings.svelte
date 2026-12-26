@@ -334,7 +334,7 @@
                             {#if status?.arrpc.canRestartDiscord}
                                 <button
                                     type="button"
-                                    class="mt-1 rounded bg-zam-backgroundSecondary px-2 py-1 text-xs text-zam-textPrimary hover:bg-zam-backgroundSecondaryAlt disabled:opacity-50"
+                                    class="mt-1 rounded bg-zam-backgroundSecondary px-2 py-1 text-xs text-zam-textPrimary hover:bg-hover disabled:opacity-50"
                                     disabled={restarting}
                                     onclick={() => (confirmingRestart = true)}
                                 >
@@ -539,7 +539,7 @@
                                     </p>
                                     <button
                                         type="button"
-                                        class="mt-1 rounded bg-zam-backgroundSecondary px-2 py-1 text-xs text-zam-textPrimary hover:bg-zam-backgroundSecondaryAlt disabled:opacity-50"
+                                        class="mt-1 rounded bg-zam-backgroundSecondary px-2 py-1 text-xs text-zam-textPrimary hover:bg-hover disabled:opacity-50"
                                         disabled={steamRestarting}
                                         onclick={() =>
                                             (confirmingSteamRestart = true)}
@@ -758,7 +758,7 @@
                                     <li>
                                         <button
                                             type="button"
-                                            class="w-full text-start rounded px-2 py-1 hover:bg-zam-messageHover"
+                                            class="w-full text-start rounded px-2 py-1 hover:bg-hover"
                                             onclick={() => choose(p)}
                                         >
                                             <span

@@ -69,7 +69,7 @@
             disabled={disabled || choice.disabled}
             onclick={() => onChange(choice.value)}
             {onkeydown}
-            class="setting-row w-full text-start hover:bg-zam-messageHover disabled:opacity-60"
+            class="setting-row w-full text-start hover:bg-hover disabled:opacity-60"
         >
             <span class="flex-1 min-w-0">
                 <span class="block text-sm text-zam-textPrimary"

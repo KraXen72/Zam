@@ -160,7 +160,7 @@
         <button
             onclick={() => (pendingDelete = null)}
             disabled={busy}
-            class="px-3 min-h-9 rounded text-sm font-semibold text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover transition-colors disabled:opacity-50"
+            class="px-3 min-h-9 rounded text-sm font-semibold text-zam-textMuted hover:text-zam-textPrimary hover:bg-hover transition-colors disabled:opacity-50"
             >{t("common.cancel")}</button
         >
         <button
@@ -172,7 +172,7 @@
     {:else}
         <button
             onclick={() => messageSelection.clear()}
-            class="p-2 rounded-full text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover transition-colors"
+            class="icon-button p-2 rounded-full"
             aria-label={t("messageSelection.exit")}
             title={t("messageSelection.exit")}
         >
@@ -185,7 +185,7 @@
         <button
             onclick={copySelected}
             disabled={count === 0}
-            class="flex items-center gap-1.5 px-3 min-h-9 rounded text-sm font-semibold text-zam-textPrimary hover:bg-zam-messageHover transition-colors disabled:opacity-50"
+            class="flex items-center gap-1.5 px-3 min-h-9 rounded text-sm font-semibold text-zam-textPrimary hover:bg-hover transition-colors disabled:opacity-50"
         >
             <Copy size={16} class="text-zam-textMuted" />
             {t("common.copy")}
@@ -193,7 +193,7 @@
         <button
             onclick={askDelete}
             disabled={count === 0}
-            class="flex items-center gap-1.5 px-3 min-h-9 rounded text-sm font-semibold text-zam-danger hover:bg-zam-messageHover transition-colors disabled:opacity-50"
+            class="flex items-center gap-1.5 px-3 min-h-9 rounded text-sm font-semibold text-zam-danger hover:bg-hover transition-colors disabled:opacity-50"
         >
             <Trash2 size={16} />
             {t("common.delete")}

@@ -181,7 +181,7 @@
                     role="option"
                     aria-selected={i === selected}
                     data-index={i}
-                    class="flex items-center gap-3 px-2 py-1.5 mx-1 rounded cursor-pointer {i ===
+                    class="flex items-center gap-3 px-2 py-1.5 mx-1 rounded {i ===
                     selected
                         ? 'bg-zam-messageHover'
                         : ''}"

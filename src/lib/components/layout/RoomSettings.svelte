@@ -1859,7 +1859,7 @@
                     </div>
                     {#if canEditState}
                         <label
-                            class="cursor-pointer px-3 py-1.5 rounded bg-zam-raised hover:bg-zam-messageHover text-zam-textPrimary text-sm font-medium transition-colors {avatarUploading
+                            class=" px-3 py-1.5 rounded bg-zam-raised hover:bg-hover text-zam-textPrimary text-sm font-medium transition-colors {avatarUploading
                                 ? 'opacity-50 pointer-events-none'
                                 : ''}"
                         >
@@ -1993,7 +1993,7 @@
                                         class="rounded border border-zam-divider px-3 py-2"
                                     >
                                         <summary
-                                            class="cursor-pointer select-none text-sm text-zam-textPrimary"
+                                            class=" select-none text-sm text-zam-textPrimary"
                                             ><DisclosureArrow />{t(
                                                 "roomSettings.additionalCreators",
                                             )}
@@ -2046,7 +2046,7 @@
                                             upgradeCreators = [];
                                         }}
                                         disabled={upgrading}
-                                        class="px-4 py-2 rounded text-sm font-medium text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover transition-colors disabled:opacity-50"
+                                        class="px-4 py-2 rounded text-sm font-medium text-zam-textMuted hover:text-zam-textPrimary hover:bg-hover transition-colors disabled:opacity-50"
                                         >{t("common.cancel")}</button
                                     >
                                 </div>
@@ -2632,7 +2632,7 @@
                                     encError = "";
                                 }}
                                 disabled={encEnabling}
-                                class="px-4 py-2 rounded text-sm font-medium text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover transition-colors disabled:opacity-50"
+                                class="px-4 py-2 rounded text-sm font-medium text-zam-textMuted hover:text-zam-textPrimary hover:bg-hover transition-colors disabled:opacity-50"
                                 >{t("common.cancel")}</button
                             >
                         </div>
@@ -3100,7 +3100,7 @@
                                         ).value,
                                     })}
                                 disabled={!canEditTags || roleTagsSaving}
-                                class="w-9 h-8 rounded cursor-pointer bg-transparent border border-zam-divider disabled:opacity-50"
+                                class="w-9 h-8 rounded bg-transparent border border-zam-divider disabled:opacity-50"
                             />
                             <button
                                 type="button"
@@ -3111,7 +3111,7 @@
                                 disabled={!canEditTags ||
                                     !row.color ||
                                     roleTagsSaving}
-                                class="px-2 py-1 rounded text-xs text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover transition-colors disabled:opacity-40"
+                                class="px-2 py-1 rounded text-xs text-zam-textMuted hover:text-zam-textPrimary hover:bg-hover transition-colors disabled:opacity-40"
                                 >{t("roomSettings.roleTagClearColor")}</button
                             >
                         </div>
@@ -3198,7 +3198,7 @@
                                 class="field w-28"
                             />
                             <label
-                                class="px-2 py-1 rounded text-xs bg-zam-backgroundSecondary hover:bg-zam-messageHover text-zam-textPrimary cursor-pointer transition-colors {!canEditTags ||
+                                class="px-2 py-1 rounded text-xs bg-zam-backgroundSecondary hover:bg-hover text-zam-textPrimary transition-colors {!canEditTags ||
                                 roleTagsSaving ||
                                 roleTagIconBusy !== null
                                     ? 'opacity-50 pointer-events-none'
@@ -3226,7 +3226,7 @@
                                             iconInfo: undefined,
                                         })}
                                     disabled={!canEditTags || roleTagsSaving}
-                                    class="px-2 py-1 rounded text-xs text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover transition-colors disabled:opacity-40"
+                                    class="px-2 py-1 rounded text-xs text-zam-textMuted hover:text-zam-textPrimary hover:bg-hover transition-colors disabled:opacity-40"
                                     >{t(
                                         "roomSettings.roleTagRemoveIcon",
                                     )}</button
@@ -3238,7 +3238,7 @@
                                 type="button"
                                 onclick={() => removeRoleTag(row.key)}
                                 disabled={roleTagsSaving}
-                                class="ms-auto px-2 py-1 rounded text-xs text-zam-danger hover:bg-zam-messageHover transition-colors disabled:opacity-40"
+                                class="ms-auto px-2 py-1 rounded text-xs text-zam-danger hover:bg-hover transition-colors disabled:opacity-40"
                                 >{t("roomSettings.removeRoleTag")}</button
                             >
                         {/if}
@@ -3356,7 +3356,7 @@
                                                     doDenyKnock(member.userId)}
                                                 disabled={memberActionPending ===
                                                     member.userId}
-                                                class="px-2.5 py-1 rounded text-xs font-semibold text-zam-textMuted hover:text-white hover:bg-zam-danger border border-zam-divider hover:border-zam-danger transition-colors disabled:opacity-50"
+                                                class="px-2.5 py-1 rounded text-xs font-semibold text-zam-textMuted hover:bg-hover border border-zam-divider hover:border-zam-danger transition-colors disabled:opacity-50"
                                                 >{t(
                                                     "roomSettings.deny",
                                                 )}</button
@@ -3497,7 +3497,7 @@
                                                     member.userId
                                                         ? null
                                                         : member.userId)}
-                                            class="p-1 rounded text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover transition-colors"
+                                            class="icon-button p-1"
                                             title={t("common.actions")}
                                         >
                                             <svg
@@ -3728,7 +3728,7 @@
                                 disabled={roomActionPending === child.roomId}
                                 class="px-2.5 py-1 rounded text-xs font-semibold {child.suggested
                                     ? 'text-zam-textMuted hover:text-zam-textPrimary'
-                                    : 'text-zam-accent hover:underline'} transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                                    : 'text-zam-accent hover:underline'} transition-colors disabled:opacity-50"
                                 title={child.suggested
                                     ? t("roomSettings.removeSuggestedHint")
                                     : t("roomSettings.markAsSuggested")}
@@ -3757,7 +3757,7 @@
                             <button
                                 onclick={() => doRemoveChild(child)}
                                 disabled={roomActionPending === child.roomId}
-                                class="p-1 rounded text-zam-textMuted hover:text-zam-danger hover:bg-zam-messageHover transition-colors disabled:opacity-50"
+                                class="icon-button p-1"
                                 title={t("roomSettings.removeFromSpace")}
                             >
                                 <svg
@@ -3856,7 +3856,7 @@
                 <button
                     onclick={onClose}
                     aria-label={t("roomSettings.closeSettings")}
-                    class="p-1.5 rounded text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover transition-colors flex-shrink-0"
+                    class="icon-button p-1.5 flex-shrink-0"
                 >
                     <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"
                         ><path

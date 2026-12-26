@@ -53,14 +53,14 @@
                 aria-pressed={value === option.value}
                 title={option.title}
                 disabled={option.disabled}
-                class="rounded font-medium transition-colors disabled:opacity-40 disabled:cursor-not-allowed {interfaceState.isMobile
+                class="rounded font-medium transition-colors disabled:opacity-40 {interfaceState.isMobile
                     ? 'flex-1 min-w-0 h-8 px-1 text-[13px]'
                     : 'px-2.5 py-1 text-xs'}"
                 class:bg-zam-accent={value === option.value}
                 class:text-white={value === option.value}
                 class:bg-zam-backgroundSecondary={value !== option.value}
                 class:text-zam-textMuted={value !== option.value}
-                class:hover:bg-zam-messageHover={value !== option.value &&
+                class:hover:bg-hover={value !== option.value &&
                     !option.disabled}
             >
                 {option.label}

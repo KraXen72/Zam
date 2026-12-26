@@ -112,7 +112,7 @@
                     type="button"
                     onclick={onBack}
                     aria-label={t("common.back")}
-                    class="w-11 h-9 flex-shrink-0 grid place-items-center text-zam-textMuted"
+                    class="icon-button w-11 h-9 flex-shrink-0 grid place-items-center"
                 >
                     <ArrowLeft size={20} class="mirror:-scale-x-100" />
                 </button>

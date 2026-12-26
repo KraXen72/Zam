@@ -327,7 +327,7 @@
         <button
             type="button"
             onclick={discard}
-            class="flex-shrink-0 p-1.5 rounded text-zam-textMuted hover:text-zam-textPrimary transition-colors"
+            class="icon-button flex-shrink-0 p-1.5"
             title={t("common.cancel")}
             aria-label={t("voiceRecorder.cancelRecording")}
         >
@@ -366,7 +366,7 @@
         <button
             type="button"
             onclick={stop}
-            class="flex-shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded bg-zam-accent text-white text-sm font-medium hover:opacity-90 transition-opacity"
+            class="flex-shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded bg-zam-accent text-white text-sm font-medium hover:bg-zam-accentHover"
         >
             <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
                 <rect x="6" y="6" width="12" height="12" rx="1.5" />
@@ -379,7 +379,7 @@
             type="button"
             onclick={discard}
             disabled={phase === "sending"}
-            class="flex-shrink-0 p-1.5 rounded text-zam-textMuted hover:text-zam-textPrimary transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+            class="icon-button flex-shrink-0 p-1.5"
             title={t("voiceRecorder.discard")}
             aria-label={t("voiceRecorder.discardRecording")}
         >
@@ -430,7 +430,7 @@
             type="button"
             onclick={send}
             disabled={phase === "sending"}
-            class="flex-shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded bg-zam-accent text-white text-sm font-medium hover:opacity-90 transition-opacity disabled:opacity-60 disabled:cursor-not-allowed"
+            class="flex-shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded bg-zam-accent text-white text-sm font-medium hover:bg-zam-accentHover disabled:opacity-60"
         >
             {#if phase === "sending"}
                 <div

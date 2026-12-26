@@ -12,7 +12,7 @@
 
 <!-- An on/off choice in a form. A tap anywhere on it flips the switch. -->
 <label
-    class="flex items-center gap-3 min-h-9 py-0.5 text-sm text-zam-textPrimary cursor-pointer"
+    class="flex items-center gap-3 min-h-9 py-0.5 text-sm text-zam-textPrimary"
 >
     <span class="flex-1 min-w-0">
         {label}

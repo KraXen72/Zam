@@ -337,7 +337,7 @@
                             aria-label={t("keybinds.resetFor", {
                                 action: keybindLabel(id),
                             })}
-                            class="flex-shrink-0 p-1.5 rounded text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover"
+                            class="icon-button flex-shrink-0 p-1.5"
                         >
                             <RotateCcw size={16} />
                         </button>
@@ -350,7 +350,7 @@
                             aria-label={t("keybinds.clearFor", {
                                 action: keybindLabel(id),
                             })}
-                            class="flex-shrink-0 p-1.5 rounded text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover opacity-0 group-hover:opacity-100 focus-visible:opacity-100 touch:opacity-100"
+                            class="icon-button flex-shrink-0 p-1.5 opacity-0 group-hover:opacity-100 focus-visible:opacity-100 touch:opacity-100"
                         >
                             <X size={16} />
                         </button>

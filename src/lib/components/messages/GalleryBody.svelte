@@ -674,7 +674,7 @@
                             aria-label={t("messageItem.galleryDownload", {
                                 name: media.name,
                             })}
-                            class="shrink-0 p-1.5 rounded text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover transition-colors"
+                            class="icon-button shrink-0 p-1.5"
                         >
                             <Download class="w-4 h-4" />
                         </button>

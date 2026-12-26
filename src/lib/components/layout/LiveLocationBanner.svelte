@@ -119,7 +119,7 @@
         <button
             type="button"
             onclick={() => openLiveLocationMap(room.roomId)}
-            class="ms-auto rounded bg-zam-backgroundSecondary px-3 py-1 text-xs font-semibold text-zam-textPrimary transition-colors hover:bg-zam-messageHover"
+            class="ms-auto rounded bg-zam-backgroundSecondary px-3 py-1 text-xs font-semibold text-zam-textPrimary transition-colors hover:bg-hover"
         >
             {t("liveLocationBanner.map")}
         </button>
@@ -131,7 +131,7 @@
             type="button"
             disabled={ownStop?.phase === "stopping"}
             onclick={() => stopShare(room.roomId)}
-            class="rounded bg-zam-danger px-3 py-1 text-xs font-semibold text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
+            class="rounded bg-zam-danger px-3 py-1 text-xs font-semibold text-white hover:bg-zam-dangerHover disabled:opacity-60"
         >
             {stopButtonLabel(ownStop)}
         </button>
@@ -141,7 +141,7 @@
         <button
             type="button"
             onclick={() => openLiveLocationMap(room.roomId)}
-            class="flex w-full items-center gap-2 px-4 py-2 text-sm text-zam-textPrimary transition-colors hover:bg-zam-messageHover"
+            class="flex w-full items-center gap-2 px-4 py-2 text-sm text-zam-textPrimary transition-colors hover:bg-hover"
         >
             <LocateFixed size={16} class="text-zam-accent flex-shrink-0" />
             {#if others.length === 1}

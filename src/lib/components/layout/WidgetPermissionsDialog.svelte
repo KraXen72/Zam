@@ -105,7 +105,7 @@
                 </p>
                 <details class="text-xs text-zam-textMuted">
                     <summary
-                        class="cursor-pointer self-start font-medium text-zam-accent hover:underline"
+                        class=" self-start font-medium text-zam-accent hover:underline"
                         ><DisclosureArrow />
                         {t("widgets.perm.details")}
                     </summary>

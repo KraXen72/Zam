@@ -419,7 +419,7 @@
 {#snippet menuItems()}
     <button
         onclick={onProfile}
-        class="w-full text-start px-3 py-1.5 text-sm text-zam-textSecondary hover:bg-zam-messageHover hover:text-zam-textPrimary transition-colors"
+        class="w-full text-start px-3 py-1.5 text-sm text-zam-textSecondary hover:bg-hover hover:text-zam-textPrimary transition-colors"
         >{t("callParticipantMenu.profile")}</button
     >
     {#if isSelf}
@@ -432,7 +432,7 @@
             onkeydown={(e) => handleParentKeydown(e, "input")}
             aria-expanded={openSection === "input"}
             data-submenu-parent="input"
-            class="w-full text-start px-3 py-1.5 text-sm text-zam-textSecondary hover:bg-zam-messageHover hover:text-zam-textPrimary transition-colors flex items-center gap-2"
+            class="w-full text-start px-3 py-1.5 text-sm text-zam-textSecondary hover:bg-hover hover:text-zam-textPrimary transition-colors flex items-center gap-2"
         >
             <ChevronRight
                 size={14}
@@ -452,7 +452,7 @@
                 onkeydown={(e) => handleDeviceKeydown(e, "input")}
                 aria-pressed={!settingsState.audioInputDeviceId}
                 data-submenu-device="input"
-                class="w-full text-start px-3 py-1.5 text-sm text-zam-textSecondary hover:bg-zam-messageHover hover:text-zam-textPrimary transition-colors flex items-center gap-2 ps-6"
+                class="w-full text-start px-3 py-1.5 text-sm text-zam-textSecondary hover:bg-hover hover:text-zam-textPrimary transition-colors flex items-center gap-2 ps-6"
             >
                 <span class="w-3 flex items-center justify-center">
                     {#if !settingsState.audioInputDeviceId}<Circle
@@ -468,7 +468,7 @@
                     onkeydown={(e) => handleDeviceKeydown(e, "input")}
                     aria-pressed={settingsState.audioInputDeviceId === m.id}
                     data-submenu-device="input"
-                    class="w-full text-start px-3 py-1.5 text-sm text-zam-textSecondary hover:bg-zam-messageHover hover:text-zam-textPrimary transition-colors flex items-center gap-2 ps-6"
+                    class="w-full text-start px-3 py-1.5 text-sm text-zam-textSecondary hover:bg-hover hover:text-zam-textPrimary transition-colors flex items-center gap-2 ps-6"
                 >
                     <span class="w-3 flex items-center justify-center">
                         {#if settingsState.audioInputDeviceId === m.id}<Circle
@@ -490,7 +490,7 @@
             onkeydown={(e) => handleParentKeydown(e, "output")}
             aria-expanded={openSection === "output"}
             data-submenu-parent="output"
-            class="w-full text-start px-3 py-1.5 text-sm text-zam-textSecondary hover:bg-zam-messageHover hover:text-zam-textPrimary transition-colors flex items-center gap-2"
+            class="w-full text-start px-3 py-1.5 text-sm text-zam-textSecondary hover:bg-hover hover:text-zam-textPrimary transition-colors flex items-center gap-2"
         >
             <ChevronRight
                 size={14}
@@ -510,7 +510,7 @@
                 onkeydown={(e) => handleDeviceKeydown(e, "output")}
                 aria-pressed={!settingsState.audioOutputDeviceId}
                 data-submenu-device="output"
-                class="w-full text-start px-3 py-1.5 text-sm text-zam-textSecondary hover:bg-zam-messageHover hover:text-zam-textPrimary transition-colors flex items-center gap-2 ps-6"
+                class="w-full text-start px-3 py-1.5 text-sm text-zam-textSecondary hover:bg-hover hover:text-zam-textPrimary transition-colors flex items-center gap-2 ps-6"
             >
                 <span class="w-3 flex items-center justify-center">
                     {#if !settingsState.audioOutputDeviceId}<Circle
@@ -526,7 +526,7 @@
                     onkeydown={(e) => handleDeviceKeydown(e, "output")}
                     aria-pressed={settingsState.audioOutputDeviceId === s.id}
                     data-submenu-device="output"
-                    class="w-full text-start px-3 py-1.5 text-sm text-zam-textSecondary hover:bg-zam-messageHover hover:text-zam-textPrimary transition-colors flex items-center gap-2 ps-6"
+                    class="w-full text-start px-3 py-1.5 text-sm text-zam-textSecondary hover:bg-hover hover:text-zam-textPrimary transition-colors flex items-center gap-2 ps-6"
                 >
                     <span class="w-3 flex items-center justify-center">
                         {#if settingsState.audioOutputDeviceId === s.id}<Circle
@@ -543,14 +543,14 @@
         <button
             onclick={onMessage}
             disabled={pending !== null}
-            class="w-full text-start px-3 py-1.5 text-sm text-zam-textSecondary hover:bg-zam-messageHover hover:text-zam-textPrimary transition-colors disabled:opacity-50"
+            class="w-full text-start px-3 py-1.5 text-sm text-zam-textSecondary hover:bg-hover hover:text-zam-textPrimary transition-colors disabled:opacity-50"
             >{pending === "message"
                 ? t("callParticipantMenu.opening")
                 : t("callParticipantMenu.message")}</button
         >
         <button
             onclick={onMention}
-            class="w-full text-start px-3 py-1.5 text-sm text-zam-textSecondary hover:bg-zam-messageHover hover:text-zam-textPrimary transition-colors"
+            class="w-full text-start px-3 py-1.5 text-sm text-zam-textSecondary hover:bg-hover hover:text-zam-textPrimary transition-colors"
             >{t("callParticipantMenu.mention")}</button
         >
 
@@ -651,7 +651,7 @@
         <button
             onclick={() => setUserLocalMute(userId, !audio.muted)}
             aria-pressed={audio.muted}
-            class="w-full text-start px-3 py-1.5 text-sm text-zam-textSecondary hover:bg-zam-messageHover hover:text-zam-textPrimary transition-colors flex items-center gap-2"
+            class="w-full text-start px-3 py-1.5 text-sm text-zam-textSecondary hover:bg-hover hover:text-zam-textPrimary transition-colors flex items-center gap-2"
         >
             <span class="w-3 flex items-center justify-center">
                 {#if audio.muted}<Circle size={8} fill="currentColor" />{/if}
@@ -662,7 +662,7 @@
             <button
                 onclick={() => setUserShareMute(userId, !audio.shareMuted)}
                 aria-pressed={audio.shareMuted}
-                class="w-full text-start px-3 py-1.5 text-sm text-zam-textSecondary hover:bg-zam-messageHover hover:text-zam-textPrimary transition-colors flex items-center gap-2"
+                class="w-full text-start px-3 py-1.5 text-sm text-zam-textSecondary hover:bg-hover hover:text-zam-textPrimary transition-colors flex items-center gap-2"
             >
                 <span class="w-3 flex items-center justify-center">
                     {#if audio.shareMuted}<Circle
@@ -676,7 +676,7 @@
         <button
             onclick={() => setUserVideoHidden(userId, !audio.videoHidden)}
             aria-pressed={audio.videoHidden}
-            class="w-full text-start px-3 py-1.5 text-sm text-zam-textSecondary hover:bg-zam-messageHover hover:text-zam-textPrimary transition-colors flex items-center gap-2"
+            class="w-full text-start px-3 py-1.5 text-sm text-zam-textSecondary hover:bg-hover hover:text-zam-textPrimary transition-colors flex items-center gap-2"
         >
             <span class="w-3 flex items-center justify-center">
                 {#if audio.videoHidden}<Circle
@@ -704,7 +704,7 @@
             onclick={onToggleBlock}
             title={t("ignoredUsers.blockHint")}
             disabled={pending !== null}
-            class="w-full text-start px-3 py-1.5 text-sm text-zam-danger hover:bg-zam-danger hover:text-white transition-colors disabled:opacity-50"
+            class="w-full text-start px-3 py-1.5 text-sm text-zam-danger hover:bg-hover transition-colors disabled:opacity-50"
             >{pending === "block"
                 ? t("common.saving")
                 : blocked
@@ -719,7 +719,7 @@
             <button
                 onclick={onDisconnect}
                 disabled={pending !== null}
-                class="w-full text-start px-3 py-1.5 text-sm text-zam-danger hover:bg-zam-danger hover:text-white transition-colors truncate disabled:opacity-50"
+                class="w-full text-start px-3 py-1.5 text-sm text-zam-danger hover:bg-hover transition-colors truncate disabled:opacity-50"
                 >{pending === "disconnect"
                     ? t("callParticipantMenu.disconnecting")
                     : confirming === "disconnect"
@@ -731,7 +731,7 @@
             <button
                 onclick={onKick}
                 disabled={pending !== null}
-                class="w-full text-start px-3 py-1.5 text-sm text-zam-danger hover:bg-zam-danger hover:text-white transition-colors truncate disabled:opacity-50"
+                class="w-full text-start px-3 py-1.5 text-sm text-zam-danger hover:bg-hover transition-colors truncate disabled:opacity-50"
                 >{pending === "kick"
                     ? t("callParticipantMenu.kicking")
                     : confirming === "kick"
@@ -743,7 +743,7 @@
             <button
                 onclick={onBan}
                 disabled={pending !== null}
-                class="w-full text-start px-3 py-1.5 text-sm text-zam-danger hover:bg-zam-danger hover:text-white transition-colors truncate disabled:opacity-50"
+                class="w-full text-start px-3 py-1.5 text-sm text-zam-danger hover:bg-hover transition-colors truncate disabled:opacity-50"
                 >{pending === "ban"
                     ? t("callParticipantMenu.banning")
                     : confirming === "ban"

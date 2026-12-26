@@ -234,7 +234,7 @@
                      brings the widget to the stage. -->
                 <button
                     type="button"
-                    class="absolute inset-0 z-10 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white"
+                    class="absolute inset-0 z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white"
                     aria-label={t("callView.focusWidget", { widget: w.name })}
                     onclick={() => focusTile(key)}
                 ></button>

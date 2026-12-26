@@ -167,7 +167,7 @@
                 aria-valuemin="0"
                 aria-valuemax="100"
                 aria-valuenow={Math.round(progress * 100)}
-                class="relative h-6 w-full cursor-pointer overflow-hidden"
+                class="relative h-6 w-full overflow-hidden"
                 bind:clientWidth={waveWidth}
                 onclick={(e) => seekFromEvent(e, e.currentTarget)}
                 onkeydown={(e) => {

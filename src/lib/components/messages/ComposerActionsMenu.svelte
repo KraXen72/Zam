@@ -318,7 +318,7 @@
                         <button
                             role="menuitem"
                             onclick={() => choose(item.run)}
-                            class="min-h-12 flex items-center gap-3 px-3.5 text-start text-[15px] text-zam-textPrimary active:brightness-125"
+                            class="min-h-12 flex items-center gap-3 px-3.5 text-start text-[15px] text-zam-textPrimary hover:bg-hover"
                         >
                             {#if Icon}
                                 <Icon
@@ -348,7 +348,7 @@
                     onclick={button.run}
                     aria-label={button.label}
                     aria-current={button.tab === sheetTab ? "true" : undefined}
-                    class="relative flex-1 min-w-0 grid place-items-center focus-visible:-outline-offset-2 active:bg-zam-messageHover {button.tab ===
+                    class="relative flex-1 min-w-0 grid place-items-center focus-visible:-outline-offset-2 hover:bg-hover {button.tab ===
                     sheetTab
                         ? 'text-zam-textPrimary'
                         : 'text-zam-textMuted'}"
@@ -372,7 +372,7 @@
             <button
                 role="menuitem"
                 onclick={() => choose(item.run)}
-                class="w-full flex items-center gap-2.5 px-3 py-2 text-start text-sm text-zam-textPrimary hover:bg-zam-messageHover transition-colors"
+                class="w-full flex items-center gap-2.5 px-3 py-2 text-start text-sm text-zam-textPrimary hover:bg-hover transition-colors"
             >
                 <svg
                     class="w-5 h-5 text-zam-textMuted flex-shrink-0"

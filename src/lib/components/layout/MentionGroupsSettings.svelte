@@ -358,7 +358,7 @@
                                             "mentionGroups.removeMember",
                                             { name: nameFor(userId) },
                                         )}
-                                        class="p-0.5 rounded-full text-zam-textMuted hover:text-zam-danger disabled:opacity-50"
+                                        class="icon-button p-0.5 rounded-full"
                                     >
                                         <X size={12} />
                                     </button>
@@ -388,7 +388,7 @@
                                     <button
                                         onclick={() => addUser(directMxid)}
                                         disabled={saving}
-                                        class="w-full flex items-center gap-2 px-2 py-1.5 rounded text-sm text-start hover:bg-zam-messageHover disabled:opacity-50"
+                                        class="w-full flex items-center gap-2 px-2 py-1.5 rounded text-sm text-start hover:bg-hover disabled:opacity-50"
                                     >
                                         <Avatar
                                             name={directMxid}
@@ -408,7 +408,7 @@
                                     <button
                                         onclick={() => addUser(result.userId)}
                                         disabled={saving}
-                                        class="w-full flex items-center gap-2 px-2 py-1.5 rounded text-sm text-start hover:bg-zam-messageHover disabled:opacity-50"
+                                        class="w-full flex items-center gap-2 px-2 py-1.5 rounded text-sm text-start hover:bg-hover disabled:opacity-50"
                                     >
                                         <Avatar
                                             src={result.member
@@ -500,7 +500,7 @@
                                     disabled={saving || deletingHandle !== null}
                                     aria-label={t("mentionGroups.edit")}
                                     title={t("mentionGroups.edit")}
-                                    class="p-1.5 rounded text-zam-textMuted hover:text-zam-textPrimary disabled:opacity-50"
+                                    class="icon-button p-1.5"
                                 >
                                     <Pencil size={14} />
                                 </button>
@@ -526,7 +526,7 @@
                                             deletingHandle !== null}
                                         aria-label={t("mentionGroups.delete")}
                                         title={t("mentionGroups.delete")}
-                                        class="p-1.5 rounded text-zam-textMuted hover:text-zam-danger disabled:opacity-50"
+                                        class="icon-button p-1.5"
                                     >
                                         <Trash2 size={14} />
                                     </button>

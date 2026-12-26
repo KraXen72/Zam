@@ -727,7 +727,7 @@
         <button
             type="button"
             use:resizeHandle={COMPOSER_PICKER_SIZE}
-            class="absolute top-0 start-0 z-20 w-4 h-4 cursor-nwse-resize mirror:cursor-nesw-resize text-zam-textMuted opacity-40 hover:opacity-100 focus-visible:opacity-100 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-zam-accent"
+            class="icon-button absolute top-0 start-0 z-20 w-4 h-4 cursor-nwse-resize mirror:cursor-nesw-resize opacity-40 hover:opacity-100 focus-visible:opacity-100 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-zam-accent"
             title={t("common.dragOrUseArrowKeysTo")}
             aria-label={t("common.resizePicker")}
         >
@@ -894,7 +894,7 @@
                                 aria-setsize={flatItems.length}
                                 aria-posinset={idx + 1}
                                 tabindex="-1"
-                                class="p-1 rounded hover:bg-zam-messageHover transition-colors flex items-center justify-center"
+                                class="p-1 rounded hover:bg-hover transition-colors flex items-center justify-center"
                                 style="height: {cellSize}px"
                                 class:ring-2={activeIndex === idx}
                                 class:ring-zam-accent={activeIndex === idx}

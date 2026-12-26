@@ -51,7 +51,7 @@
                 onclick={startSearch}
                 title={t("messageArea.searchMessages")}
                 aria-label={t("messageArea.searchMessages")}
-                class="p-1.5 rounded text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover transition-colors"
+                class="icon-button p-1.5"
             >
                 <Search size={20} />
             </button>
@@ -65,7 +65,7 @@
         aria-label={t("messageArea.notificationsInbox")}
         class="p-1.5 rounded transition-colors {notificationsOpen
             ? 'text-zam-accent bg-zam-messageHover'
-            : 'text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover'}"
+            : 'text-zam-textMuted hover:text-zam-textPrimary hover:bg-hover'}"
     >
         <Bell size={20} />
     </button>

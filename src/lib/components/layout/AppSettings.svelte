@@ -288,7 +288,7 @@
                 <button
                     type="button"
                     onclick={() => selectResult(result)}
-                    class="w-full flex items-center justify-between gap-3 px-6 py-3 text-start hover:bg-zam-messageHover transition-colors"
+                    class="w-full flex items-center justify-between gap-3 px-6 py-3 text-start hover:bg-hover transition-colors"
                 >
                     <span class="min-w-0 truncate text-sm text-zam-textPrimary"
                         >{result.label}</span
@@ -348,7 +348,7 @@
                 <button
                     onclick={onClose}
                     aria-label={t("appSettings.closeSettings")}
-                    class="p-1.5 rounded text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover transition-colors flex-shrink-0"
+                    class="icon-button p-1.5 flex-shrink-0"
                 >
                     <svg
                         class="w-5 h-5"
@@ -422,7 +422,7 @@
                     searchOpen ? closeSearch() : (searchOpen = true)}
                 aria-label={t("appSettings.searchSettings2")}
                 aria-expanded={searchOpen}
-                class="w-11 h-11 flex-shrink-0 grid place-items-center text-zam-textMuted"
+                class="icon-button w-11 h-11 flex-shrink-0 grid place-items-center"
             >
                 <Search size={20} />
             </button>

@@ -34,7 +34,7 @@
         type="button"
         onclick={onBack}
         aria-label={backIcon === "close" ? t("common.close") : t("common.back")}
-        class="w-11 h-11 flex-shrink-0 grid place-items-center rounded text-zam-textMuted hover:text-zam-textPrimary transition-colors"
+        class="icon-button w-11 h-11 flex-shrink-0 grid place-items-center"
     >
         {#if backIcon === "close"}
             <X size={20} />

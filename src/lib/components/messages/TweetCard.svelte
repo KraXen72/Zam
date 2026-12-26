@@ -298,7 +298,7 @@
                          once the pool runs out. width/height keep the box. -->
                     <button
                         type="button"
-                        class="block w-full min-w-0 p-0 border-0 bg-transparent cursor-pointer"
+                        class="block w-full min-w-0 p-0 border-0 bg-transparent"
                         aria-label={item.alt || t("linkPreview.playVideo")}
                         onclick={() => (gifViewer = item)}
                     >
@@ -322,7 +322,7 @@
                     <button
                         type="button"
                         aria-label={t("linkPreview.playVideo")}
-                        class="group/media relative w-full max-h-72 min-w-0 rounded overflow-hidden cursor-pointer bg-black block p-0 border-0"
+                        class="group/media relative w-full max-h-72 min-w-0 rounded overflow-hidden bg-black block p-0 border-0"
                         style={`aspect-ratio: ${videoBoxAspect(null, item.width, item.height)}`}
                         onclick={() => {
                             playing = new Set(playing).add(item.url);
@@ -387,7 +387,7 @@
                 {:else}
                     <button
                         type="button"
-                        class="block w-full min-w-0 p-0 border-0 bg-transparent cursor-pointer"
+                        class="block w-full min-w-0 p-0 border-0 bg-transparent"
                         aria-label={item.alt}
                         onclick={() => {
                             lightboxIndex = photos.indexOf(item);
@@ -440,7 +440,7 @@
             {:else}
                 <button
                     type="button"
-                    class="block w-full min-w-0 p-0 border-0 bg-transparent cursor-pointer"
+                    class="block w-full min-w-0 p-0 border-0 bg-transparent"
                     aria-label={card.title || t("lightbox.image")}
                     onclick={() => (cardLightbox = true)}
                 >

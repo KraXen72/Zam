@@ -332,7 +332,7 @@
                 <button
                     type="button"
                     onclick={cancelPassword}
-                    class="flex-1 py-2 rounded bg-zam-raised hover:bg-zam-messageHover text-zam-textPrimary text-sm"
+                    class="flex-1 py-2 rounded bg-zam-raised hover:bg-hover text-zam-textPrimary text-sm"
                 >
                     {t("qrLogin.cancel")}
                 </button>
@@ -388,7 +388,7 @@
                             pickDevice = null;
                             step = "approve";
                         }}
-                        class="w-full text-start px-3 py-2 hover:bg-zam-messageHover text-sm text-zam-textPrimary"
+                        class="w-full text-start px-3 py-2 hover:bg-hover text-sm text-zam-textPrimary"
                     >
                         <span class="block font-medium"
                             >{device.displayName || device.deviceId}</span
@@ -517,7 +517,7 @@
     <button
         type="button"
         onclick={close}
-        class="mt-5 w-full py-2 rounded bg-zam-raised hover:bg-zam-messageHover text-zam-textPrimary text-sm"
+        class="mt-5 w-full py-2 rounded bg-zam-raised hover:bg-hover text-zam-textPrimary text-sm"
     >
         {step === "done" ? t("qrLogin.linkClose") : t("qrLogin.cancel")}
     </button>

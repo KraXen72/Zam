@@ -538,7 +538,7 @@
                 <div
                     class="setting-row gap-2 {isRenaming
                         ? ''
-                        : 'cursor-pointer hover:bg-zam-messageHover'}"
+                        : ' hover:bg-hover'}"
                     aria-pressed={isActive}
                     onclick={(e) => {
                         if (isRenaming) return;
@@ -587,7 +587,7 @@
                         />
                         <button
                             type="button"
-                            class="px-2 py-1 rounded text-xs text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover transition-colors"
+                            class="px-2 py-1 rounded text-xs text-zam-textMuted hover:text-zam-textPrimary hover:bg-hover transition-colors"
                             onpointerdown={(e) => {
                                 // pointerdown fires before the input's blur, and
                                 // preventDefault keeps focus so onblur→commitRename
@@ -619,7 +619,7 @@
                             >
                             <button
                                 type="button"
-                                class="px-2 py-1 rounded text-xs text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover transition-colors"
+                                class="px-2 py-1 rounded text-xs text-zam-textMuted hover:text-zam-textPrimary hover:bg-hover transition-colors"
                                 onclick={(e) => {
                                     e.stopPropagation();
                                     deletePending = null;
@@ -644,7 +644,7 @@
                         {:else}
                             <button
                                 type="button"
-                                class="px-2 py-1 rounded text-xs text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover transition-colors"
+                                class="icon-button px-2 py-1 text-xs"
                                 onclick={(e) => {
                                     e.stopPropagation();
                                     startRename(name);
@@ -655,7 +655,7 @@
                             </button>
                             <button
                                 type="button"
-                                class="px-2 py-1 rounded text-xs text-zam-danger hover:bg-zam-danger hover:text-white transition-colors"
+                                class="px-2 py-1 rounded text-xs text-zam-danger hover:bg-hover transition-colors"
                                 aria-label={t("themeColorEditor.delete2", {
                                     name,
                                 })}
@@ -721,7 +721,7 @@
                         {#if token.key in draft && !activeIsBuiltin}
                             <button
                                 type="button"
-                                class="p-1.5 rounded text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover transition-colors"
+                                class="icon-button p-1.5"
                                 onclick={() => resetColor(token.key)}
                                 title={t("themeColorEditor.resetToDefault")}
                             >
@@ -783,7 +783,7 @@
             {#if stagedFont || activeFont}
                 <button
                     type="button"
-                    class="px-2 py-1 rounded text-xs text-zam-danger hover:bg-zam-danger hover:text-white disabled:opacity-50 transition-colors"
+                    class="px-2 py-1 rounded text-xs text-zam-danger hover:bg-hover disabled:opacity-50 transition-colors"
                     onclick={handleRemoveThemeFont}
                     disabled={activeIsBuiltin || themeFontBusy}
                 >
@@ -892,7 +892,7 @@
             </label>
             <button
                 type="button"
-                class="px-2 py-0.5 rounded text-xs text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover transition-colors"
+                class="px-2 py-0.5 rounded text-xs text-zam-textMuted hover:text-zam-textPrimary hover:bg-hover transition-colors"
                 onclick={() => setInterfaceScale(INTERFACE_SCALE_DEFAULT)}
             >
                 {t("themeColorEditor.resetToDefault")}
@@ -923,7 +923,7 @@
             </label>
             <button
                 type="button"
-                class="px-2 py-0.5 rounded text-xs text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover transition-colors"
+                class="px-2 py-0.5 rounded text-xs text-zam-textMuted hover:text-zam-textPrimary hover:bg-hover transition-colors"
                 onclick={() => setMessageTextScale(MESSAGE_TEXT_SCALE_DEFAULT)}
             >
                 {t("themeColorEditor.resetToDefault")}
@@ -989,7 +989,7 @@
             {#if settingsState.customFontName}
                 <button
                     type="button"
-                    class="px-2 py-1 rounded text-xs text-zam-danger hover:bg-zam-danger hover:text-white disabled:opacity-50 transition-colors"
+                    class="px-2 py-1 rounded text-xs text-zam-danger hover:bg-hover disabled:opacity-50 transition-colors"
                     onclick={handleRemoveFont}
                     disabled={fontUploadBusy}
                 >

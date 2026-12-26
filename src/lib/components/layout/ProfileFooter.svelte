@@ -205,7 +205,7 @@
         <button
             onclick={dismissVerificationNudge}
             aria-label={t("profileFooter.dismiss")}
-            class="text-zam-textMuted hover:text-zam-textPrimary text-sm"
+            class="icon-button text-sm p-1 -m-1"
         >
             <X size={14} />
         </button>
@@ -270,7 +270,7 @@
         </button>
         <button
             onclick={openAccountSwitcher}
-            class="relative flex-1 min-w-0 rounded p-1 -m-1 hover:bg-zam-messageHover transition-colors text-start"
+            class="relative flex-1 min-w-0 rounded p-1 -m-1 hover:bg-hover transition-colors text-start"
             title={t("profileFooter.switchAccounts")}
         >
             <p
@@ -285,7 +285,7 @@
     </div>
     <button
         onclick={onSettings}
-        class="relative p-1.5 rounded text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover transition-colors"
+        class="icon-button relative p-1.5"
         title={t("common.settings")}
         aria-label={t("common.settings")}
     >

@@ -448,7 +448,7 @@
             <button
                 type="button"
                 onclick={() => setActiveWidget(null, null)}
-                class="p-1 rounded text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover"
+                class="icon-button p-1"
                 title={t("widgets.back")}
                 aria-label={t("widgets.back")}
             >
@@ -482,7 +482,7 @@
                 <button
                     type="button"
                     onclick={() => openInCall(activeWidget!.id)}
-                    class="p-1 rounded text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover"
+                    class="icon-button p-1"
                     title={t("callView.openInCall")}
                     aria-label={t("callView.openInCall")}
                 >
@@ -494,7 +494,7 @@
                     href={openUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="p-1 rounded text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover"
+                    class="p-1 rounded text-zam-textMuted hover:text-zam-textPrimary hover:bg-hover"
                     title={t("widgets.openInBrowser")}
                     aria-label={t("widgets.openInBrowser")}
                 >
@@ -506,7 +506,7 @@
                     <button
                         type="button"
                         onclick={toggleFullscreen}
-                        class="p-1 rounded text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover"
+                        class="icon-button p-1"
                         title={fullscreenOn
                             ? t("widgets.exitFullscreen")
                             : t("widgets.fullscreen")}
@@ -526,7 +526,7 @@
                         type="button"
                         onclick={() =>
                             openWidgetWindow(room, activeWidget!, "popout")}
-                        class="p-1 rounded text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover"
+                        class="icon-button p-1"
                         title={t("widgets.popOut")}
                         aria-label={t("widgets.popOut")}
                     >
@@ -538,7 +538,7 @@
                         type="button"
                         onclick={() =>
                             openWidgetWindow(room, activeWidget!, "pip")}
-                        class="p-1 rounded text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover"
+                        class="icon-button p-1"
                         title={t("widgets.pictureInPicture")}
                         aria-label={t("widgets.pictureInPicture")}
                     >
@@ -549,7 +549,7 @@
             <button
                 type="button"
                 onclick={() => openModal("widget-permissions", () => {})}
-                class="p-1 rounded text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover"
+                class="icon-button p-1"
                 title={t("widgets.permissions.button")}
                 aria-label={t("widgets.permissions.button")}
             >
@@ -559,7 +559,7 @@
                 <button
                     type="button"
                     onclick={openAddDialog}
-                    class="p-1 rounded text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover"
+                    class="icon-button p-1"
                     title={t("widgets.add")}
                     aria-label={t("widgets.add")}
                 >
@@ -585,7 +585,7 @@
                     <button
                         type="button"
                         onclick={() => (confirmingRemoveId = activeWidget!.id)}
-                        class="p-1 rounded text-zam-textMuted hover:text-zam-danger hover:bg-zam-messageHover"
+                        class="icon-button p-1"
                         title={t("widgets.remove")}
                         aria-label={t("widgets.remove")}
                     >
@@ -603,7 +603,7 @@
                 <button
                     type="button"
                     onclick={openAddDialog}
-                    class="p-1 rounded text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover"
+                    class="icon-button p-1"
                     title={t("widgets.add")}
                     aria-label={t("widgets.add")}
                 >
@@ -618,7 +618,7 @@
         <button
             type="button"
             onclick={onClose}
-            class="p-1 rounded text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover flex-shrink-0"
+            class="icon-button p-1 flex-shrink-0"
             title={t("widgets.close")}
             aria-label={t("widgets.close")}
         >
@@ -632,7 +632,7 @@
             type="button"
             disabled={updatingKey !== null}
             onclick={() => applyUpdate(activeWidget!)}
-            class="flex-shrink-0 w-full px-4 py-2 border-b border-zam-divider text-xs font-medium text-center text-zam-accent hover:bg-zam-messageHover disabled:opacity-50 transition-colors"
+            class="flex-shrink-0 w-full px-4 py-2 border-b border-zam-divider text-xs font-medium text-center text-zam-accent hover:bg-hover disabled:opacity-50 transition-colors"
         >
             {updateLabel(activeWidget)}
         </button>
@@ -811,7 +811,7 @@
                         <button
                             type="button"
                             onclick={() => setActiveWidget(room.roomId, w.id)}
-                            class="flex-1 min-w-0 flex items-center gap-2.5 text-start p-2 rounded-lg hover:bg-zam-messageHover transition-colors"
+                            class="flex-1 min-w-0 flex items-center gap-2.5 text-start p-2 rounded-lg hover:bg-hover transition-colors"
                         >
                             <Avatar
                                 src={mxcToHttp(w.avatarUrl)}
@@ -858,7 +858,7 @@
                             <button
                                 type="button"
                                 onclick={() => openInCall(w.id)}
-                                class="p-2 rounded-lg text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover"
+                                class="icon-button p-2 rounded-lg"
                                 title={t("callView.openInCall")}
                                 aria-label={t("callView.openInCall")}
                             >
@@ -886,7 +886,7 @@
                                 <button
                                     type="button"
                                     onclick={() => (confirmingRemoveId = w.id)}
-                                    class="p-2 rounded-lg text-zam-textMuted hover:text-zam-danger hover:bg-zam-messageHover"
+                                    class="icon-button p-2 rounded-lg"
                                     title={t("widgets.remove")}
                                     aria-label={t("widgets.remove")}
                                 >

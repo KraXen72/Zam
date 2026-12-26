@@ -335,14 +335,14 @@
                 <button
                     onclick={() => (renamingShortcode = item.shortcode)}
                     disabled={pending !== null}
-                    class="px-2 py-1 rounded text-xs text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover disabled:opacity-50"
+                    class="px-2 py-1 rounded text-xs text-zam-textMuted hover:text-zam-textPrimary hover:bg-hover disabled:opacity-50"
                 >
                     {t("common.rename")}
                 </button>
                 <button
                     onclick={() => remove(item)}
                     disabled={pending === `${item.shortcode}:remove`}
-                    class="p-1 rounded text-zam-textMuted hover:text-zam-danger hover:bg-zam-messageHover disabled:opacity-50"
+                    class="icon-button p-1"
                     title={t("customPackSettings.remove", {
                         toLowerCase: singular.toLowerCase(),
                     })}

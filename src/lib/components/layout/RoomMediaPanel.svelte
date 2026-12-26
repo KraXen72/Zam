@@ -662,7 +662,7 @@
         </h3>
         <button
             onclick={onClose}
-            class="text-zam-textMuted hover:text-zam-textPrimary transition-colors"
+            class="icon-button p-1 -m-1"
             title={t("common.close")}
             aria-label={t("roomMediaPanel.closeMediaPanel")}
         >
@@ -889,7 +889,7 @@
             <div class="p-2 space-y-1">
                 {#each split.files as file (mediaItemKey(file))}
                     <div
-                        class="flex items-center rounded-lg hover:bg-zam-messageHover transition-colors group"
+                        class="flex items-center rounded-lg hover:bg-hover transition-colors group"
                     >
                         <button
                             onclick={(e) => download(file, e.shiftKey)}
@@ -911,7 +911,7 @@
                             onclick={() => jumpTo(file)}
                             title={t("roomMediaPanel.jumpToMessage")}
                             aria-label={t("roomMediaPanel.jumpToMessage")}
-                            class="p-2 me-1 rounded text-zam-textMuted hover:text-zam-textPrimary transition-opacity {interfaceState.isMobile
+                            class="icon-button p-2 me-1 transition-opacity {interfaceState.isMobile
                                 ? ''
                                 : 'opacity-0 group-hover:opacity-100 focus-visible:opacity-100'}"
                         >
@@ -1019,7 +1019,7 @@
                     </p>
                     <button
                         onclick={() => (viewerIndex = null)}
-                        class="px-4 py-1.5 text-sm rounded bg-zam-accent text-white hover:opacity-90 transition-opacity"
+                        class="px-4 py-1.5 text-sm rounded bg-zam-accent text-white hover:bg-zam-accentHover"
                     >
                         {t("common.close")}
                     </button>

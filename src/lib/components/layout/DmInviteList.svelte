@@ -38,7 +38,7 @@
     <button
         onclick={showInviteInbox}
         title={sender ?? undefined}
-        class="w-full flex items-center gap-2 px-2 py-1.5 text-start font-semibold text-zam-textPrimary hover:bg-zam-messageHover transition-colors"
+        class="w-full flex items-center gap-2 px-2 py-1.5 text-start font-semibold text-zam-textPrimary hover:bg-hover transition-colors"
     >
         <Avatar
             src={shouldShowInviteAvatars()
@@ -68,7 +68,7 @@
 {#if rooms.length > shown.length}
     <button
         onclick={showInviteInbox}
-        class="w-full px-2 py-1.5 text-xs text-start text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover transition-colors"
+        class="w-full px-2 py-1.5 text-xs text-start text-zam-textMuted hover:text-zam-textPrimary hover:bg-hover transition-colors"
         >{t("roomList.showAllInvites", { count: rooms.length })}</button
     >
 {/if}

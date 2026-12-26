@@ -3729,7 +3729,7 @@
             {#if isMobile}
                 <button
                     onclick={onMenuOpen}
-                    class="relative {headerButton} text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover transition-colors flex-shrink-0"
+                    class="icon-button relative {headerButton} flex-shrink-0"
                     title={t("common.openRoomList")}
                 >
                     <svg
@@ -3810,7 +3810,7 @@
                     tabindex="-1"
                     aria-label={roomName}
                     onclick={openRoomInfo}
-                    class="flex-shrink-0 text-zam-textMuted hover:text-zam-textPrimary"
+                    class="icon-button flex-shrink-0 p-1 -m-1"
                 >
                     {#if settingsState.roomListStyle === "classic"}
                         <Avatar
@@ -3893,7 +3893,7 @@
                 <button
                     onclick={() => joinCall(room.roomId)}
                     disabled={voiceCallState.joinPendingRoomId !== null}
-                    class="{headerButton} transition-colors flex-shrink-0 text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover disabled:opacity-50 {joining
+                    class="icon-button {headerButton} flex-shrink-0 {joining
                         ? 'animate-pulse'
                         : ''}"
                     title={joining
@@ -3910,7 +3910,7 @@
             {#if callCount > 0 || isVideoRoomView}
                 <button
                     onclick={() => showCallView(room.roomId)}
-                    class="{headerButton} transition-colors flex-shrink-0 text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover"
+                    class="icon-button {headerButton} flex-shrink-0"
                     title={t("messageArea.showCall")}
                     aria-label={t("messageArea.showCall")}
                 >
@@ -3923,7 +3923,7 @@
                     onclick={() => toggleSidebar("search")}
                     class="{headerButton} transition-colors flex-shrink-0 {showSearchPanel
                         ? 'text-zam-accent bg-zam-messageHover'
-                        : 'text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover'}"
+                        : 'text-zam-textMuted hover:text-zam-textPrimary hover:bg-hover'}"
                     title={t("messageArea.searchMessages")}
                 >
                     <Search size={20} />
@@ -3939,7 +3939,7 @@
                         onclick={() => toggleSidebar("threads")}
                         class="relative p-1.5 rounded transition-colors {showThreadsPanel
                             ? 'text-zam-accent bg-zam-messageHover'
-                            : 'text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover'}"
+                            : 'text-zam-textMuted hover:text-zam-textPrimary hover:bg-hover'}"
                         title={t("messageArea.threads")}
                         aria-label={t("messageArea.toggleThreadsList")}
                     >
@@ -3966,7 +3966,7 @@
                         onclick={() => toggleSidebar("pinned")}
                         class="p-1.5 rounded transition-colors {showPinnedPanel
                             ? 'text-zam-accent bg-zam-messageHover'
-                            : 'text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover'}"
+                            : 'text-zam-textMuted hover:text-zam-textPrimary hover:bg-hover'}"
                         title={pinnedCount > 0
                             ? t("messageArea.pinnedMessagesCount", {
                                   count: pinnedCount,
@@ -3982,7 +3982,7 @@
                         onclick={() => toggleSidebar("notifications")}
                         class="p-1.5 rounded transition-colors {showNotificationsPanel
                             ? 'text-zam-accent bg-zam-messageHover'
-                            : 'text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover'}"
+                            : 'text-zam-textMuted hover:text-zam-textPrimary hover:bg-hover'}"
                         title={t("messageArea.notificationsInbox")}
                     >
                         <Bell size={20} />
@@ -3994,7 +3994,7 @@
                         onclick={() => toggleSidebar("media")}
                         class="p-1.5 rounded transition-colors {showMediaPanel
                             ? 'text-zam-accent bg-zam-messageHover'
-                            : 'text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover'}"
+                            : 'text-zam-textMuted hover:text-zam-textPrimary hover:bg-hover'}"
                         title={t("messageArea.mediaAndFiles")}
                         aria-label={t("messageArea.mediaAndFiles")}
                     >
@@ -4007,7 +4007,7 @@
                         onclick={() => toggleSidebar("members")}
                         class="p-1.5 rounded transition-colors {showMemberList
                             ? 'text-zam-accent bg-zam-messageHover'
-                            : 'text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover'}"
+                            : 'text-zam-textMuted hover:text-zam-textPrimary hover:bg-hover'}"
                         title={t("messageArea.toggleMemberList")}
                     >
                         <Users size={20} />
@@ -4019,7 +4019,7 @@
                         onclick={() => toggleSidebar("widgets")}
                         class="relative p-1.5 rounded transition-colors {showWidgetsPanel
                             ? 'text-zam-accent bg-zam-messageHover'
-                            : 'text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover'}"
+                            : 'text-zam-textMuted hover:text-zam-textPrimary hover:bg-hover'}"
                         title={widgetsButtonLabel}
                         aria-label={widgetsButtonLabel}
                     >
@@ -4038,7 +4038,7 @@
                         class="p-1.5 rounded transition-colors {activePluginPanelKey ===
                         btn.key
                             ? 'text-zam-accent bg-zam-messageHover'
-                            : 'text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover'}"
+                            : 'text-zam-textMuted hover:text-zam-textPrimary hover:bg-hover'}"
                         title={btn.label}
                         aria-label={btn.label}
                     >
@@ -4062,7 +4062,7 @@
                     onclick={toggleOverflowMenu}
                     class="relative {headerButton} transition-colors flex-shrink-0 {overflowActive
                         ? 'text-zam-accent bg-zam-messageHover'
-                        : 'text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover'}"
+                        : 'text-zam-textMuted hover:text-zam-textPrimary hover:bg-hover'}"
                     title={t("messageArea.more")}
                     aria-label={moreButtonLabel}
                     aria-haspopup="menu"
@@ -4365,7 +4365,7 @@
                         isContextView
                             ? void rejoinLive()
                             : scrollToBottom(false)}
-                    class="pointer-events-auto bg-zam-backgroundSecondary hover:bg-zam-messageHover text-zam-textPrimary px-3 py-1.5 rounded-full shadow-lg text-sm font-medium border border-zam-divider transition-colors flex items-center gap-1.5"
+                    class="pointer-events-auto bg-zam-backgroundSecondary hover:bg-hover text-zam-textPrimary px-3 py-1.5 rounded-full shadow-lg text-sm font-medium border border-zam-divider transition-colors flex items-center gap-1.5"
                 >
                     <svg
                         class="w-4 h-4"
@@ -4669,7 +4669,7 @@
                         >
                         <button
                             onclick={closeSidebar}
-                            class="p-1.5 rounded text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover"
+                            class="icon-button p-1.5"
                             aria-label={t("messageArea.closePanel")}
                         >
                             <X size={20} />
@@ -4695,7 +4695,7 @@
                         >
                         <button
                             onclick={closeSidebar}
-                            class="p-1.5 rounded text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover"
+                            class="icon-button p-1.5"
                             aria-label={t("messageArea.closePanel")}
                         >
                             <X size={20} />

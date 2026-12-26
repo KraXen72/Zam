@@ -52,7 +52,7 @@
         type="button"
         onclick={onCancel}
         disabled={busy}
-        class="px-2 py-1 rounded text-xs text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover disabled:opacity-50"
+        class="px-2 py-1 rounded text-xs text-zam-textMuted hover:text-zam-textPrimary hover:bg-hover disabled:opacity-50"
     >
         {t("common.cancel")}
     </button>

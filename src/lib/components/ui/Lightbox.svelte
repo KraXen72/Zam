@@ -2102,7 +2102,7 @@
                         closeContextMenu();
                         copyMenuImage();
                     }}
-                    class="w-full flex items-center gap-2.5 px-3 py-1.5 text-start text-sm transition-colors hover:bg-zam-messageHover text-zam-textSecondary hover:text-zam-textPrimary"
+                    class="w-full flex items-center gap-2.5 px-3 py-1.5 text-start text-sm transition-colors hover:bg-hover text-zam-textSecondary hover:text-zam-textPrimary"
                 >
                     <Copy size={16} class="flex-shrink-0 text-zam-textMuted" />
                     <span class="flex-1 truncate"
@@ -2118,7 +2118,7 @@
                         closeContextMenu();
                         void download(e);
                     }}
-                    class="w-full flex items-center gap-2.5 px-3 py-1.5 text-start text-sm transition-colors hover:bg-zam-messageHover text-zam-textSecondary hover:text-zam-textPrimary"
+                    class="w-full flex items-center gap-2.5 px-3 py-1.5 text-start text-sm transition-colors hover:bg-hover text-zam-textSecondary hover:text-zam-textPrimary"
                 >
                     <Download
                         size={16}
@@ -2139,7 +2139,7 @@
                         closeContextMenu();
                         void copyExternalLink();
                     }}
-                    class="w-full flex items-center gap-2.5 px-3 py-1.5 text-start text-sm transition-colors hover:bg-zam-messageHover text-zam-textSecondary hover:text-zam-textPrimary"
+                    class="w-full flex items-center gap-2.5 px-3 py-1.5 text-start text-sm transition-colors hover:bg-hover text-zam-textSecondary hover:text-zam-textPrimary"
                 >
                     <Link size={16} class="flex-shrink-0 text-zam-textMuted" />
                     <span class="flex-1 truncate"
@@ -2159,7 +2159,7 @@
                             "noopener,noreferrer",
                         );
                     }}
-                    class="w-full flex items-center gap-2.5 px-3 py-1.5 text-start text-sm transition-colors hover:bg-zam-messageHover text-zam-textSecondary hover:text-zam-textPrimary"
+                    class="w-full flex items-center gap-2.5 px-3 py-1.5 text-start text-sm transition-colors hover:bg-hover text-zam-textSecondary hover:text-zam-textPrimary"
                 >
                     <ExternalLink
                         size={16}
@@ -2178,7 +2178,7 @@
                         closeContextMenu();
                         toggleFavourite(e);
                     }}
-                    class="w-full flex items-center gap-2.5 px-3 py-1.5 text-start text-sm transition-colors hover:bg-zam-messageHover text-zam-textSecondary hover:text-zam-textPrimary"
+                    class="w-full flex items-center gap-2.5 px-3 py-1.5 text-start text-sm transition-colors hover:bg-hover text-zam-textSecondary hover:text-zam-textPrimary"
                 >
                     <Star
                         size={16}
@@ -2203,7 +2203,7 @@
                             closeContextMenu();
                             toggleFit();
                         }}
-                        class="w-full flex items-center gap-2.5 px-3 py-1.5 text-start text-sm transition-colors hover:bg-zam-messageHover text-zam-textSecondary hover:text-zam-textPrimary"
+                        class="w-full flex items-center gap-2.5 px-3 py-1.5 text-start text-sm transition-colors hover:bg-hover text-zam-textSecondary hover:text-zam-textPrimary"
                     >
                         {#if fitToScreen}
                             <Minimize2
@@ -2232,7 +2232,7 @@
                             closeContextMenu();
                             resetZoom();
                         }}
-                        class="w-full flex items-center gap-2.5 px-3 py-1.5 text-start text-sm transition-colors hover:bg-zam-messageHover text-zam-textSecondary hover:text-zam-textPrimary"
+                        class="w-full flex items-center gap-2.5 px-3 py-1.5 text-start text-sm transition-colors hover:bg-hover text-zam-textSecondary hover:text-zam-textPrimary"
                     >
                         <RotateCcw
                             size={16}
@@ -2253,7 +2253,7 @@
                         closeContextMenu();
                         onJumpToMessage();
                     }}
-                    class="w-full flex items-center gap-2.5 px-3 py-1.5 text-start text-sm transition-colors hover:bg-zam-messageHover text-zam-textSecondary hover:text-zam-textPrimary"
+                    class="w-full flex items-center gap-2.5 px-3 py-1.5 text-start text-sm transition-colors hover:bg-hover text-zam-textSecondary hover:text-zam-textPrimary"
                 >
                     <MessageSquare
                         size={16}

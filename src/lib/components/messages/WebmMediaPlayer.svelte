@@ -238,7 +238,7 @@
                 onchange={onScrubCommit}
                 onclick={(e) => e.stopPropagation()}
                 aria-label={label}
-                class="flex-1 min-w-0 h-1 accent-white cursor-pointer"
+                class="flex-1 min-w-0 h-1 accent-white"
             />
             <span class="text-[11px] tabular-nums shrink-0">
                 {formatMediaDuration(shownPosition * 1000)} / {formatMediaDuration(

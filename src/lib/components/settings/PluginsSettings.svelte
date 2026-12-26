@@ -940,7 +940,7 @@
                                             title={t(
                                                 "pluginsSettings.pluginSettings",
                                             )}
-                                            class="p-1.5 rounded text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover transition-colors"
+                                            class="icon-button p-1.5"
                                         >
                                             <Settings size={16} />
                                         </button>
@@ -1017,7 +1017,7 @@
                                                 title={t(
                                                     "pluginsSettings.reloadFromFolder",
                                                 )}
-                                                class="px-2 py-1 rounded text-xs font-semibold text-zam-accent hover:bg-zam-messageHover transition-colors disabled:opacity-50"
+                                                class="px-2 py-1 rounded text-xs font-semibold text-zam-accent hover:bg-hover transition-colors disabled:opacity-50"
                                             >
                                                 {localBusy === p.id
                                                     ? t(
@@ -1033,7 +1033,7 @@
                                                 type="button"
                                                 onclick={() =>
                                                     (removePending = null)}
-                                                class="px-2 py-1 rounded text-xs text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover transition-colors"
+                                                class="px-2 py-1 rounded text-xs text-zam-textMuted hover:text-zam-textPrimary hover:bg-hover transition-colors"
                                             >
                                                 {t("common.cancel")}
                                             </button>
@@ -1061,7 +1061,7 @@
                                                     "pluginsSettings.remove",
                                                     { name: p.name },
                                                 )}
-                                                class="p-1.5 rounded text-zam-textMuted hover:text-zam-danger hover:bg-zam-messageHover transition-colors disabled:opacity-50"
+                                                class="icon-button p-1.5"
                                             >
                                                 <Trash2 size={16} />
                                             </button>
@@ -1472,7 +1472,7 @@
                                 type="button"
                                 onclick={() => removeRepo(repo.ref)}
                                 title={t("pluginsSettings.removeRepo")}
-                                class="p-1.5 rounded text-zam-textMuted hover:text-zam-danger hover:bg-zam-messageHover transition-colors"
+                                class="icon-button p-1.5"
                             >
                                 <Trash2 size={16} />
                             </button>

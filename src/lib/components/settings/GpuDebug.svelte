@@ -526,13 +526,13 @@
         <button
             onclick={load}
             disabled={loading}
-            class="px-2.5 py-1 rounded text-xs font-semibold bg-zam-backgroundSecondary hover:bg-zam-messageHover text-zam-textPrimary disabled:opacity-50"
+            class="px-2.5 py-1 rounded text-xs font-semibold bg-zam-backgroundSecondary hover:bg-hover text-zam-textPrimary disabled:opacity-50"
             >{t("debugSettings.refresh")}</button
         >
         <button
             onclick={copy}
             disabled={!reportJson}
-            class="px-2.5 py-1 rounded text-xs font-semibold bg-zam-backgroundSecondary hover:bg-zam-messageHover text-zam-textPrimary disabled:opacity-50"
+            class="px-2.5 py-1 rounded text-xs font-semibold bg-zam-backgroundSecondary hover:bg-hover text-zam-textPrimary disabled:opacity-50"
             >{copied ? t("debugSettings.copied") : t("common.copy")}</button
         >
     </div>
@@ -686,7 +686,7 @@
         >
             <button
                 onclick={() => void window.desktop?.gpu?.repaint?.()}
-                class="px-2.5 py-1 rounded text-xs font-semibold bg-zam-backgroundSecondary hover:bg-zam-messageHover text-zam-textPrimary"
+                class="px-2.5 py-1 rounded text-xs font-semibold bg-zam-backgroundSecondary hover:bg-hover text-zam-textPrimary"
                 >{t("gpuDebug.repaint")}</button
             >
         </SettingRow>
@@ -706,7 +706,7 @@
                 {#if memoryText}
                     <button
                         onclick={copyMemory}
-                        class="px-2.5 py-1 rounded text-xs font-semibold bg-zam-backgroundSecondary hover:bg-zam-messageHover text-zam-textPrimary"
+                        class="px-2.5 py-1 rounded text-xs font-semibold bg-zam-backgroundSecondary hover:bg-hover text-zam-textPrimary"
                         >{memoryCopied
                             ? t("debugSettings.copied")
                             : t("common.copy")}</button
@@ -715,7 +715,7 @@
                 <button
                     onclick={measureMemory}
                     disabled={measuringMemory}
-                    class="px-2.5 py-1 rounded text-xs font-semibold bg-zam-backgroundSecondary hover:bg-zam-messageHover text-zam-textPrimary disabled:opacity-50"
+                    class="px-2.5 py-1 rounded text-xs font-semibold bg-zam-backgroundSecondary hover:bg-hover text-zam-textPrimary disabled:opacity-50"
                     >{measuringMemory
                         ? t("gpuDebug.memoryMeasuring")
                         : t("gpuDebug.memoryMeasure")}</button
@@ -752,7 +752,7 @@
                         onclick={toggleRecording}
                         class="px-2.5 py-1 rounded text-xs font-semibold {recording
                             ? 'bg-zam-danger text-white'
-                            : 'bg-zam-backgroundSecondary hover:bg-zam-messageHover text-zam-textPrimary'}"
+                            : 'bg-zam-backgroundSecondary hover:bg-hover text-zam-textPrimary'}"
                         >{recording
                             ? t("gpuDebug.memoryRecordStop")
                             : t("gpuDebug.memoryRecordStart")}</button
@@ -774,14 +774,14 @@
                         {#if seriesText}
                             <button
                                 onclick={copySeries}
-                                class="px-2.5 py-1 rounded text-xs font-semibold bg-zam-backgroundSecondary hover:bg-zam-messageHover text-zam-textPrimary"
+                                class="px-2.5 py-1 rounded text-xs font-semibold bg-zam-backgroundSecondary hover:bg-hover text-zam-textPrimary"
                                 >{seriesCopied
                                     ? t("debugSettings.copied")
                                     : t("common.copy")}</button
                             >
                             <button
                                 onclick={saveSeriesCsv}
-                                class="px-2.5 py-1 rounded text-xs font-semibold bg-zam-backgroundSecondary hover:bg-zam-messageHover text-zam-textPrimary"
+                                class="px-2.5 py-1 rounded text-xs font-semibold bg-zam-backgroundSecondary hover:bg-hover text-zam-textPrimary"
                                 >{t("gpuDebug.memoryRecordCsv")}</button
                             >
                         {/if}
@@ -853,7 +853,7 @@
                     <button
                         onclick={runEncodeTest}
                         disabled={encodeTesting}
-                        class="px-2.5 py-1 rounded text-xs font-semibold bg-zam-backgroundSecondary hover:bg-zam-messageHover text-zam-textPrimary disabled:opacity-50"
+                        class="px-2.5 py-1 rounded text-xs font-semibold bg-zam-backgroundSecondary hover:bg-hover text-zam-textPrimary disabled:opacity-50"
                         >{t("gpuDebug.encodeTest")}</button
                     >
                     <span class="text-xs text-zam-textMuted"
@@ -899,7 +899,7 @@
 
             <details class="mt-3">
                 <summary
-                    class="cursor-pointer text-xs font-semibold text-zam-textMuted uppercase tracking-wide"
+                    class=" text-xs font-semibold text-zam-textMuted uppercase tracking-wide"
                     ><DisclosureArrow />{t("gpuDebug.details")}</summary
                 >
                 <pre

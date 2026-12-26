@@ -142,7 +142,7 @@
     <button
         role="menuitem"
         onclick={() => pick(row)}
-        class="w-full h-11 flex items-center gap-3 px-4 text-start text-sm transition-colors hover:bg-zam-messageHover {row.danger
+        class="w-full h-11 flex items-center gap-3 px-4 text-start text-sm transition-colors hover:bg-hover {row.danger
             ? 'text-zam-danger'
             : 'text-zam-textPrimary'}"
     >
@@ -168,7 +168,7 @@
                 <div class="flex justify-end gap-2">
                     <button
                         onclick={() => (pending = null)}
-                        class="px-4 min-h-11 rounded text-sm font-semibold text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover transition-colors"
+                        class="px-4 min-h-11 rounded text-sm font-semibold text-zam-textMuted hover:text-zam-textPrimary hover:bg-hover transition-colors"
                         >{t("common.cancel")}</button
                     >
                     <button
@@ -199,7 +199,7 @@
                                     : `:${item.shortcode}:`}
                             <button
                                 onclick={() => quickReact(item)}
-                                class="w-12 h-12 flex-shrink-0 rounded-full bg-zam-backgroundSecondary hover:bg-zam-messageHover grid place-items-center overflow-hidden transition-colors"
+                                class="w-12 h-12 flex-shrink-0 rounded-full bg-zam-backgroundSecondary hover:bg-hover grid place-items-center overflow-hidden transition-colors"
                                 aria-label={t("messageItem.reactWith", {
                                     emoji: label,
                                 })}
@@ -212,7 +212,7 @@
                         {/if}
                         <button
                             onclick={() => run("react")}
-                            class="w-12 h-12 flex-shrink-0 rounded-full bg-zam-backgroundSecondary hover:bg-zam-messageHover grid place-items-center text-zam-textMuted hover:text-zam-textPrimary transition-colors"
+                            class="w-12 h-12 flex-shrink-0 rounded-full bg-zam-backgroundSecondary hover:bg-hover grid place-items-center text-zam-textMuted hover:text-zam-textPrimary transition-colors"
                             aria-label={t("messageItem.addReaction")}
                         >
                             <Smile size={24} />
@@ -285,7 +285,7 @@
                                     role="menuitem"
                                     onclick={() => pick(row)}
                                     aria-label={row.label}
-                                    class="flex-1 min-w-0 h-14 flex flex-col items-center justify-center gap-1 rounded bg-zam-raisedInSheet text-xs font-medium text-zam-textPrimary active:brightness-125"
+                                    class="flex-1 min-w-0 h-14 flex flex-col items-center justify-center gap-1 rounded bg-zam-raisedInSheet text-xs font-medium text-zam-textPrimary hover:bg-hover"
                                 >
                                     <Icon size={20} />
                                     <span class="max-w-full truncate px-1"
@@ -302,7 +302,7 @@
                         <button
                             role="menuitem"
                             onclick={selectMessages}
-                            class="w-full h-11 flex items-center gap-3 px-4 text-start text-sm transition-colors hover:bg-zam-messageHover text-zam-textPrimary"
+                            class="w-full h-11 flex items-center gap-3 px-4 text-start text-sm transition-colors hover:bg-hover text-zam-textPrimary"
                         >
                             <SquareCheckBig
                                 size={20}
@@ -317,7 +317,7 @@
                         <button
                             role="menuitem"
                             onclick={() => runPlugin(row.key)}
-                            class="w-full h-11 flex items-center gap-3 px-4 text-start text-sm transition-colors hover:bg-zam-messageHover text-zam-textPrimary"
+                            class="w-full h-11 flex items-center gap-3 px-4 text-start text-sm transition-colors hover:bg-hover text-zam-textPrimary"
                         >
                             {#if row.icon}
                                 <svg
