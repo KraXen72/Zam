@@ -1950,7 +1950,6 @@ const messages: Partial<Record<MessageKey, string>> = {
     "notificationSettings.retrySavingTheOtherDeviceQuiet":
         "Speichern der Ruheeinstellung für andere Geräte erneut versuchen",
     "notificationSettings.retrying": "Neuer Versuch…",
-    "notificationSettings.rules": "Regeln",
     "notificationSettings.notificationRules": "Benachrichtigungsregeln",
     "notificationSettings.loudNotifyWithSoundSilentNotify":
         "Laut = mit Ton benachrichtigen · Leise = ohne Ton benachrichtigen · Aus = keine Benachrichtigung",

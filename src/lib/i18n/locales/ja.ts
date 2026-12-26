@@ -1830,7 +1830,6 @@ const messages: Partial<Record<MessageKey, string>> = {
     "notificationSettings.retrySavingTheOtherDeviceQuiet":
         "他端末の静穏設定の保存を再試行",
     "notificationSettings.retrying": "再試行しています…",
-    "notificationSettings.rules": "ルール",
     "notificationSettings.notificationRules": "通知ルール",
     "notificationSettings.loudNotifyWithSoundSilentNotify":
         "大 = 音ありで通知 · 静か = 音なしで通知 · オフ = 通知しない",

@@ -1949,7 +1949,6 @@ const messages: Partial<Record<MessageKey, string>> = {
     "notificationSettings.retrySavingTheOtherDeviceQuiet":
         "重试保存其他设备的静默设置",
     "notificationSettings.retrying": "正在重试…",
-    "notificationSettings.rules": "规则",
     "notificationSettings.notificationRules": "通知规则",
     "notificationSettings.loudNotifyWithSoundSilentNotify":
         "响铃 = 带声音通知 · 静默 = 不带声音通知 · 关闭 = 不通知",

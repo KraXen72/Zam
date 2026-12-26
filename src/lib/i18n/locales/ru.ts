@@ -2119,7 +2119,6 @@ const messages: Partial<Record<MessageKey, string>> = {
     "notificationSettings.retrySavingTheOtherDeviceQuiet":
         "Повторить сохранение настройки тишины на других устройствах",
     "notificationSettings.retrying": "Повторная попытка…",
-    "notificationSettings.rules": "Правила",
     "notificationSettings.notificationRules": "Правила уведомлений",
     "notificationSettings.loudNotifyWithSoundSilentNotify":
         "Громко = уведомление со звуком · Тихо = уведомление без звука · Выкл. = без уведомления",

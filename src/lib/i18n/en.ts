@@ -2036,7 +2036,6 @@ export const en = {
     "notificationSettings.retrySavingTheOtherDeviceQuiet":
         "Retry saving the other-device quiet setting",
     "notificationSettings.retrying": "Retrying…",
-    "notificationSettings.rules": "Rules",
     "notificationSettings.notificationRules": "Notification Rules",
     "notificationSettings.loudNotifyWithSoundSilentNotify":
         "Loud = notify with sound · Silent = notify without sound · Off = no notification",

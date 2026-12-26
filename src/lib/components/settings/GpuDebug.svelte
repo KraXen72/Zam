@@ -725,7 +725,7 @@
                 </p>
             {:else if memoryText}
                 <pre
-                    class="mt-2 max-h-80 overflow-auto whitespace-pre rounded bg-zam-raised p-2 text-xs font-mono text-zam-textPrimary select-text">{memoryText}</pre>
+                    class="mt-2 max-h-80 overflow-auto whitespace-pre text-xs font-mono text-zam-textPrimary select-text">{memoryText}</pre>
             {/if}
             {#if memoryRecord}
                 <SettingRow
@@ -786,7 +786,7 @@
                     </div>
                     {#if seriesText}
                         <pre
-                            class="mt-2 max-h-80 overflow-auto whitespace-pre rounded bg-zam-raised p-2 text-xs font-mono text-zam-textPrimary select-text">{seriesText}</pre>
+                            class="mt-2 max-h-80 overflow-auto whitespace-pre text-xs font-mono text-zam-textPrimary select-text">{seriesText}</pre>
                     {/if}
                 {/if}
             {/if}

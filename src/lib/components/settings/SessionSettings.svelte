@@ -413,14 +413,14 @@
 {/snippet}
 
 <div class="space-y-6">
-    <section class="rounded bg-zam-raised px-4 py-3 space-y-1.5">
+    <section class="space-y-1.5">
         <div class="flex items-center gap-2">
             <span class="section-heading"
                 >{t("sessionSettings.encryption")}</span
             >
             <span
                 class="chip {cryptoActive
-                    ? 'text-zam-accent'
+                    ? 'text-zam-online'
                     : 'text-zam-textMuted'}"
                 >{cryptoActive
                     ? t("sessionSettings.active")

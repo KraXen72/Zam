@@ -1965,7 +1965,6 @@ const messages: Partial<Record<MessageKey, string>> = {
     "notificationSettings.retrySavingTheOtherDeviceQuiet":
         "Reintentar guardar el ajuste de silencio en otros dispositivos",
     "notificationSettings.retrying": "Reintentando…",
-    "notificationSettings.rules": "Reglas",
     "notificationSettings.notificationRules": "Reglas de notificación",
     "notificationSettings.loudNotifyWithSoundSilentNotify":
         "Sonora = notificar con sonido · Silenciosa = notificar sin sonido · Desactivada = sin notificación",

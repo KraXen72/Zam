@@ -664,7 +664,7 @@
                     spellcheck="false"
                     onkeydown={(e) =>
                         e.key === "Enter" && unlockReady && runUnlock()}
-                    class="field bg-zam-backgroundSecondary w-full font-mono"
+                    class="field w-full font-mono"
                 />
             {:else}
                 <input
@@ -675,7 +675,7 @@
                     autocomplete="current-password"
                     onkeydown={(e) =>
                         e.key === "Enter" && unlockReady && runUnlock()}
-                    class="field bg-zam-backgroundSecondary w-full"
+                    class="field w-full"
                 />
             {/if}
             <div class="flex gap-2">
@@ -695,9 +695,7 @@
             <p class="text-sm text-zam-textPrimary">
                 {t("keyBackup.preparing")}
             </p>
-            <div
-                class="h-1.5 w-full rounded bg-zam-backgroundDark overflow-hidden"
-            >
+            <div class="h-1.5 w-full rounded bg-zam-raised overflow-hidden">
                 <div
                     class="h-full bg-zam-accent transition-all"
                     style="width: 15%"
@@ -826,7 +824,7 @@
     <!-- MSC3814 dehydrated device. Turning it on needs the recovery key (the
          dehydration key lives in secret storage), so it reuses the unlock form. -->
     {#if showOffline || (unlockPurpose === "offline" && unlockStep !== "idle")}
-        <section class="rounded bg-zam-raised px-4 py-3 space-y-2">
+        <section class="space-y-2">
             {@render statusRow(
                 t("securitySettings.offlineMessages"),
                 offline === "on",
@@ -879,7 +877,7 @@
          the Set-up wizard — non-destructive, but its Cancel walks away from an
          account with nothing to recover with, and the explanation is gone. -->
     {#if (canSetUp || step === "show") && !resetView.blocking}
-        <section class="rounded bg-zam-raised px-4 py-4 space-y-3">
+        <section class="space-y-3">
             {#if step === "idle" || step === "password" || step === "working"}
                 <div class="space-y-1">
                     <p class="text-sm font-medium text-zam-textPrimary">
@@ -917,7 +915,7 @@
                             disabled={step === "working"}
                             onkeydown={(e) =>
                                 e.key === "Enter" && password && runSetup()}
-                            class="field bg-zam-backgroundSecondary w-full"
+                            class="field w-full"
                         />
                     {/if}
                     <div
@@ -942,7 +940,7 @@
                             )}
                             autocomplete="new-password"
                             disabled={step === "working"}
-                            class="field bg-zam-backgroundSecondary w-full"
+                            class="field w-full"
                         />
                         {#if passphraseError}
                             <p class="text-xs text-zam-danger">
@@ -985,7 +983,7 @@
                         )}
                     </p>
                     <div
-                        class="font-mono text-sm text-zam-textPrimary bg-zam-backgroundDark rounded px-3 py-2 break-all select-all streamer-hide"
+                        class="font-mono text-sm text-zam-textPrimary bg-zam-raised rounded px-3 py-2 break-all select-all streamer-hide"
                     >
                         {formatRecoveryKey(recoveryKey)}
                     </div>
@@ -1031,7 +1029,7 @@
             {/if}
         </section>
     {:else if step === "done" || recoveryDone || resetView.blocking}
-        <section class="rounded bg-zam-raised px-4 py-4 space-y-3">
+        <section class="space-y-3">
             <!-- The repair branch below lives in this same section, so this
                  header cannot be unconditional: "Recovery is set up" directly
                  above "the new recovery wasn't created" (and a status row
@@ -1087,7 +1085,7 @@
                             disabled={publishBusy}
                             onkeydown={(e) =>
                                 e.key === "Enter" && password && runPublish()}
-                            class="field bg-zam-backgroundSecondary w-full"
+                            class="field w-full"
                         />
                     {/if}
                     <button
@@ -1156,7 +1154,7 @@
                             disabled={resetView.busy}
                             onkeydown={(e) =>
                                 e.key === "Enter" && password && runRepair()}
-                            class="field bg-zam-backgroundSecondary w-full"
+                            class="field w-full"
                         />
                     {/if}
                     <div
@@ -1181,7 +1179,7 @@
                             )}
                             autocomplete="new-password"
                             disabled={resetView.busy}
-                            class="field bg-zam-backgroundSecondary w-full"
+                            class="field w-full"
                         />
                         {#if passphraseError}
                             <p class="text-xs text-zam-danger">
@@ -1226,7 +1224,7 @@
                             disabled={resetView.busy}
                             onkeydown={(e) =>
                                 e.key === "Enter" && password && runReset()}
-                            class="field bg-zam-backgroundSecondary w-full"
+                            class="field w-full"
                         />
                     {/if}
                     <div
@@ -1251,7 +1249,7 @@
                             )}
                             autocomplete="new-password"
                             disabled={resetView.busy}
-                            class="field bg-zam-backgroundSecondary w-full"
+                            class="field w-full"
                         />
                         {#if passphraseError}
                             <p class="text-xs text-zam-danger">
@@ -1300,7 +1298,7 @@
          means "we don't know" — and that line is what talks users into resetting
          recovery they still have (audit CRYPTO-02). The notice above covers it. -->
     {#if panel.authoritative && backup}
-        <section class="rounded bg-zam-raised px-4 py-4 space-y-3">
+        <section class="space-y-3">
             {#if badge}
                 {@render statusLine(
                     t("securitySettings.messageHistoryBackup"),

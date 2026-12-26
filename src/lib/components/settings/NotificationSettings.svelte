@@ -840,9 +840,7 @@
                         {t("notificationSettings.iosPushBarkUrlHint")}
                     </p>
                     {#if iosBarkCustomHost}
-                        <div
-                            class="rounded-md p-3 bg-zam-warning/20 border border-zam-warning/40 text-xs text-zam-textPrimary"
-                        >
+                        <div class="text-xs text-zam-warning">
                             {t("notificationSettings.iosPushCustomHostWarning")}
                         </div>
                     {/if}
@@ -872,9 +870,7 @@
                         {t("notificationSettings.iosPushNtfyUrlHint")}
                     </p>
                     {#if iosNtfyCustomHost}
-                        <div
-                            class="rounded-md p-3 bg-zam-warning/20 border border-zam-warning/40 text-xs text-zam-textPrimary"
-                        >
+                        <div class="text-xs text-zam-warning">
                             {t("notificationSettings.iosPushCustomHostWarning")}
                         </div>
                     {/if}
@@ -904,7 +900,7 @@
                         {t("notificationSettings.iosPushPwaDescription")}
                     </p>
                     <div
-                        class="p-2 rounded bg-zam-raised border border-zam-divider font-mono text-xs text-zam-textPrimary break-all"
+                        class="font-mono text-xs text-zam-textPrimary break-all"
                     >
                         {pwaSetupUrl}
                     </div>
@@ -1064,9 +1060,9 @@
                     : t(
                           "notificationSettings.whichNotificationsShowASystemPopUp",
                       )}
-                stacked
             >
                 <OptionSelector
+                    collapse
                     value={settingsState.desktopAlertMode}
                     options={alertModeOptions}
                     onChange={setDesktopAlertMode}
@@ -1172,10 +1168,6 @@
         {/if}
     </section>
 
-    <h3 class="section-heading mb-2">
-        {t("notificationSettings.rules")}
-    </h3>
-
     <section data-setting-anchor="notif-rules">
         <p class="section-heading mb-1">
             {t("notificationSettings.notificationRules")}
@@ -1183,10 +1175,11 @@
         <p class="text-xs text-zam-textMuted mb-3">
             {t("notificationSettings.loudNotifyWithSoundSilentNotify")}
         </p>
-        <div class="space-y-1">
+        <div>
             {#each DEFAULT_PUSH_RULES as rule}
-                <SettingRow title={rule.label} hint={rule.description} stacked>
+                <SettingRow title={rule.label} hint={rule.description}>
                     <OptionSelector
+                        collapse
                         value={ruleLevels[rule.ruleId]}
                         options={[
                             {

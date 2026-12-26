@@ -16,11 +16,6 @@
     } from "$lib/utils/keyBackup";
     import { saveObjectUrl, revokeLater } from "$lib/utils/saveFile";
 
-    const inputClass =
-        "w-full rounded bg-zam-backgroundSecondary px-3 py-2 text-sm text-zam-textPrimary outline-none focus:ring-2 focus:ring-zam-accent";
-    const buttonClass =
-        "px-3 py-1.5 rounded text-sm font-medium bg-zam-accent hover:bg-zam-accentHover text-white transition-colors disabled:opacity-50";
-
     // ── Export ──
     let exportPass = $state("");
     let exportConfirm = $state("");
@@ -107,7 +102,7 @@
     }
 </script>
 
-<section class="rounded bg-zam-raised px-4 py-4 space-y-4">
+<section class="space-y-4">
     <div>
         <p class="text-sm font-medium text-zam-textPrimary">
             {t("keyExportSettings.exportOrImportRoomKeys")}
@@ -124,9 +119,7 @@
             doExport();
         }}
     >
-        <p
-            class="text-xs font-bold uppercase text-zam-textSecondary tracking-wide"
-        >
+        <p class="section-heading">
             {t("keyExportSettings.export")}
         </p>
         <input
@@ -136,7 +129,7 @@
             autocomplete="new-password"
             placeholder={t("keyExportSettings.passphrase")}
             aria-label={t("keyExportSettings.passphrase")}
-            class={inputClass}
+            class="field w-full"
         />
         <input
             enterkeyhint="done"
@@ -145,7 +138,7 @@
             autocomplete="new-password"
             placeholder={t("keyExportSettings.confirmPassphrase")}
             aria-label={t("keyExportSettings.confirmPassphrase")}
-            class={inputClass}
+            class="field w-full"
         />
         {#if mismatch}
             <p class="text-xs text-zam-danger">
@@ -155,7 +148,7 @@
         <button
             type="submit"
             disabled={exporting || !exportPass || exportPass !== exportConfirm}
-            class={buttonClass}
+            class="button button-primary"
         >
             {exporting
                 ? t("keyExportSettings.exporting")
@@ -180,9 +173,7 @@
             doImport();
         }}
     >
-        <p
-            class="text-xs font-bold uppercase text-zam-textSecondary tracking-wide"
-        >
+        <p class="section-heading">
             {t("keyExportSettings.import")}
         </p>
         <input
@@ -203,19 +194,17 @@
             autocomplete="off"
             placeholder={t("keyExportSettings.passphrase")}
             aria-label={t("keyExportSettings.passphrase")}
-            class={inputClass}
+            class="field w-full"
         />
         <button
             type="submit"
             disabled={importing || !importFile || !importPass}
-            class={buttonClass}
+            class="button button-primary"
         >
             {importing ? progressView.label : t("keyExportSettings.importKeys")}
         </button>
         {#if importing && progressView.percent !== null}
-            <div
-                class="h-1.5 w-full rounded bg-zam-backgroundSecondary overflow-hidden"
-            >
+            <div class="h-1.5 w-full rounded bg-zam-raised overflow-hidden">
                 <div
                     class="h-full bg-zam-accent transition-[width]"
                     style="width: {progressView.percent}%"

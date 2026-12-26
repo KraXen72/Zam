@@ -2146,7 +2146,6 @@ const messages: Partial<Record<MessageKey, string>> = {
     "notificationSettings.retrySavingTheOtherDeviceQuiet":
         "Повторити збереження налаштування тиші для інших пристроїв",
     "notificationSettings.retrying": "Повторна спроба…",
-    "notificationSettings.rules": "Правила",
     "notificationSettings.notificationRules": "Правила сповіщень",
     "notificationSettings.loudNotifyWithSoundSilentNotify":
         "Гучно = сповіщати зі звуком · Тихо = сповіщати без звуку · Вимк. = без сповіщення",
