@@ -3937,6 +3937,7 @@ export const en = {
     // src/lib/components/messages/ComposerActionsMenu.svelte
     "composerActionsMenu.uploadAFile": "Upload a file",
     "composerActionsMenu.camera": "Camera",
+    "composerActionsMenu.recordVideo": "Record video",
     "composerActionsMenu.photosAndVideos": "Photos & videos",
     "composerActionsMenu.files": "Files",
     "composerActionsMenu.more": "More actions",

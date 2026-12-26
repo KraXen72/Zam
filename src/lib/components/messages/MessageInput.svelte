@@ -5,6 +5,7 @@
         readGalleryFile,
         type GalleryItem,
     } from "$lib/nativeGallery";
+    import { isIos, isMobileNative } from "$lib/utils/mobileNative";
     import { watchKeyboardInset } from "$lib/actions/aboveKeyboard";
     import Portal from "$lib/components/ui/Portal.svelte";
     import BottomSheet from "$lib/components/ui/BottomSheet.svelte";
@@ -604,6 +605,9 @@
     // Touch web only (not the desktop app): Zam offers Camera / Photos / Files
     // itself instead of the OS chooser a bare file input would raise.
     let cameraInputEl: HTMLInputElement | undefined = $state();
+    let videoCameraInputEl: HTMLInputElement | undefined = $state();
+    // Android opens its camera for either a photo or a video, never for both.
+    const separateVideoCamera = isMobileNative() && !isIos();
     let photoInputEl: HTMLInputElement | undefined = $state();
     const mobileMediaPicker = $derived(
         interfaceState.isTouchscreen &&
@@ -3317,6 +3321,11 @@
         onTakePhoto={mobileMediaPicker && cameraSupported
             ? () => cameraInputEl?.click()
             : undefined}
+        onRecordVideo={mobileMediaPicker &&
+        cameraSupported &&
+        separateVideoCamera
+            ? () => videoCameraInputEl?.click()
+            : undefined}
         onSendDirectly={isThread ? undefined : () => directFileInputEl?.click()}
         onCreatePoll={roomId ? () => openCreatePollDialog(roomId) : undefined}
         onSendSound={soundPackCount > 0 ? () => openPicker("sound") : undefined}
@@ -3457,11 +3466,21 @@
             <input
                 bind:this={cameraInputEl}
                 type="file"
-                accept="image/*,video/*"
+                accept={separateVideoCamera ? "image/*" : "image/*,video/*"}
                 capture="environment"
                 class="hidden"
                 onchange={onFileSelected}
             />
+            {#if separateVideoCamera}
+                <input
+                    bind:this={videoCameraInputEl}
+                    type="file"
+                    accept="video/*"
+                    capture="environment"
+                    class="hidden"
+                    onchange={onFileSelected}
+                />
+            {/if}
         {/if}
     {/if}
     <input

@@ -19,6 +19,7 @@
         MessageSquareText,
         Mic,
         Send,
+        Video,
     } from "lucide-svelte";
     import GalleryGrid from "$lib/components/messages/GalleryGrid.svelte";
     import type { GalleryItem } from "$lib/nativeGallery";
@@ -32,6 +33,8 @@
         onUpload: () => void;
         onPickPhotos?: () => void;
         onTakePhoto?: () => void;
+        /** Set where the camera button takes only photos. */
+        onRecordVideo?: () => void;
         onSendDirectly?: () => void;
         onCreatePoll?: () => void;
         /** Set only when the room has a sound pack available. */
@@ -55,6 +58,7 @@
         onUpload,
         onPickPhotos,
         onTakePhoto,
+        onRecordVideo,
         onSendDirectly,
         onCreatePoll,
         onSendSound,
@@ -81,6 +85,16 @@
                           label: t("composerActionsMenu.camera"),
                           run: () => onTakePhoto?.(),
                           icon: "M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4zM9 2 7.17 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-3.17L15 2H9zm3 15a5 5 0 1 1 0-10 5 5 0 0 1 0 10z",
+                      },
+                  ]
+                : []),
+            ...(onRecordVideo
+                ? [
+                      {
+                          key: "video",
+                          label: t("composerActionsMenu.recordVideo"),
+                          run: () => onRecordVideo?.(),
+                          icon: "M17 10.5V7a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3.5l4 4v-11l-4 4z",
                       },
                   ]
                 : []),
@@ -213,6 +227,7 @@
         ).map((item) => ({ ...item, icon: item.icon || FALLBACK_ICON }));
     });
     const SHEET_ICONS: Record<string, IconComponent> = {
+        video: Video,
         voice: Mic,
         poll: ChartColumn,
         location: MapPin,

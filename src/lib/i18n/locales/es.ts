@@ -5490,6 +5490,7 @@ const messages: Partial<Record<MessageKey, string>> = {
         "Eres el único miembro, así que nadie podrá unirse a este espacio cuando te vayas. Haz clic de nuevo para salir",
     "userProfileCard.editProfile": "Editar perfil",
     "composerActionsMenu.camera": "Cámara",
+    "composerActionsMenu.recordVideo": "Grabar vídeo",
     "composerActionsMenu.photosAndVideos": "Fotos y vídeos",
     "composerActionsMenu.files": "Archivos",
     "composerActionsMenu.more": "Más acciones",

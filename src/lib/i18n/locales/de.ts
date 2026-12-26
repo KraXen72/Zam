@@ -5529,6 +5529,7 @@ const messages: Partial<Record<MessageKey, string>> = {
         "Du bist das einzige Mitglied, daher kann niemand mehr diesem Space beitreten, nachdem du gehst. Klicke erneut, um zu gehen",
     "userProfileCard.editProfile": "Profil bearbeiten",
     "composerActionsMenu.camera": "Kamera",
+    "composerActionsMenu.recordVideo": "Video aufnehmen",
     "composerActionsMenu.photosAndVideos": "Fotos & Videos",
     "composerActionsMenu.files": "Dateien",
     "composerActionsMenu.more": "Weitere Aktionen",

@@ -4922,6 +4922,7 @@ const messages: Partial<Record<MessageKey, string>> = {
         "メンバーはあなただけなので、退出するとこのスペースには誰も参加できなくなります。もう一度クリックすると退出します",
     "userProfileCard.editProfile": "プロフィールを編集",
     "composerActionsMenu.camera": "カメラ",
+    "composerActionsMenu.recordVideo": "動画を撮影",
     "composerActionsMenu.photosAndVideos": "写真と動画",
     "composerActionsMenu.files": "ファイル",
     "composerActionsMenu.more": "その他の操作",

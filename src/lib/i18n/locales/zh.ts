@@ -3616,6 +3616,7 @@ const messages: Partial<Record<MessageKey, string>> = {
     // src/lib/components/messages/ComposerActionsMenu.svelte
     "composerActionsMenu.uploadAFile": "上传文件",
     "composerActionsMenu.camera": "摄像头",
+    "composerActionsMenu.recordVideo": "录制视频",
     "composerActionsMenu.photosAndVideos": "照片和视频",
     "composerActionsMenu.files": "文件",
     "composerActionsMenu.more": "更多操作",

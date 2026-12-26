@@ -5515,6 +5515,7 @@ const messages: Partial<Record<MessageKey, string>> = {
         "Vous êtes le seul membre, donc personne ne pourra rejoindre cet espace après votre départ. Cliquez à nouveau pour partir",
     "userProfileCard.editProfile": "Modifier le profil",
     "composerActionsMenu.camera": "Appareil photo",
+    "composerActionsMenu.recordVideo": "Enregistrer une vidéo",
     "composerActionsMenu.photosAndVideos": "Photos et vidéos",
     "composerActionsMenu.files": "Fichiers",
     "composerActionsMenu.more": "Plus d'actions",

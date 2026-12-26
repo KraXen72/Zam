@@ -11,6 +11,7 @@ import android.graphics.Bitmap;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.Environment;
 import android.provider.MediaStore;
 import android.provider.Settings;
 import android.util.Base64;
@@ -28,6 +29,7 @@ import com.getcapacitor.annotation.Permission;
 import com.getcapacitor.annotation.PermissionCallback;
 
 import java.io.ByteArrayOutputStream;
+import java.io.File;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
@@ -72,6 +74,18 @@ public class GalleryPlugin extends Plugin {
     @Override
     public void load() {
         workers = Executors.newFixedThreadPool(3);
+        workers.execute(this::deleteOldCameraShots);
+    }
+
+    /** Capacitor leaves each photo taken for an attachment in this folder. */
+    private void deleteOldCameraShots() {
+        File dir = getContext().getExternalFilesDir(Environment.DIRECTORY_PICTURES);
+        File[] shots = dir == null ? null : dir.listFiles((d, name) -> name.startsWith("JPEG_"));
+        if (shots == null) return;
+        long yesterday = System.currentTimeMillis() - 24L * 60 * 60 * 1000;
+        for (File shot : shots) {
+            if (shot.lastModified() < yesterday) shot.delete();
+        }
     }
 
     @Override

@@ -3971,6 +3971,7 @@ const messages: Partial<Record<MessageKey, string>> = {
     // src/lib/components/messages/ComposerActionsMenu.svelte
     "composerActionsMenu.uploadAFile": "Вивантажити файл",
     "composerActionsMenu.camera": "Камера",
+    "composerActionsMenu.recordVideo": "Записати відео",
     "composerActionsMenu.photosAndVideos": "Фото та відео",
     "composerActionsMenu.files": "Файли",
     "composerActionsMenu.more": "Інші дії",

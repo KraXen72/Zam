@@ -186,6 +186,14 @@
          only visible to us under Android 11+ package visibility if declared. -->
     <queries>
         <package android:name="com.google.android.gms" />
+        <!-- Capacitor looks for a camera app before it opens one, and shows the
+             file picker when it sees none. -->
+        <intent>
+            <action android:name="android.media.action.IMAGE_CAPTURE" />
+        </intent>
+        <intent>
+            <action android:name="android.media.action.VIDEO_CAPTURE" />
+        </intent>
     </queries>
 
     <!-- Declaring CAMERA implicitly marks camera (and autofocus) as REQUIRED
