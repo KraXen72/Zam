@@ -428,7 +428,9 @@ describe("app.css reduced motion", () => {
 
         const props = universal[0].props;
         expect(props["animation-duration"]).toBe(COLLAPSED_DURATION);
-        expect(props["transition-duration"]).toBe(COLLAPSED_DURATION);
+        // Any duration above zero paints the old value for one more frame, so
+        // outlines flashed as fields lost focus.
+        expect(props["transition-duration"]).toBe("0s !important");
         expect(props["animation-iteration-count"]).toBe("1 !important");
         expect(props["scroll-behavior"]).toBe("auto !important");
     });
