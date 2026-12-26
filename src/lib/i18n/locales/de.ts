@@ -1757,6 +1757,11 @@ const messages: Partial<Record<MessageKey, string>> = {
 
     // src/lib/components/settings/MessagesMediaSettings.svelte
     "messagesMediaSettings.messages": "Nachrichten",
+    "messagesMediaSettings.writing": "Schreiben",
+    "messagesMediaSettings.previews": "Vorschauen",
+    "messagesMediaSettings.viewingMedia": "Medien ansehen",
+    "messagesMediaSettings.sendingMedia": "Medien senden",
+    "messagesMediaSettings.emojiReactions": "Emojis & Reaktionen",
     "messagesMediaSettings.showMatrixIds": "Matrix-IDs anzeigen",
     "messagesMediaSettings.showFullMatrixIdsLikeUser":
         "@user:server statt Anzeigenamen",
@@ -2139,7 +2144,6 @@ const messages: Partial<Record<MessageKey, string>> = {
     "pluginsSettings.removePlugin": "Plugin entfernen",
     "pluginsSettings.remove": "{name} entfernen",
     "pluginsSettings.browse": "Durchsuchen",
-    "pluginsSettings.loading": "Lädt...",
     "pluginsSettings.noPluginsInThisRepoYet":
         "Noch keine Plugins in diesem Repo.",
     "pluginsSettings.install": "Installieren",
@@ -2772,6 +2776,9 @@ const messages: Partial<Record<MessageKey, string>> = {
     "roomSettings.noChildRooms": "Keine untergeordneten Räume",
     "roomSettings.useYourGlobalNotificationSettings":
         "Deine globalen Benachrichtigungseinstellungen verwenden.",
+    "notificationLevel.all": "Alle",
+    "notificationLevel.mentions": "Erwähnungen",
+    "notificationLevel.mute": "Stumm",
     "roomSettings.allMessages": "Alle Nachrichten",
     "roomSettings.notifyForEveryMessage":
         "Bei jeder Nachricht benachrichtigen.",
@@ -2894,8 +2901,6 @@ const messages: Partial<Record<MessageKey, string>> = {
     "securitySettings.setUpRecoverySoYourCross":
         "Richte die Wiederherstellung ein, damit deine Cross-Signing-Identität und dein verschlüsselter Nachrichtenverlauf ein Abmelden auf allen Geräten überstehen.",
     "securitySettings.verification": "Verifizierung",
-    "securitySettings.loadingEncryptionStatus":
-        "Verschlüsselungsstatus wird geladen…",
     "securitySettings.encryptionStatusUnknownOnThisSession":
         "Verschlüsselungsstatus in dieser Sitzung unbekannt.",
     "securitySettings.endToEndEncryption": "Ende-zu-Ende-Verschlüsselung",
@@ -3358,8 +3363,7 @@ const messages: Partial<Record<MessageKey, string>> = {
     "themeColorEditor.confirmDelete": "Löschen von {name} bestätigen",
     "themeColorEditor.rename": "Umbenennen",
     "themeColorEditor.delete2": "{name} löschen",
-    "themeColorEditor.builtInPresetsAreReadOnly":
-        "Integrierte Vorlagen sind schreibgeschützt. Zum Anpassen duplizieren:",
+    "themeColorEditor.readOnlyPreset": "Schreibgeschützte Vorlage",
     "themeColorEditor.duplicateToCustomize": "Zum Anpassen duplizieren",
     "themeColorEditor.colors": "Farben",
     "themeColorEditor.backgrounds": "Hintergründe",

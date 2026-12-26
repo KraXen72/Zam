@@ -336,6 +336,10 @@ so (`isRoomEncryptedForSend`, `crypto.ts`), so an attachment is encrypted exactl
 Incoming and own encrypted media decrypt through `fetchDecryptedAttachmentBlob` (`media.ts`), which
 checks the ciphertext hash before anything is shown; encrypted videos play from an object URL.
 
+**A picked file is prepared off the page's thread.** Stripping metadata and making the thumbnail read
+or draw the whole photo, so they run in `workers/uploadPrep.worker.ts` (`utils/uploadPrep.ts`); the
+progressive JPEG rewrite has a worker of its own.
+
 **DM invite previews** (`matrix/invitePreview.ts`, `utils/invitePreview.ts`). An invitee can't read the
 room until they join, so the first message of a draft DM is also sent to their sessions as an
 Olm-encrypted `moe.crafty.zam.invite_preview` to-device message. The receiving Zam shows it on the invite
@@ -593,6 +597,10 @@ cross-account store state can survive. One account syncs at a time.
 `settingsNavView()` decides between three shapes — desktop (sidebar + panel), mobile list, and
 mobile detail (which owns the `subPage` slot). `utils/roomSettingsNav.ts` is the same pattern with a
 permission-dependent tab list.
+
+A panel that waits for the server starts from what it showed last time (`utils/pageSnapshot.ts`, per
+account in localStorage), so its sections do not move while it loads. A snapshot may be out of date:
+buttons that act on it stay disabled until the fresh answer arrives.
 
 ### Updates
 

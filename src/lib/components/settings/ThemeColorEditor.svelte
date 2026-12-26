@@ -684,17 +684,16 @@
     {/if}
 
     {#if activeIsBuiltin}
-        <div class="mb-4 p-3 rounded bg-zam-raised border border-zam-divider">
-            <p class="text-sm text-zam-textPrimary mb-2">
-                {t("themeColorEditor.builtInPresetsAreReadOnly")}
-            </p>
-            <button
-                type="button"
-                class="button button-primary"
-                onclick={handleDuplicate}
-            >
-                {t("themeColorEditor.duplicateToCustomize")}
-            </button>
+        <div class="mb-4">
+            <SettingRow title={t("themeColorEditor.readOnlyPreset")}>
+                <button
+                    type="button"
+                    class="button button-primary"
+                    onclick={handleDuplicate}
+                >
+                    {t("themeColorEditor.duplicateToCustomize")}
+                </button>
+            </SettingRow>
         </div>
     {/if}
 

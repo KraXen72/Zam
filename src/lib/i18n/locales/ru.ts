@@ -1881,6 +1881,11 @@ const messages: Partial<Record<MessageKey, string>> = {
 
     // src/lib/components/settings/MessagesMediaSettings.svelte
     "messagesMediaSettings.messages": "Сообщения",
+    "messagesMediaSettings.writing": "Набор сообщений",
+    "messagesMediaSettings.previews": "Предпросмотр",
+    "messagesMediaSettings.viewingMedia": "Просмотр медиа",
+    "messagesMediaSettings.sendingMedia": "Отправка медиа",
+    "messagesMediaSettings.emojiReactions": "Эмодзи и реакции",
     "messagesMediaSettings.showMatrixIds": "Показывать Matrix ID",
     "messagesMediaSettings.showFullMatrixIdsLikeUser":
         "@user:server вместо отображаемых имён",
@@ -2259,7 +2264,6 @@ const messages: Partial<Record<MessageKey, string>> = {
     "pluginsSettings.removePlugin": "Удалить плагин",
     "pluginsSettings.remove": "Удалить {name}",
     "pluginsSettings.browse": "Обзор",
-    "pluginsSettings.loading": "Загрузка...",
     "pluginsSettings.noPluginsInThisRepoYet":
         "В этом репозитории пока нет плагинов.",
     "pluginsSettings.install": "Установить",
@@ -2921,6 +2925,9 @@ const messages: Partial<Record<MessageKey, string>> = {
     "roomSettings.noChildRooms": "Нет дочерних комнат",
     "roomSettings.useYourGlobalNotificationSettings":
         "Использовать ваши общие настройки уведомлений.",
+    "notificationLevel.all": "Все",
+    "notificationLevel.mentions": "Упоминания",
+    "notificationLevel.mute": "Заглушить",
     "roomSettings.allMessages": "Все сообщения",
     "roomSettings.notifyForEveryMessage": "Уведомлять о каждом сообщении.",
     "roomSettings.mentionsOnly": "Только упоминания",
@@ -3049,8 +3056,6 @@ const messages: Partial<Record<MessageKey, string>> = {
     "securitySettings.setUpRecoverySoYourCross":
         "Настройте восстановление, чтобы ваша идентичность перекрёстной подписи и история зашифрованных сообщений сохранялись после выхода на всех устройствах.",
     "securitySettings.verification": "Подтверждение",
-    "securitySettings.loadingEncryptionStatus":
-        "Загрузка состояния шифрования…",
     "securitySettings.encryptionStatusUnknownOnThisSession":
         "Состояние шифрования в этом сеансе неизвестно.",
     "securitySettings.endToEndEncryption": "Сквозное шифрование",
@@ -3392,8 +3397,7 @@ const messages: Partial<Record<MessageKey, string>> = {
     "themeColorEditor.confirmDelete": "Подтвердите удаление {name}",
     "themeColorEditor.rename": "Переименовать",
     "themeColorEditor.delete2": "Удалить {name}",
-    "themeColorEditor.builtInPresetsAreReadOnly":
-        "Встроенные пресеты доступны только для чтения. Создайте копию, чтобы настроить:",
+    "themeColorEditor.readOnlyPreset": "Пресет только для чтения",
     "themeColorEditor.duplicateToCustomize": "Создать копию для настройки",
     "themeColorEditor.colors": "Цвета",
     "themeColorEditor.backgrounds": "Фоны",

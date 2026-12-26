@@ -188,7 +188,7 @@ export const SETTINGS_SEARCH_INDEX: readonly SettingsSearchEntry[] = [
         tab: "messages-media",
         label: t("settingsSearch.linkPreviews"),
         keywords: ["preview", "embed", "unfurl", "url"],
-        anchor: "cust-messages",
+        anchor: "cust-previews",
     },
     {
         tab: "privacy",
@@ -206,13 +206,13 @@ export const SETTINGS_SEARCH_INDEX: readonly SettingsSearchEntry[] = [
         tab: "messages-media",
         label: t("settingsSearch.pauseVideosOffScreen"),
         keywords: ["autoplay", "battery", "video"],
-        anchor: "cust-messages",
+        anchor: "cust-viewing",
     },
     {
         tab: "messages-media",
         label: t("settingsSearch.autoplayGifVideos"),
         keywords: ["autoplay", "gif", "video", "loop", "animation"],
-        anchor: "cust-messages",
+        anchor: "cust-viewing",
     },
     {
         tab: "messages-media",
@@ -226,31 +226,31 @@ export const SETTINGS_SEARCH_INDEX: readonly SettingsSearchEntry[] = [
             "private",
             "hide",
         ],
-        anchor: "cust-messages",
+        anchor: "cust-previews",
     },
     {
         tab: "messages-media",
         label: t("settingsSearch.inviteAvatars"),
         keywords: ["invite", "avatar", "room", "preview"],
-        anchor: "cust-messages",
+        anchor: "cust-previews",
     },
     {
         tab: "messages-media",
         label: t("settingsSearch.sendVideosThatStreamFaster"),
         keywords: ["faststart", "moov", "mp4", "upload", "optimize", "video"],
-        anchor: "cust-messages",
+        anchor: "cust-sending",
     },
     {
         tab: "messages-media",
         label: t("settingsSearch.sendPhotosThatAppearSooner"),
         keywords: ["jpeg", "jpg", "progressive", "photo", "upload", "optimize"],
-        anchor: "cust-messages",
+        anchor: "cust-sending",
     },
     {
         tab: "messages-media",
         label: t("settingsSearch.removeLocationAndMetadata"),
         keywords: ["exif", "gps", "location", "privacy", "strip", "upload"],
-        anchor: "cust-messages",
+        anchor: "cust-sending",
     },
     {
         tab: "messages-media",
@@ -265,13 +265,13 @@ export const SETTINGS_SEARCH_INDEX: readonly SettingsSearchEntry[] = [
             "upload",
             "optimize",
         ],
-        anchor: "cust-messages",
+        anchor: "cust-sending",
     },
     {
         tab: "messages-media",
         label: t("settingsSearch.hideRecentEmoji"),
         keywords: ["emoji", "picker", "recent", "recently", "used", "hide"],
-        anchor: "cust-messages",
+        anchor: "cust-emoji",
     },
     {
         tab: "messages-media",
@@ -286,7 +286,7 @@ export const SETTINGS_SEARCH_INDEX: readonly SettingsSearchEntry[] = [
             "count",
             "more",
         ],
-        anchor: "cust-messages",
+        anchor: "cust-emoji",
     },
     {
         tab: "messages-media",
@@ -301,19 +301,19 @@ export const SETTINGS_SEARCH_INDEX: readonly SettingsSearchEntry[] = [
             "right-click",
             "context menu",
         ],
-        anchor: "cust-messages",
+        anchor: "cust-emoji",
     },
     {
         tab: "messages-media",
         label: t("messagesMediaSettings.pingOnReply"),
         keywords: ["reply", "mention", "ping", "notify", "@"],
-        anchor: "cust-messages",
+        anchor: "cust-writing",
     },
     {
         tab: "messages-media",
         label: t("messagesMediaSettings.fitImagesToScreen"),
         keywords: ["lightbox", "viewer", "zoom", "fit", "image", "enlarge"],
-        anchor: "cust-messages",
+        anchor: "cust-viewing",
     },
     {
         tab: "messages-media",
@@ -337,7 +337,7 @@ export const SETTINGS_SEARCH_INDEX: readonly SettingsSearchEntry[] = [
             "suggestions",
             "keyboard",
         ],
-        anchor: "cust-messages",
+        anchor: "cust-writing",
     },
     // messages-media (gifs)
     {
