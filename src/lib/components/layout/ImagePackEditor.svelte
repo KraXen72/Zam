@@ -4,6 +4,7 @@
     import { t } from "$lib/i18n";
     import type { Room } from "matrix-js-sdk";
     import { untrack } from "svelte";
+    import { X } from "lucide-svelte";
     import {
         getAvailableRoomEmotePacks,
         addRoomEmote,
@@ -794,14 +795,7 @@
                                 class="icon-button p-1"
                                 title={t("imagePackEditor.removeImage")}
                             >
-                                <svg
-                                    class="w-4 h-4"
-                                    fill="currentColor"
-                                    viewBox="0 0 24 24"
-                                    ><path
-                                        d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59z"
-                                    /></svg
-                                >
+                                <X class="w-4 h-4" aria-hidden="true" />
                             </button>
                         {/if}
                     </PackImageRow>
