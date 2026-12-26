@@ -73,6 +73,8 @@ html,
 
 :root {
     color-scheme: dark;
+    /* Outer corners of grouped rows and tiles (.row-group, .setting-row). */
+    --group-radius: 10px;
     /* ── Brand (classic blurple) ─────────────────────────
        Only the steps the accent tokens actually source are kept (the rest
        of the old 25-step ramp had zero usages; see git history for it).
@@ -698,12 +700,13 @@ details[open] > summary > .disclosure-arrow {
 
 /* iOS Safari (and therefore installed PWAs) auto-zooms the viewport when a
    focused field's text is under 16px, and never zooms back out. Enforce the
-   floor on touch devices, where our text-xs/text-sm fields would otherwise
-   trip it. `!important` is required: these are element selectors and would
-   lose to Tailwind's class-based text-* utilities on specificity alone.
+   floor there, where our text-xs/text-sm fields would otherwise trip it. Only
+   iOS supports `-webkit-touch-callout`. `!important` is required: these are
+   element selectors and would lose to Tailwind's class-based text-* utilities
+   on specificity alone.
    The composer (.composer-text) is exempt: its own rule already floors at 16px
    and must still follow the message text scale. */
-@media (pointer: coarse) {
+@supports (-webkit-touch-callout: none) {
     input:not(.composer-text),
     textarea:not(.composer-text),
     select,
@@ -855,13 +858,13 @@ details[open] > summary > .disclosure-arrow {
     }
 
     .row-group > :first-child {
-        border-start-start-radius: 16px;
-        border-start-end-radius: 16px;
+        border-start-start-radius: var(--group-radius);
+        border-start-end-radius: var(--group-radius);
     }
 
     .row-group > :last-child {
-        border-end-start-radius: 16px;
-        border-end-end-radius: 16px;
+        border-end-start-radius: var(--group-radius);
+        border-end-end-radius: var(--group-radius);
     }
 
     /* The same, side by side: buttons with an icon above a short label. */
@@ -871,13 +874,13 @@ details[open] > summary > .disclosure-arrow {
     }
 
     .tile-group > :first-child {
-        border-start-start-radius: 16px;
-        border-end-start-radius: 16px;
+        border-start-start-radius: var(--group-radius);
+        border-end-start-radius: var(--group-radius);
     }
 
     .tile-group > :last-child {
-        border-start-end-radius: 16px;
-        border-end-end-radius: 16px;
+        border-start-end-radius: var(--group-radius);
+        border-end-end-radius: var(--group-radius);
     }
 
     [data-bottom-sheet] .row-group > * {
@@ -908,13 +911,13 @@ details[open] > summary > .disclosure-arrow {
     }
 
     .setting-row:not(.setting-row + .setting-row) {
-        border-start-start-radius: 16px;
-        border-start-end-radius: 16px;
+        border-start-start-radius: var(--group-radius);
+        border-start-end-radius: var(--group-radius);
     }
 
     .setting-row:not(:has(+ .setting-row)) {
-        border-end-start-radius: 16px;
-        border-end-end-radius: 16px;
+        border-end-start-radius: var(--group-radius);
+        border-end-end-radius: var(--group-radius);
     }
 
     @media (min-width: 768px) {
