@@ -4,12 +4,12 @@
     import { untrack, type ComponentProps, type Snippet } from "svelte";
     import {
         mxcToHttp,
-        fetchAttachmentBlob,
+        saveAttachment,
         fetchDecryptedAttachmentBlob,
         fetchRawAttachment,
         fetchRawDecryptedAttachment,
     } from "$lib/matrix/client";
-    import { saveObjectUrl, revokeLater } from "$lib/utils/saveFile";
+    import { saveErrorText, saveObjectUrl } from "$lib/utils/saveFile";
     import { showErrorToast } from "$lib/stores/toasts.svelte";
     import { settingsState } from "$lib/stores/settings.svelte";
     import {
@@ -354,23 +354,31 @@
         const src = videoSrc;
         if (!src) return;
         try {
-            const blobUrl =
-                src.kind === "encrypted"
-                    ? (encryptedVideoUrl ??
-                      (await fetchDecryptedAttachmentBlob(
-                          src.file,
-                          src.mimetype ?? undefined,
-                      )))
-                    : await fetchAttachmentBlob(mxcToHttp(src.mxc)!);
-            try {
-                await saveObjectUrl(blobUrl, filename || "video", { quiet });
-            } finally {
-                // The held copy is owned by the effects above.
-                if (blobUrl !== encryptedVideoUrl) revokeLater(blobUrl);
+            const name = filename || "video";
+            // The held copy is owned by the effects above.
+            if (src.kind === "encrypted" && encryptedVideoUrl) {
+                await saveObjectUrl(encryptedVideoUrl, name, { quiet });
+                return;
             }
+            await saveAttachment(
+                src.kind === "encrypted" ? src.file : mxcToHttp(src.mxc)!,
+                name,
+                {
+                    quiet,
+                    mime:
+                        (src.kind === "encrypted" ? src.mimetype : null) ??
+                        videoMimetype ??
+                        undefined,
+                },
+            );
         } catch (err) {
             console.error("Failed to download video", err);
-            showErrorToast("Failed to download video");
+            showErrorToast(
+                saveErrorText(
+                    err,
+                    t("roomMediaPanel.failedToDownloadAttachment"),
+                ),
+            );
         }
     }
 

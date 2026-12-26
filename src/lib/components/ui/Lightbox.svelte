@@ -110,6 +110,8 @@
     import {
         fetchRawAttachment,
         fetchRawDecryptedAttachment,
+        NotMediaError,
+        saveAttachment,
         getHomeserverBaseUrl,
     } from "$lib/matrix/client";
     import { fullImage, type FullImageSource } from "$lib/actions/fullImage";
@@ -129,7 +131,12 @@
     } from "$lib/stores/mediaAuth.svelte";
     import { isSvg } from "$lib/utils/attachmentMime";
     import type { EncryptedFileInfo } from "$lib/utils/decryptAttachment";
-    import { saveBlob, saveObjectUrl } from "$lib/utils/saveFile";
+    import {
+        saveBlob,
+        saveErrorText,
+        saveObjectUrl,
+    } from "$lib/utils/saveFile";
+    import { StorageFullError } from "$lib/utils/nativeFileSink";
     import { showErrorToast, showToast } from "$lib/stores/toasts.svelte";
     import { copyContextImage } from "$lib/desktopContextMenu";
     import {
@@ -294,34 +301,27 @@
                 return;
             }
             if (encryptedFile && (vector || !src.startsWith("blob:"))) {
-                const { blob, mimetype: mime } =
-                    await fetchRawDecryptedAttachment(
-                        encryptedFile,
-                        mimetype ?? undefined,
-                    );
-                await saveBlob(blob, name, {
+                await saveAttachment(encryptedFile, name, {
                     quiet,
-                    mime: mime || mimetype || undefined,
+                    mime: mimetype || undefined,
                 });
                 return;
             }
             try {
                 // Homeserver media uses authenticated media endpoints — the
-                // token must be attached, and fetchRawAttachment refuses to
+                // token must be attached, and saveAttachment refuses to
                 // send it anywhere but the homeserver (throws on foreign URLs).
-                const { blob, mimetype: mime } = await fetchRawAttachment(src);
-                if (isTextOrJsonMime(mime)) {
-                    console.error("Refusing to save a text error body", mime);
-                    showErrorToast(
-                        t("roomMediaPanel.failedToDownloadAttachment"),
-                    );
-                    return;
-                }
-                await saveBlob(blob, name, {
+                await saveAttachment(src, name, {
                     quiet,
-                    mime: mime || mimetype || undefined,
+                    mime: mimetype || undefined,
+                    refuseText: true,
                 });
-            } catch {
+            } catch (err) {
+                if (
+                    err instanceof NotMediaError ||
+                    err instanceof StorageFullError
+                )
+                    throw err;
                 // Non-homeserver media (e.g. an embedded tweet photo or an
                 // already-decrypted non-SVG blob URL): fetch it directly.
                 // A failed response or an error body is not the media: say
@@ -347,6 +347,18 @@
             }
         } catch (err) {
             console.error("Failed to download media", err);
+            if (
+                err instanceof NotMediaError ||
+                err instanceof StorageFullError
+            ) {
+                showErrorToast(
+                    saveErrorText(
+                        err,
+                        t("roomMediaPanel.failedToDownloadAttachment"),
+                    ),
+                );
+                return;
+            }
             // Last resort (e.g. a CORS-blocked foreign image): open it.
             if (src) window.open(src, "_blank", "noopener,noreferrer");
         }

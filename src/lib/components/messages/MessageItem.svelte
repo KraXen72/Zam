@@ -156,8 +156,7 @@
         mxcToHttp,
         fetchAttachmentBlob,
         fetchDecryptedAttachmentBlob,
-        fetchRawAttachment,
-        fetchRawDecryptedAttachment,
+        saveAttachment,
         findEventById,
         fetchSingleEvent,
         sendReaction,
@@ -194,7 +193,7 @@
     import { policyErrorText } from "$lib/utils/policyRejection";
     import { isSendBlocked } from "$lib/utils/sendBlocked";
     import { forwardEventPermalink, readForward } from "$lib/utils/forwarded";
-    import { saveBlob } from "$lib/utils/saveFile";
+    import { saveErrorText } from "$lib/utils/saveFile";
     import { editableBody } from "$lib/matrix/editMessage";
     import { displayContent } from "$lib/utils/displayContent";
     import {
@@ -2932,16 +2931,18 @@
         const infoMime = (content?.info as { mimetype?: string } | undefined)
             ?.mimetype;
         try {
-            const { blob, mimetype } = file
-                ? await fetchRawDecryptedAttachment(file, infoMime)
-                : await fetchRawAttachment(fileUrl!);
-            await saveBlob(blob, mediaFilename, {
+            await saveAttachment(file ?? fileUrl!, mediaFilename, {
                 quiet,
-                mime: mimetype || infoMime,
+                mime: infoMime,
             });
         } catch (err) {
             console.error("Failed to download attachment", err);
-            showErrorToast("Failed to download attachment");
+            showErrorToast(
+                saveErrorText(
+                    err,
+                    t("roomMediaPanel.failedToDownloadAttachment"),
+                ),
+            );
         }
     }
     const audioStreamUrl = $derived.by(() => {

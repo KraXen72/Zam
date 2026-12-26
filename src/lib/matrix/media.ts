@@ -40,9 +40,13 @@ import {
 } from "$lib/utils/encryptAttachment";
 import {
     imageMimeHint,
+    isTextOrJsonMime,
     safeAttachmentMimeType,
     safeMediaBlob,
 } from "$lib/utils/attachmentMime";
+import { saveBlob, savesInBlocks, withExtension } from "$lib/utils/saveFile";
+import { saveChunksNatively } from "$lib/utils/nativeFileSink";
+import { showToast } from "$lib/stores/toasts.svelte";
 import { splitProgress } from "$lib/utils/splitProgress";
 import { untilAborted } from "$lib/utils/queuedFileSend";
 import { exceedsUploadLimit, FileTooLargeError } from "$lib/utils/uploadLimits";
@@ -1297,6 +1301,76 @@ export async function fetchRawDecryptedAttachment(
         blob: new Blob([plaintext], { type: safeAttachmentMimeType(mimetype) }),
         mimetype: mimetype ?? "",
     };
+}
+
+/** The server answered a download with an error body instead of the file. */
+export class NotMediaError extends Error {}
+
+/**
+ * Download an attachment and save it to disk exactly as it was sent, decrypted
+ * if need be. `source` is the homeserver's HTTP URL, or an EncryptedFile.
+ *
+ * In the Android app the bytes go to disk as they arrive, because holding a
+ * large file in the WebView kills the app. An encrypted file is written before
+ * its hash has been checked, but only becomes visible in Downloads after; on a
+ * mismatch it is deleted.
+ */
+export async function saveAttachment(
+    source: string | (EncryptedFileInfo & { url: string }),
+    name: string,
+    opts: { quiet?: boolean; mime?: string; refuseText?: boolean } = {},
+): Promise<void> {
+    const file = typeof source === "string" ? null : source;
+    const check = (mime: string) => {
+        if (opts.refuseText && !file && isTextOrJsonMime(mime))
+            throw new NotMediaError(`Refusing to save a ${mime} body`);
+    };
+    if (!savesInBlocks(opts.mime)) {
+        const { blob, mimetype } = file
+            ? await fetchRawDecryptedAttachment(file, opts.mime)
+            : await fetchRawAttachment(source as string);
+        check(mimetype);
+        await saveBlob(blob, name, {
+            quiet: opts.quiet,
+            mime: mimetype || opts.mime,
+        });
+        return;
+    }
+    const httpUrl = file ? mxcToHttp(file.url) : (source as string);
+    if (!httpUrl)
+        throw new Error(t("media.encryptedAttachmentHasAnInvalidUrl"));
+    // Stops the download when the disk side fails.
+    const abort = new AbortController();
+    try {
+        await runMediaRequest(async () => {
+            let mime = opts.mime ?? "";
+            let size = 0;
+            const reader = await openAuthedReader(httpUrl, {
+                decrypt: file ?? undefined,
+                signal: abort.signal,
+                onResponse: async (resp) => {
+                    if (!resp.ok) return reportMediaLimit(resp, httpUrl);
+                    size = expectedBodySize(resp) ?? 0;
+                    // An encrypted file's own type is not what is stored.
+                    if (!file) mime = resp.headers.get("content-type") || mime;
+                },
+            });
+            check(mime);
+            await saveChunksNatively(
+                async () => {
+                    const r = await reader.read();
+                    return r.done ? null : r.value;
+                },
+                withExtension(name, mime),
+                mime || "application/octet-stream",
+                size,
+            );
+        });
+    } catch (err) {
+        abort.abort();
+        throw err;
+    }
+    showToast(t("saveFile.savedToDownloads"), { tone: "accent" });
 }
 
 /**

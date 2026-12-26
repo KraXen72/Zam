@@ -701,6 +701,8 @@ export {
     fetchDecryptedAttachmentBlob,
     fetchRawAttachment,
     fetchRawDecryptedAttachment,
+    saveAttachment,
+    NotMediaError,
     fetchMediaBytes,
     getContentType,
     fetchRoomMediaPage,

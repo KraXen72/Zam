@@ -13,10 +13,9 @@
     import {
         mxcToHttp,
         fetchDecryptedAttachmentBlob,
-        fetchRawAttachment,
-        fetchRawDecryptedAttachment,
+        saveAttachment,
     } from "$lib/matrix/client";
-    import { saveBlob } from "$lib/utils/saveFile";
+    import { saveErrorText } from "$lib/utils/saveFile";
     import { GALLERY_MSGTYPE_UNSTABLE } from "$lib/utils/gallery";
     import {
         mediaItemKey,
@@ -434,19 +433,21 @@
 
     async function download(media: RoomMediaItem): Promise<void> {
         try {
-            const { blob, mimetype } =
+            await saveAttachment(
                 media.encrypted && media.encryptedFile
-                    ? await fetchRawDecryptedAttachment(
-                          media.encryptedFile,
-                          media.mimetype ?? undefined,
-                      )
-                    : await fetchRawAttachment(mxcToHttp(media.url)!);
-            await saveBlob(blob, media.name, {
-                mime: mimetype || media.mimetype || undefined,
-            });
+                    ? media.encryptedFile
+                    : mxcToHttp(media.url)!,
+                media.name,
+                { mime: media.mimetype || undefined },
+            );
         } catch (e) {
             console.error("Failed to download attachment", e);
-            showErrorToast(t("roomMediaPanel.failedToDownloadAttachment"));
+            showErrorToast(
+                saveErrorText(
+                    e,
+                    t("roomMediaPanel.failedToDownloadAttachment"),
+                ),
+            );
         }
     }
 </script>

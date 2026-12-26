@@ -13,8 +13,7 @@
         getIndexedMedia,
         isEventIndexActive,
         fetchDecryptedAttachmentBlob,
-        fetchRawAttachment,
-        fetchRawDecryptedAttachment,
+        saveAttachment,
         mxcToHttp,
         type RoomMediaPage,
     } from "$lib/matrix/client";
@@ -28,7 +27,7 @@
         type HeldBlob,
     } from "$lib/utils/decryptedBlobCache";
     import { createTileImage } from "$lib/utils/tileImage";
-    import { saveBlob } from "$lib/utils/saveFile";
+    import { saveErrorText } from "$lib/utils/saveFile";
     import { fullImage, type FullImageSource } from "$lib/actions/fullImage";
     import {
         mergeMediaPages,
@@ -301,20 +300,21 @@
 
     async function download(item: RoomMediaItem, quiet = false): Promise<void> {
         try {
-            const { blob, mimetype } =
+            await saveAttachment(
                 item.encrypted && item.encryptedFile
-                    ? await fetchRawDecryptedAttachment(
-                          item.encryptedFile,
-                          item.mimetype ?? undefined,
-                      )
-                    : await fetchRawAttachment(mxcToHttp(item.url)!);
-            await saveBlob(blob, item.name, {
-                quiet,
-                mime: mimetype || item.mimetype || undefined,
-            });
+                    ? item.encryptedFile
+                    : mxcToHttp(item.url)!,
+                item.name,
+                { quiet, mime: item.mimetype || undefined },
+            );
         } catch (e) {
             console.error("Failed to download attachment", e);
-            showErrorToast(t("roomMediaPanel.failedToDownloadAttachment"));
+            showErrorToast(
+                saveErrorText(
+                    e,
+                    t("roomMediaPanel.failedToDownloadAttachment"),
+                ),
+            );
         }
     }
 
