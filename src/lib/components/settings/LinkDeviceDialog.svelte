@@ -378,9 +378,9 @@
         <p class="mt-3 text-sm text-zam-textSecondary">
             {t("qrLogin.chooseIntro")}
         </p>
-        <ul class="mt-3 space-y-2">
+        <ul class="mt-3 row-group">
             {#each candidates as device (device.deviceId)}
-                <li>
+                <li class="overflow-hidden">
                     <button
                         type="button"
                         onclick={() => {
@@ -388,7 +388,7 @@
                             pickDevice = null;
                             step = "approve";
                         }}
-                        class="w-full text-start px-3 py-2 rounded bg-zam-raised hover:bg-zam-messageHover text-sm text-zam-textPrimary"
+                        class="w-full text-start px-3 py-2 hover:bg-zam-messageHover text-sm text-zam-textPrimary"
                     >
                         <span class="block font-medium"
                             >{device.displayName || device.deviceId}</span

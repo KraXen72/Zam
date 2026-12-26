@@ -802,12 +802,12 @@
                     {t("pluginsSettings.noPluginsInstalled")}
                 </p>
             {:else}
-                <div class="space-y-2">
+                <div>
                     {#each installedList as p (p.id)}
                         {@const hasSettings =
                             (installedPlugins[p.id]?.manifest.settings
                                 ?.length ?? 0) > 0}
-                        <div class="p-3 rounded bg-zam-raised">
+                        <div class="setting-row setting-row-tall">
                             <div class="flex items-start gap-3">
                                 <div class="flex-1 min-w-0">
                                     <p
@@ -1155,11 +1155,11 @@
                                         )}
                                     </p>
                                 {/if}
-                                <div class="space-y-2">
+                                <div>
                                     {#each browse[repo.ref].widgets as widget (widget.id)}
                                         {@const key = `${repo.ref}|${widget.id}`}
                                         <div
-                                            class="flex flex-col gap-2 p-2 rounded bg-zam-backgroundSecondary"
+                                            class="setting-row setting-row-tall space-y-2"
                                         >
                                             <div>
                                                 <p
@@ -1233,7 +1233,7 @@
                                     {t("pluginsSettings.noThemesInThisRepoYet")}
                                 </p>
                             {:else}
-                                <div class="space-y-2">
+                                <div>
                                     {#each browse[repo.ref].themes as theme (theme.id)}
                                         {@const key = `${repo.ref}|${theme.id}`}
                                         {@const installedName =
@@ -1253,7 +1253,7 @@
                                                 theme.colors,
                                             )}
                                         <div
-                                            class="flex items-start gap-3 p-2 rounded bg-zam-backgroundSecondary"
+                                            class="setting-row items-start py-2.5"
                                         >
                                             <div class="flex-1 min-w-0">
                                                 <p
@@ -1305,7 +1305,7 @@
                                                     >
                                                 {:else}
                                                     <span
-                                                        class="px-2.5 py-1 rounded text-xs font-semibold bg-zam-raised text-zam-textMuted"
+                                                        class="py-1 text-xs font-semibold text-zam-textMuted"
                                                         >{t(
                                                             "pluginsSettings.installed",
                                                         )}</span
@@ -1360,13 +1360,11 @@
                                 {t("pluginsSettings.noPluginsInThisRepoYet")}
                             </p>
                         {:else}
-                            <div class="space-y-2">
+                            <div>
                                 {#each repoPlugins(repo.ref) as entry (entry.id)}
                                     {@const alreadyInstalled =
                                         entry.id in installedPlugins}
-                                    <div
-                                        class="flex items-start gap-3 p-2 rounded bg-zam-backgroundSecondary"
-                                    >
+                                    <div class="setting-row items-start py-2.5">
                                         <div class="flex-1 min-w-0">
                                             <p
                                                 class="text-sm font-medium text-zam-textPrimary"
@@ -1386,7 +1384,7 @@
                                         </div>
                                         {#if alreadyInstalled}
                                             <span
-                                                class="px-2.5 py-1 rounded text-xs font-semibold bg-zam-raised text-zam-textMuted"
+                                                class="py-1 text-xs font-semibold text-zam-textMuted"
                                                 >{t(
                                                     "pluginsSettings.installed",
                                                 )}</span
@@ -1419,7 +1417,7 @@
             >
                 {t("pluginsSettings.localFolder")}
             </p>
-            <div class="p-3 rounded bg-zam-raised space-y-3">
+            <div class="setting-row setting-row-tall space-y-3">
                 <p class="text-xs text-zam-textPrimary font-medium">
                     {t("pluginsSettings.loadFromFolder")}
                 </p>
@@ -1456,11 +1454,9 @@
             >
                 {t("pluginsSettings.repos")}
             </p>
-            <div class="space-y-2 mb-4">
+            <div>
                 {#each repoList as repo (repo.ref)}
-                    <div
-                        class="flex items-center gap-3 p-2 rounded bg-zam-raised"
-                    >
+                    <div class="setting-row">
                         <div class="flex-1 min-w-0">
                             <p class="text-sm text-zam-textPrimary truncate">
                                 {repo.ref}
@@ -1485,7 +1481,7 @@
                 {/each}
             </div>
 
-            <div class="p-3 rounded bg-zam-raised space-y-3">
+            <div class="setting-row setting-row-tall space-y-3">
                 <p class="text-xs text-zam-textPrimary font-medium">
                     {t("pluginsSettings.addARepo")}
                 </p>

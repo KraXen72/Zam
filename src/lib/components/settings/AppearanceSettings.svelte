@@ -79,7 +79,6 @@
             <Select
                 variant="row"
                 label={t("appearanceSettings.displayLanguage")}
-                class="sm:max-w-[16rem]"
                 value={currentLocale}
                 onchange={onLocaleChange}
             >
@@ -232,7 +231,7 @@
         </SettingRow>
 
         {#if settingsState.dateStyle === "custom"}
-            <div class="setting-row block">
+            <div class="setting-row setting-row-tall">
                 <label
                     class="text-sm text-zam-textPrimary"
                     for="custom-date-pattern"

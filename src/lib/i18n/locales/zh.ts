@@ -3320,6 +3320,7 @@ const messages: Partial<Record<MessageKey, string>> = {
     "videoTile.stopWatching": "停止观看",
 
     // src/lib/components/settings/VoiceAudioSettings.svelte
+    "voiceAudioSettings.device": "设备",
     "voiceAudioSettings.inputDevice": "输入设备",
     "voiceAudioSettings.savedMicrophoneNotFoundUsingThe":
         "未找到已保存的麦克风，在其恢复之前将使用默认设备。",

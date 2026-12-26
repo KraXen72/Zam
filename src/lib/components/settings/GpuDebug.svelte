@@ -693,7 +693,7 @@
     {/if}
 
     {#if canMeasureMemory}
-        <div class="setting-row block">
+        <div class="setting-row setting-row-tall">
             <div class="flex items-center gap-3">
                 <div class="flex-1 min-w-0">
                     <p class="text-sm text-zam-textPrimary">
@@ -737,7 +737,6 @@
                     <Select
                         variant="row"
                         label={t("gpuDebug.memoryRecordInterval")}
-                        class="w-full"
                         bind:value={recordInterval}
                         disabled={recording}
                     >

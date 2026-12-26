@@ -3606,6 +3606,7 @@ const messages: Partial<Record<MessageKey, string>> = {
     "videoTile.stopWatching": "Arrêter de regarder",
 
     // src/lib/components/settings/VoiceAudioSettings.svelte
+    "voiceAudioSettings.device": "Périphérique",
     "voiceAudioSettings.inputDevice": "Périphérique d'entrée",
     "voiceAudioSettings.savedMicrophoneNotFoundUsingThe":
         "Micro enregistré introuvable - utilisation du micro par défaut jusqu'à son retour.",

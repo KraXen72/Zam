@@ -28,7 +28,7 @@
     >
         {t("pushDiagnostics.pushGateway")}
     </p>
-    <div class="setting-row block">
+    <div class="setting-row setting-row-tall">
         <p class="text-sm text-zam-textPrimary">
             {t("pushDiagnostics.notificationRelay")}
         </p>

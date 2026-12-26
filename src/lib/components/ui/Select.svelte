@@ -1,6 +1,11 @@
 <script lang="ts" generics="T">
     import type { Snippet } from "svelte";
-    import { Check, ChevronDown, ChevronRight } from "lucide-svelte";
+    import {
+        Check,
+        ChevronDown,
+        ChevronRight,
+        ChevronsUpDown,
+    } from "lucide-svelte";
     import LayerSheet from "$lib/components/ui/LayerSheet.svelte";
     import { interfaceState } from "$lib/stores/interface.svelte";
     import {
@@ -19,11 +24,12 @@
         ) => void;
         id?: string;
         disabled?: boolean;
-        /** On phones: `field` looks like a text field. `row` shows the value and a
-         *  chevron, and a tap anywhere on the surrounding SettingRow opens it.
-         *  `inline` is a value and a chevron without a box. */
+        /** `field` looks like a text field. `row` goes at the end of a SettingRow:
+         *  the value and a chevron without a box, and on phones a tap anywhere on
+         *  the row opens it. `inline` is the same without the row on phones, and a
+         *  field on desktop. */
         variant?: "field" | "row" | "inline";
-        /** Extra classes for the desktop control and the phone field. */
+        /** Extra classes for the field. */
         class?: string;
         /** The `<option>` elements. */
         children: Snippet;
@@ -39,6 +45,8 @@
         class: className = "",
         children,
     }: Props = $props();
+
+    const desktopRow = $derived(variant === "row" && !interfaceState.isMobile);
 
     let select = $state<HTMLSelectElement>();
     let currentLabel = $state("");
@@ -74,20 +82,34 @@
 
 <!-- The native select stays mounted on phones as the single source of options and
      of change events; the button and the sheet only draw it. -->
-<select
-    bind:this={select}
-    bind:value
-    {onchange}
-    {disabled}
-    id={interfaceState.isMobile ? undefined : id}
-    aria-label={label}
-    hidden={interfaceState.isMobile}
-    class="field cursor-pointer {interfaceState.isMobile
-        ? '!hidden'
-        : className}"
+<span
+    class={desktopRow
+        ? "relative flex min-w-0 max-w-[50%] flex-shrink-0 items-center"
+        : "contents"}
 >
-    {@render children()}
-</select>
+    <select
+        bind:this={select}
+        bind:value
+        {onchange}
+        {disabled}
+        id={interfaceState.isMobile ? undefined : id}
+        aria-label={label}
+        hidden={interfaceState.isMobile}
+        class={interfaceState.isMobile
+            ? "!hidden"
+            : desktopRow
+              ? "row-control row-select"
+              : `field cursor-pointer ${className}`}
+    >
+        {@render children()}
+    </select>
+    {#if desktopRow}
+        <ChevronsUpDown
+            size={14}
+            class="pointer-events-none absolute end-2 text-zam-textMuted"
+        />
+    {/if}
+</span>
 
 {#if interfaceState.isMobile}
     <button

@@ -97,6 +97,8 @@ html,
     --zam-bg-dark: #202226;
     --zam-bg-hover: #32353b;
     --zam-bg-selected: #282b30;
+    /* A layer over whatever is below, so that a hover shows on every surface. */
+    --zam-hover: rgb(255 255 255 / 0.08);
     /* Rows, fields and cards: on a page (which is --zam-bg-secondary), and in a
        bottom sheet (which is --zam-bg-tertiary). */
     --zam-bg-raised: var(--zam-bg-tertiary);
@@ -201,6 +203,7 @@ html,
     --zam-bg-dark: #dfe1e5;
     --zam-bg-hover: #e7e9ed;
     --zam-bg-selected: #d8dbe0;
+    --zam-hover: rgb(0 0 0 / 0.07);
     --zam-bg-raised: var(--zam-bg-tertiary);
     --zam-bg-raised-in-sheet: var(--zam-bg-secondary);
     --zam-button-secondary: #4f545c;
@@ -783,6 +786,18 @@ details[open] > summary > .disclosure-arrow {
         box-shadow: 0 0 20px rgb(0 0 0 / 0.5);
     }
 
+    /* On true black the pop-up needs an outline to stand out from the page. The
+       other themes keep the space for it. */
+    @media (min-width: 768px) {
+        .settings-dialog {
+            border: 1px solid transparent;
+        }
+
+        :root[data-theme="amoled"] .settings-dialog {
+            border-color: var(--zam-divider);
+        }
+    }
+
     /* Grouped rows: 2px apart, large corners outside the group and small ones
        inside. A row keeps its corners whatever its state. */
     .row-group {
@@ -865,6 +880,12 @@ details[open] > summary > .disclosure-arrow {
         }
     }
 
+    /* A row with more than one line of content below each other. */
+    .setting-row-tall {
+        display: block;
+        padding-block: 12px;
+    }
+
     @media (max-width: 767px) {
         .setting-row-stacked {
             flex-direction: column;
@@ -892,6 +913,103 @@ details[open] > summary > .disclosure-arrow {
 
     select.field {
         border-color: var(--zam-divider);
+    }
+
+    /* A value at the end of a setting row that can be changed: a dropdown or a
+       key combination. */
+    .row-control {
+        height: 32px;
+        padding-inline: 10px;
+        border-radius: 4px;
+        background-color: var(--zam-hover);
+        color: var(--zam-text-primary);
+        font-size: 14px;
+        line-height: 20px;
+        white-space: nowrap;
+    }
+
+    .row-control:disabled {
+        opacity: 0.5;
+    }
+
+    /* Select draws the chevron in the space at the end. Browsers without
+       `field-sizing` make it as wide as its longest option. */
+    .row-select {
+        appearance: none;
+        field-sizing: content;
+        min-width: 0;
+        max-width: 100%;
+        padding-inline-end: 28px;
+        text-overflow: ellipsis;
+    }
+
+    /* The list that opens takes its colours from the options. */
+    .row-select option {
+        background-color: var(--zam-bg-raised);
+        color: var(--zam-text-primary);
+    }
+
+    @media (hover: hover) {
+        .row-control:hover:enabled {
+            background-image: linear-gradient(
+                var(--zam-hover),
+                var(--zam-hover)
+            );
+        }
+    }
+
+    /* A short status, tinted in its own text colour. */
+    .chip {
+        display: inline-flex;
+        flex: none;
+        align-items: center;
+        height: 20px;
+        padding-inline: 8px;
+        border-radius: 9999px;
+        background-color: var(--zam-hover);
+        font-size: 11px;
+        font-weight: 600;
+        white-space: nowrap;
+    }
+
+    /* Chips below each other at the end of rows have the same width. */
+    .chip-column {
+        min-width: 104px;
+        justify-content: center;
+        gap: 4px;
+    }
+
+    @supports (color: color-mix(in srgb, red, blue)) {
+        .chip {
+            background-color: color-mix(in srgb, currentColor 15%, transparent);
+        }
+    }
+
+    /* The colour itself is the button that opens the colour picker. */
+    .color-swatch {
+        appearance: none;
+        width: 24px;
+        height: 24px;
+        padding: 0;
+        border: 1px solid var(--zam-divider);
+        border-radius: 9999px;
+        background: none;
+        overflow: hidden;
+    }
+
+    .color-swatch::-webkit-color-swatch-wrapper {
+        padding: 0;
+    }
+
+    /* Separate rules: a browser skips a whole rule with a selector it lacks. */
+    .color-swatch::-webkit-color-swatch {
+        border: none;
+        border-radius: 0;
+    }
+
+    .color-swatch::-moz-color-swatch {
+        border: none;
+        border-radius: 0;
     }
 
     .field:focus-visible {

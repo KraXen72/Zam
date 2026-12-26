@@ -531,6 +531,17 @@
     </p>
 {/snippet}
 
+{#snippet levelMeter(level: number)}
+    <div
+        class="flex-1 min-w-0 h-2 rounded-full bg-zam-backgroundSecondary overflow-hidden"
+    >
+        <div
+            class="h-full bg-zam-accent transition-[width] duration-75"
+            style="width: {Math.round(level * 100)}%"
+        ></div>
+    </div>
+{/snippet}
+
 <div class="space-y-6">
     <section>
         <p
@@ -538,44 +549,48 @@
         >
             {t("voiceAudioSettings.inputDevice")}
         </p>
-        <Select
-            label={t("voiceAudioSettings.inputDevice")}
-            class="w-full"
-            value={settingsState.audioInputDeviceId ?? ""}
-            onchange={(e) => pickInput(e.currentTarget.value)}
-        >
-            <option value="">{t("common.default")}</option>
-            {#each inputs as d (d.id)}
-                <option value={d.id}>{d.label}</option>
-            {/each}
-        </Select>
-        {#if inputFallback}
-            <p class="text-xs text-zam-warning mt-1">
-                {t("voiceAudioSettings.savedMicrophoneNotFoundUsingThe")}
-            </p>
-        {/if}
-        {#if micError}
-            {@render permissionError(micError, "microphone")}
-        {:else}
-            <div
-                class="mt-3 h-2 rounded bg-zam-raised overflow-hidden"
+        <SettingRow title={t("voiceAudioSettings.device")}>
+            {#snippet details()}
+                {#if inputFallback}
+                    <p class="text-xs text-zam-warning">
+                        {t(
+                            "voiceAudioSettings.savedMicrophoneNotFoundUsingThe",
+                        )}
+                    </p>
+                {/if}
+                {#if micError}
+                    {@render permissionError(micError, "microphone")}
+                {/if}
+            {/snippet}
+            <Select
+                label={t("voiceAudioSettings.inputDevice")}
+                variant="row"
+                value={settingsState.audioInputDeviceId ?? ""}
+                onchange={(e) => pickInput(e.currentTarget.value)}
+            >
+                <option value="">{t("common.default")}</option>
+                {#each inputs as d (d.id)}
+                    <option value={d.id}>{d.label}</option>
+                {/each}
+            </Select>
+        </SettingRow>
+        {#if !micError}
+            <SettingRow
                 title={t("voiceAudioSettings.microphoneLevel")}
+                wideControl
             >
-                <div
-                    class="h-full bg-zam-accent"
-                    style="width: {Math.round(micLevel * 100)}%"
-                ></div>
-            </div>
-            <button
-                onclick={() => void toggleLoopback()}
-                class="mt-2 px-3 py-1 rounded text-xs font-medium {loopbackOn
-                    ? 'bg-zam-accent text-white'
-                    : 'bg-zam-raised text-zam-textMuted hover:bg-zam-messageHover'}"
-            >
-                {loopbackOn
-                    ? t("voiceAudioSettings.stopTest")
-                    : t("voiceAudioSettings.testMic")}
-            </button>
+                {@render levelMeter(micLevel)}
+                <button
+                    onclick={() => void toggleLoopback()}
+                    class="button button-small {loopbackOn
+                        ? 'button-primary'
+                        : 'button-secondary'}"
+                >
+                    {loopbackOn
+                        ? t("voiceAudioSettings.stopTest")
+                        : t("voiceAudioSettings.testMic")}
+                </button>
+            </SettingRow>
         {/if}
         {#if keyboardUsable() || (settingsState.pushToTalk && pttBound)}
             <SettingRow
@@ -608,39 +623,45 @@
         >
             {t("voiceAudioSettings.outputDevice")}
         </p>
-        {#if outputMode === "picker"}
-            <Select
-                label={t("voiceAudioSettings.outputDevice")}
-                class="w-full"
-                value={settingsState.audioOutputDeviceId ?? ""}
-                onchange={(e) => pickOutput(e.currentTarget.value)}
-            >
-                <option value="">{t("common.default")}</option>
-                {#each outputs as d (d.id)}
-                    <option value={d.id}>{d.label}</option>
-                {/each}
-            </Select>
-        {:else if outputMode === "browser-prompt"}
-            <button
-                onclick={() => void chooseOutputViaBrowser()}
-                class="button button-secondary"
-            >
-                {t("voiceAudioSettings.chooseOutputDevice")}
-            </button>
-        {:else}
-            <p class="text-xs text-zam-textMuted">
-                {t("voiceAudioSettings.audioOutputIsRoutedByThe")}
-            </p>
-        {/if}
-        {#if outputMode !== "hidden"}
-            <button
-                onclick={() =>
-                    void playSpeakerTestTone(settingsState.audioOutputDeviceId)}
-                class="mt-2 px-3 py-1 rounded text-xs font-medium bg-zam-raised text-zam-textMuted hover:bg-zam-messageHover"
-            >
-                {t("voiceAudioSettings.testSpeaker")}
-            </button>
-        {/if}
+        <SettingRow
+            title={t("voiceAudioSettings.device")}
+            hint={outputMode === "hidden"
+                ? t("voiceAudioSettings.audioOutputIsRoutedByThe")
+                : undefined}
+        >
+            {#if outputMode !== "hidden"}
+                <!-- on phones a tap anywhere else on the row opens the list -->
+                <button
+                    onclick={() =>
+                        void playSpeakerTestTone(
+                            settingsState.audioOutputDeviceId,
+                        )}
+                    class="button button-small button-secondary relative z-10"
+                >
+                    {t("voiceAudioSettings.testSpeaker")}
+                </button>
+            {/if}
+            {#if outputMode === "picker"}
+                <Select
+                    label={t("voiceAudioSettings.outputDevice")}
+                    variant="row"
+                    value={settingsState.audioOutputDeviceId ?? ""}
+                    onchange={(e) => pickOutput(e.currentTarget.value)}
+                >
+                    <option value="">{t("common.default")}</option>
+                    {#each outputs as d (d.id)}
+                        <option value={d.id}>{d.label}</option>
+                    {/each}
+                </Select>
+            {:else if outputMode === "browser-prompt"}
+                <button
+                    onclick={() => void chooseOutputViaBrowser()}
+                    class="button button-small button-secondary"
+                >
+                    {t("voiceAudioSettings.chooseOutputDevice")}
+                </button>
+            {/if}
+        </SettingRow>
         <SettingRow title={t("voiceAudioSettings.callVolume")} wideControl>
             <input
                 type="range"
@@ -715,18 +736,13 @@
             </SettingRow>
         {/if}
         {#if voiceCallState.connState === "connected"}
-            <div
-                class="mt-3 h-2 rounded bg-zam-raised overflow-hidden"
+            <SettingRow
                 title={t("voiceAudioSettings.incomingCallAudio")}
+                hint={t("voiceAudioSettings.incomingCallAudioIfThisMoves")}
+                wideControl
             >
-                <div
-                    class="h-full bg-zam-accent transition-[width] duration-75"
-                    style="width: {Math.round(outLevel * 100)}%"
-                ></div>
-            </div>
-            <p class="text-xs text-zam-textMuted mt-1">
-                {t("voiceAudioSettings.incomingCallAudioIfThisMoves")}
-            </p>
+                {@render levelMeter(outLevel)}
+            </SettingRow>
         {/if}
     </section>
 
@@ -900,22 +916,51 @@
         >
             {t("voiceAudioSettings.camera")}
         </p>
-        <Select
-            label={t("voiceAudioSettings.camera")}
-            class="w-full"
-            value={settingsState.cameraDisabled
-                ? CAMERA_DISABLED
-                : (settingsState.videoInputDeviceId ?? "")}
-            onchange={(e) => pickCamera(e.currentTarget.value)}
-        >
-            <option value="">{t("common.default")}</option>
-            <option value={CAMERA_DISABLED}
-                >{t("voiceAudioSettings.cameraDisabled")}</option
+        <SettingRow title={t("voiceAudioSettings.device")}>
+            {#snippet details()}
+                {#if cameraError}
+                    {@render permissionError(cameraError, "camera")}
+                {/if}
+            {/snippet}
+            {#if !settingsState.cameraDisabled}
+                <button
+                    onclick={() => void toggleCamera()}
+                    class="button button-small relative z-10 {cameraOn
+                        ? 'button-primary'
+                        : 'button-secondary'}"
+                >
+                    {cameraOn
+                        ? t("voiceAudioSettings.stopPreview")
+                        : t("voiceAudioSettings.preview")}
+                </button>
+            {/if}
+            <Select
+                label={t("voiceAudioSettings.camera")}
+                variant="row"
+                value={settingsState.cameraDisabled
+                    ? CAMERA_DISABLED
+                    : (settingsState.videoInputDeviceId ?? "")}
+                onchange={(e) => pickCamera(e.currentTarget.value)}
             >
-            {#each cameras as d (d.id)}
-                <option value={d.id}>{d.label}</option>
-            {/each}
-        </Select>
+                <option value="">{t("common.default")}</option>
+                <option value={CAMERA_DISABLED}
+                    >{t("voiceAudioSettings.cameraDisabled")}</option
+                >
+                {#each cameras as d (d.id)}
+                    <option value={d.id}>{d.label}</option>
+                {/each}
+            </Select>
+        </SettingRow>
+        <!-- svelte-ignore a11y_media_has_caption -->
+        <video
+            bind:this={videoEl}
+            autoplay
+            playsinline
+            muted
+            class="my-2 w-full max-w-sm rounded-lg bg-black {cameraOn
+                ? ''
+                : 'hidden'}"
+        ></video>
         <SettingRow
             title={t("voiceAudioSettings.mirrorMyCamera")}
             hint={t("voiceAudioSettings.flipYourOwnPreviewOthersAlways")}
@@ -944,13 +989,11 @@
                 {/each}
             </Select>
         </SettingRow>
-        <div class="py-2">
-            <div class="text-sm font-medium text-zam-textPrimary">
-                {t("voiceAudioSettings.cannotWatch")}
-            </div>
-            <div class="text-xs text-zam-textMuted mb-1.5">
-                {t("voiceAudioSettings.cannotWatchHint")}
-            </div>
+        <SettingRow
+            title={t("voiceAudioSettings.cannotWatch")}
+            hint={t("voiceAudioSettings.cannotWatchHint")}
+            stacked
+        >
             <div class="flex flex-wrap gap-1.5">
                 {#each VIDEO_CODECS.filter((c) => !isMandatoryCodec(c)) as codec (codec)}
                     {@const blocked =
@@ -958,9 +1001,9 @@
                     <button
                         type="button"
                         aria-pressed={blocked}
-                        class="px-2.5 py-1 rounded text-xs font-medium border transition-colors {blocked
-                            ? 'bg-zam-accent text-white border-zam-accent'
-                            : 'bg-zam-raised text-zam-textMuted border-transparent hover:bg-zam-messageHover'}"
+                        class="button button-small {blocked
+                            ? 'button-primary'
+                            : 'button-secondary'}"
                         onclick={() => {
                             setBlockedDecodeCodecs(
                                 blocked
@@ -979,7 +1022,7 @@
                     </button>
                 {/each}
             </div>
-        </div>
+        </SettingRow>
         <SettingRow
             title={t("voiceAudioSettings.adaptiveStream")}
             hint={t("voiceAudioSettings.adaptiveStreamHint")}
@@ -1012,31 +1055,6 @@
                 <option value="400">400 ms</option>
             </Select>
         </SettingRow>
-        {#if !settingsState.cameraDisabled}
-            <button
-                onclick={() => void toggleCamera()}
-                class="mt-2 px-3 py-1 rounded text-xs font-medium {cameraOn
-                    ? 'bg-zam-accent text-white'
-                    : 'bg-zam-raised text-zam-textMuted hover:bg-zam-messageHover'}"
-            >
-                {cameraOn
-                    ? t("voiceAudioSettings.stopPreview")
-                    : t("voiceAudioSettings.preview")}
-            </button>
-        {/if}
-        {#if cameraError}
-            {@render permissionError(cameraError, "camera")}
-        {/if}
-        <!-- svelte-ignore a11y_media_has_caption -->
-        <video
-            bind:this={videoEl}
-            autoplay
-            playsinline
-            muted
-            class="mt-3 w-full max-w-sm rounded bg-black {cameraOn
-                ? ''
-                : 'hidden'}"
-        ></video>
     </section>
 
     <section>
@@ -1092,7 +1110,6 @@
             <Select
                 variant="row"
                 label={t("voiceAudioSettings.yourJoinSound")}
-                class="max-w-[45%]"
                 id="own-join-sound"
                 value={joinSoundName}
                 disabled={joinSoundSaving ||

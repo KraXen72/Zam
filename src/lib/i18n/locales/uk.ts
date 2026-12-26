@@ -3646,6 +3646,7 @@ const messages: Partial<Record<MessageKey, string>> = {
     "videoTile.stopWatching": "Припинити перегляд",
 
     // src/lib/components/settings/VoiceAudioSettings.svelte
+    "voiceAudioSettings.device": "Пристрій",
     "voiceAudioSettings.inputDevice": "Пристрій введення",
     "voiceAudioSettings.savedMicrophoneNotFoundUsingThe":
         "Збережений мікрофон не знайдено - використовується типовий, доки він не повернеться.",

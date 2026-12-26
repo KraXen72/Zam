@@ -3,7 +3,7 @@
     import SettingRow from "$lib/components/settings/SettingRow.svelte";
     import { t } from "$lib/i18n";
     import { onDestroy, untrack } from "svelte";
-    import { Pencil, TriangleAlert, X } from "lucide-svelte";
+    import { Check, Pencil, RotateCcw, TriangleAlert } from "lucide-svelte";
     import {
         settingsState,
         setActivePreset,
@@ -146,6 +146,50 @@
 
     const effective = $derived(resolveEffectiveColors(currentBase, draft));
     const warnings = $derived(paletteContrastWarnings(effective));
+
+    const colorGroups: { title: string; keys: ThemeTokenKey[] }[] = [
+        {
+            title: t("themeColorEditor.backgrounds"),
+            keys: [
+                "background",
+                "backgroundSecondary",
+                "backgroundTertiary",
+                "backgroundHover",
+                "backgroundSelected",
+                "backgroundRaised",
+                "backgroundRaisedInSheet",
+            ],
+        },
+        {
+            title: t("themeColorEditor.text"),
+            keys: ["textPrimary", "textSecondary", "textMuted"],
+        },
+        {
+            title: t("themeColorEditor.accentsSemantics"),
+            keys: [
+                "accent",
+                "link",
+                "danger",
+                "positive",
+                "warning",
+                "buttonSecondary",
+                "switchOff",
+            ],
+        },
+        {
+            title: t("themeColorEditor.presence"),
+            keys: ["online", "idle", "dnd", "offline"],
+        },
+        {
+            title: t("themeColorEditor.details"),
+            keys: [
+                "divider",
+                "mention",
+                "spoilerBackground",
+                "ownBubbleBackground",
+            ],
+        },
+    ];
 
     function setColor(key: ThemeTokenKey, value: string) {
         if (activeIsBuiltin) return; // Built-ins are read-only
@@ -486,17 +530,16 @@
         <p class="text-sm text-zam-textPrimary mb-2">
             {t("themeColorEditor.presets")}
         </p>
-        <div class="flex flex-col gap-1">
+        <div>
             {#each allPresetNames as name (name)}
                 {@const isBuiltin = isBuiltinPreset(name)}
                 {@const isActive = name === activePresetName}
                 {@const isRenaming = renamingName === name}
                 <div
-                    class="flex items-center gap-2 px-3 py-2 rounded {isActive
-                        ? 'bg-zam-accent/20 border border-zam-accent'
-                        : 'border border-zam-divider hover:bg-zam-messageHover'} transition-colors {isRenaming
+                    class="setting-row gap-2 {isRenaming
                         ? ''
-                        : 'cursor-pointer'}"
+                        : 'cursor-pointer hover:bg-zam-messageHover'}"
+                    aria-pressed={isActive}
                     onclick={(e) => {
                         if (isRenaming) return;
                         // A click on a control in the row (rename ✎ / delete) must
@@ -560,9 +603,14 @@
                         <span class="flex-1 text-sm text-zam-textPrimary"
                             >{name}</span
                         >
+                        {#if isActive}
+                            <Check
+                                size={16}
+                                class="flex-shrink-0 text-zam-accent"
+                            />
+                        {/if}
                         {#if isBuiltin}
-                            <span
-                                class="px-2 py-0.5 rounded bg-zam-raised text-xs text-zam-textMuted"
+                            <span class="text-xs text-zam-textMuted"
                                 >{t("common.default")}</span
                             >
                         {:else if deletePending === name}
@@ -658,190 +706,44 @@
             {t("themeColorEditor.colors")}
         </p>
 
-        <!-- Backgrounds -->
-        <div class="mb-4">
-            <p
-                class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide mb-2"
-            >
-                {t("themeColorEditor.backgrounds")}
-            </p>
-            <div>
-                {#each THEME_TOKENS.filter( (t) => ["background", "backgroundSecondary", "backgroundTertiary", "backgroundHover", "backgroundSelected", "backgroundRaised", "backgroundRaisedInSheet"].includes(t.key) ) as token}
-                    <SettingRow title={token.label}>
+        {#each colorGroups as group (group.title)}
+            <div class="mb-4">
+                <p
+                    class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide mb-2"
+                >
+                    {group.title}
+                </p>
+                {#each THEME_TOKENS.filter( (token) => group.keys.includes(token.key) ) as token (token.key)}
+                    <SettingRow
+                        title={token.label}
+                        controlId="theme-color-{token.key}"
+                    >
+                        {#if token.key in draft && !activeIsBuiltin}
+                            <button
+                                type="button"
+                                class="p-1.5 rounded text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover transition-colors"
+                                onclick={() => resetColor(token.key)}
+                                title={t("themeColorEditor.resetToDefault")}
+                            >
+                                <RotateCcw size={16} />
+                            </button>
+                        {/if}
+                        <span class="text-xs text-zam-textMuted font-mono"
+                            >{effective[token.key]}</span
+                        >
                         <input
                             type="color"
+                            id="theme-color-{token.key}"
                             value={effective[token.key]}
                             oninput={(e) =>
                                 setColor(token.key, e.currentTarget.value)}
                             disabled={activeIsBuiltin}
-                            class="w-10 h-8 rounded {activeIsBuiltin
-                                ? 'opacity-60 cursor-not-allowed'
-                                : 'cursor-pointer'}"
+                            class="color-swatch flex-shrink-0"
                         />
-                        <span class="text-xs text-zam-textMuted font-mono w-20"
-                            >{effective[token.key]}</span
-                        >
-                        <button
-                            type="button"
-                            class="px-2 py-1 rounded text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover disabled:opacity-30 transition-colors"
-                            onclick={() => resetColor(token.key)}
-                            disabled={activeIsBuiltin}
-                            title={t("themeColorEditor.resetToDefault")}
-                        >
-                            <X size={14} />
-                        </button>
                     </SettingRow>
                 {/each}
             </div>
-        </div>
-
-        <!-- Text -->
-        <div class="mb-4">
-            <p
-                class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide mb-2"
-            >
-                {t("themeColorEditor.text")}
-            </p>
-            <div>
-                {#each THEME_TOKENS.filter( (t) => ["textPrimary", "textSecondary", "textMuted"].includes(t.key) ) as token}
-                    <SettingRow title={token.label}>
-                        <input
-                            type="color"
-                            value={effective[token.key]}
-                            oninput={(e) =>
-                                setColor(token.key, e.currentTarget.value)}
-                            disabled={activeIsBuiltin}
-                            class="w-10 h-8 rounded {activeIsBuiltin
-                                ? 'opacity-60 cursor-not-allowed'
-                                : 'cursor-pointer'}"
-                        />
-                        <span class="text-xs text-zam-textMuted font-mono w-20"
-                            >{effective[token.key]}</span
-                        >
-                        <button
-                            type="button"
-                            class="px-2 py-1 rounded text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover disabled:opacity-30 transition-colors"
-                            onclick={() => resetColor(token.key)}
-                            disabled={activeIsBuiltin}
-                            title={t("themeColorEditor.resetToDefault")}
-                        >
-                            <X size={14} />
-                        </button>
-                    </SettingRow>
-                {/each}
-            </div>
-        </div>
-
-        <!-- Accents & semantics -->
-        <div class="mb-4">
-            <p
-                class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide mb-2"
-            >
-                {t("themeColorEditor.accentsSemantics")}
-            </p>
-            <div>
-                {#each THEME_TOKENS.filter( (t) => ["accent", "link", "danger", "positive", "warning", "buttonSecondary", "switchOff"].includes(t.key) ) as token}
-                    <SettingRow title={token.label}>
-                        <input
-                            type="color"
-                            value={effective[token.key]}
-                            oninput={(e) =>
-                                setColor(token.key, e.currentTarget.value)}
-                            disabled={activeIsBuiltin}
-                            class="w-10 h-8 rounded {activeIsBuiltin
-                                ? 'opacity-60 cursor-not-allowed'
-                                : 'cursor-pointer'}"
-                        />
-                        <span class="text-xs text-zam-textMuted font-mono w-20"
-                            >{effective[token.key]}</span
-                        >
-                        <button
-                            type="button"
-                            class="px-2 py-1 rounded text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover disabled:opacity-30 transition-colors"
-                            onclick={() => resetColor(token.key)}
-                            disabled={activeIsBuiltin}
-                            title={t("themeColorEditor.resetToDefault")}
-                        >
-                            <X size={14} />
-                        </button>
-                    </SettingRow>
-                {/each}
-            </div>
-        </div>
-
-        <!-- Presence -->
-        <div class="mb-4">
-            <p
-                class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide mb-2"
-            >
-                {t("themeColorEditor.presence")}
-            </p>
-            <div>
-                {#each THEME_TOKENS.filter( (t) => ["online", "idle", "dnd", "offline"].includes(t.key) ) as token}
-                    <SettingRow title={token.label}>
-                        <input
-                            type="color"
-                            value={effective[token.key]}
-                            oninput={(e) =>
-                                setColor(token.key, e.currentTarget.value)}
-                            disabled={activeIsBuiltin}
-                            class="w-10 h-8 rounded {activeIsBuiltin
-                                ? 'opacity-60 cursor-not-allowed'
-                                : 'cursor-pointer'}"
-                        />
-                        <span class="text-xs text-zam-textMuted font-mono w-20"
-                            >{effective[token.key]}</span
-                        >
-                        <button
-                            type="button"
-                            class="px-2 py-1 rounded text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover disabled:opacity-30 transition-colors"
-                            onclick={() => resetColor(token.key)}
-                            disabled={activeIsBuiltin}
-                            title={t("themeColorEditor.resetToDefault")}
-                        >
-                            <X size={14} />
-                        </button>
-                    </SettingRow>
-                {/each}
-            </div>
-        </div>
-
-        <!-- Details -->
-        <div class="mb-4">
-            <p
-                class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide mb-2"
-            >
-                {t("themeColorEditor.details")}
-            </p>
-            <div>
-                {#each THEME_TOKENS.filter( (t) => ["divider", "mention", "spoilerBackground", "ownBubbleBackground"].includes(t.key) ) as token}
-                    <SettingRow title={token.label}>
-                        <input
-                            type="color"
-                            value={effective[token.key]}
-                            oninput={(e) =>
-                                setColor(token.key, e.currentTarget.value)}
-                            disabled={activeIsBuiltin}
-                            class="w-10 h-8 rounded {activeIsBuiltin
-                                ? 'opacity-60 cursor-not-allowed'
-                                : 'cursor-pointer'}"
-                        />
-                        <span class="text-xs text-zam-textMuted font-mono w-20"
-                            >{effective[token.key]}</span
-                        >
-                        <button
-                            type="button"
-                            class="px-2 py-1 rounded text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover disabled:opacity-30 transition-colors"
-                            onclick={() => resetColor(token.key)}
-                            disabled={activeIsBuiltin}
-                            title={t("themeColorEditor.resetToDefault")}
-                        >
-                            <X size={14} />
-                        </button>
-                    </SettingRow>
-                {/each}
-            </div>
-        </div>
+        {/each}
     </div>
 
     <!-- Theme font: carried in the theme code, saved to the user's own server -->

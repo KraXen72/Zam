@@ -239,11 +239,9 @@
                                 {field.description}
                             </p>
                         {/if}
-                        <div class="space-y-2">
+                        <div>
                             {#each rowsOf(field.key) as row, i (i)}
-                                <div
-                                    class="flex items-start gap-2 p-2 rounded bg-zam-raised"
-                                >
+                                <div class="setting-row items-start gap-2 py-2">
                                     <div class="flex-1 min-w-0 space-y-2">
                                         {#each field.fields as sub (sub.key)}
                                             {#if sub.type === "toggle"}

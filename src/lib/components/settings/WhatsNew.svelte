@@ -69,7 +69,7 @@
         </p>
     {:else}
         {#if current}
-            <div class="setting-row block">
+            <div class="setting-row setting-row-tall">
                 <p class="text-sm font-semibold text-zam-textPrimary mb-1">
                     {current.name}
                     {#if formatDate(current.published_at)}
@@ -82,7 +82,7 @@
             </div>
         {/if}
         {#each older as r (r.tag_name)}
-            <details class="setting-row block">
+            <details class="setting-row setting-row-tall">
                 <summary
                     class="text-sm text-zam-textPrimary cursor-pointer select-none"
                     ><DisclosureArrow />

@@ -3616,6 +3616,7 @@ export const en = {
     "videoTile.stopWatching": "Stop watching",
 
     // src/lib/components/settings/VoiceAudioSettings.svelte
+    "voiceAudioSettings.device": "Device",
     "voiceAudioSettings.inputDevice": "Input device",
     "voiceAudioSettings.savedMicrophoneNotFoundUsingThe":
         "Saved microphone not found - using the default until it returns.",

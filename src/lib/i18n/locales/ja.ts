@@ -3260,6 +3260,7 @@ const messages: Partial<Record<MessageKey, string>> = {
     "videoTile.exitFullscreen": "全画面を終了",
     "videoTile.pictureInPicture": "ピクチャーインピクチャー",
     "videoTile.exitPictureInPicture": "ピクチャーインピクチャーを終了",
+    "voiceAudioSettings.device": "デバイス",
     "voiceAudioSettings.inputDevice": "入力デバイス",
     "videoTile.stopWatching": "視聴をやめる",
     "videoTile.watchStream": "配信を見る",

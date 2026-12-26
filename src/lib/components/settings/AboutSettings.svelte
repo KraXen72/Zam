@@ -374,7 +374,7 @@
 {/snippet}
 
 {#snippet updaterStatus(v: UpdateStatusView, autoDesc: string)}
-    <div class="setting-row block space-y-2">
+    <div class="setting-row setting-row-tall space-y-2">
         <p class="text-sm text-zam-textMuted">{v.label}</p>
         {#if v.percent !== null}
             <div

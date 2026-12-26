@@ -752,9 +752,9 @@
             <SettingRow
                 title={t("notificationSettings.pushServiceLabel")}
                 hint={t("notificationSettings.pushServiceDescription")}
-                stacked
             >
                 <Select
+                    variant="row"
                     label={t("notificationSettings.pushService")}
                     value={pushSelectValue}
                     disabled={pushSwitching}
@@ -807,11 +807,9 @@
             >
                 {t("notificationSettings.iosPushTitle")}
             </p>
-            <SettingRow
-                title={t("notificationSettings.iosPushModeLabel")}
-                stacked
-            >
+            <SettingRow title={t("notificationSettings.iosPushModeLabel")}>
                 <Select
+                    variant="row"
                     label={t("notificationSettings.iosPushModeLabel")}
                     value={iosMode}
                     disabled={iosPushSaving}
@@ -833,7 +831,7 @@
             </SettingRow>
 
             {#if iosMode === "bark"}
-                <div class="setting-row block space-y-2">
+                <div class="setting-row setting-row-tall space-y-2">
                     <p class="text-sm text-zam-textPrimary">
                         {t("notificationSettings.iosPushBarkUrlLabel")}
                     </p>
@@ -865,7 +863,7 @@
                     </button>
                 </div>
             {:else if iosMode === "ntfy"}
-                <div class="setting-row block space-y-2">
+                <div class="setting-row setting-row-tall space-y-2">
                     <p class="text-sm text-zam-textPrimary">
                         {t("notificationSettings.iosPushNtfyUrlLabel")}
                     </p>
@@ -907,7 +905,7 @@
                     </button>
                 </div>
             {:else if iosMode === "pwa"}
-                <div class="setting-row block space-y-2">
+                <div class="setting-row setting-row-tall space-y-2">
                     <p class="text-xs text-zam-textMuted">
                         {t("notificationSettings.iosPushPwaDescription")}
                     </p>
@@ -995,31 +993,29 @@
             {/if}
 
             {#if iosMode === "bark" || iosMode === "ntfy"}
-                <div class="setting-row block space-y-3">
-                    <SettingRow
-                        title={t(
+                <SettingRow
+                    title={t(
+                        "notificationSettings.iosPushSendUnencryptedLabel",
+                    )}
+                    hint={t(
+                        "notificationSettings.iosPushSendUnencryptedDescription",
+                    )}
+                >
+                    {#snippet details()}
+                        <p class="mt-1 text-xs text-zam-warning">
+                            {t(
+                                "notificationSettings.iosPushSendUnencryptedWarning",
+                            )}
+                        </p>
+                    {/snippet}
+                    <ToggleSwitch
+                        checked={iosSendUnencrypted}
+                        onChange={toggleIosSendUnencrypted}
+                        label={t(
                             "notificationSettings.iosPushSendUnencryptedLabel",
                         )}
-                        hint={t(
-                            "notificationSettings.iosPushSendUnencryptedDescription",
-                        )}
-                    >
-                        <ToggleSwitch
-                            checked={iosSendUnencrypted}
-                            onChange={toggleIosSendUnencrypted}
-                            label={t(
-                                "notificationSettings.iosPushSendUnencryptedLabel",
-                            )}
-                        />
-                    </SettingRow>
-                    <div
-                        class="rounded-md p-3 bg-zam-warning/20 border border-zam-warning/40 text-xs text-zam-textPrimary"
-                    >
-                        {t(
-                            "notificationSettings.iosPushSendUnencryptedWarning",
-                        )}
-                    </div>
-                </div>
+                    />
+                </SettingRow>
             {/if}
 
             <p class="text-xs text-zam-textMuted mt-2" aria-live="polite">
@@ -1101,9 +1097,9 @@
         <SettingRow
             title={t("notificationSettings.quietOnMyOtherDevices")}
             hint={t("notificationSettings.whileYouReActivelyUsingOne")}
-            stacked
         >
             <Select
+                variant="row"
                 label={t("notificationSettings.quietOnMyOtherDevices")}
                 value={graceIsCustom
                     ? CUSTOM_OPTION

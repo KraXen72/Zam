@@ -37,9 +37,9 @@
             {t("blockedUsersSettings.youHavenTBlockedAnyone")}
         </p>
     {:else}
-        <div class="space-y-1">
+        <div>
             {#each userIds as userId (userId)}
-                <div class="flex items-center gap-3 p-2 rounded bg-zam-raised">
+                <div class="setting-row">
                     <Avatar
                         src={null}
                         name={userId.replace(/^@/, "")}

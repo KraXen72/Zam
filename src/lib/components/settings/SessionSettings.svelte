@@ -261,7 +261,7 @@
                   ownDevice: true,
               })
         : null}
-    <div class="rounded bg-zam-raised px-4 py-3 space-y-3">
+    <div class="setting-row setting-row-tall space-y-3">
         <div class="flex items-start justify-between gap-3">
             <div class="min-w-0 flex-1">
                 {#if renamingId === device.deviceId}
@@ -294,28 +294,25 @@
                         class="text-sm font-medium text-zam-textPrimary truncate"
                     >
                         {device.displayName || device.deviceId}
-                        {#if isCurrent}<span
-                                class="ms-1.5 px-1.5 py-0.5 rounded text-[10px] font-semibold uppercase bg-zam-accent/20 text-zam-accent"
+                        {#if isCurrent}<span class="ms-1.5 chip text-zam-accent"
                                 >{t("sessionSettings.current")}</span
                             >{/if}
                         {#if isCurrent && cryptoActive}
                             <span
-                                class="ms-1.5 px-1.5 py-0.5 rounded text-[10px] font-semibold uppercase {badge?.tone ===
-                                'verified'
-                                    ? 'bg-zam-online/20 text-zam-online'
+                                class="ms-1.5 chip {badge?.tone === 'verified'
+                                    ? 'text-zam-online'
                                     : badge?.tone === 'warning'
-                                      ? 'bg-zam-warning/20 text-zam-warning'
-                                      : 'bg-zam-messageHover text-zam-textMuted'}"
+                                      ? 'text-zam-warning'
+                                      : 'text-zam-textMuted'}"
                                 >{badge?.label ?? t("common.checking")}</span
                             >
                         {:else if !isCurrent && badge}
                             <span
-                                class="ms-1.5 px-1.5 py-0.5 rounded text-[10px] font-semibold uppercase {badge.tone ===
-                                'verified'
-                                    ? 'bg-zam-online/20 text-zam-online'
+                                class="ms-1.5 chip {badge.tone === 'verified'
+                                    ? 'text-zam-online'
                                     : badge.tone === 'warning'
-                                      ? 'bg-zam-warning/20 text-zam-warning'
-                                      : 'bg-zam-messageHover text-zam-textMuted'}"
+                                      ? 'text-zam-warning'
+                                      : 'text-zam-textMuted'}"
                                 >{badge.label}</span
                             >
                         {/if}
@@ -421,9 +418,9 @@
                 >{t("sessionSettings.encryption")}</span
             >
             <span
-                class="px-1.5 py-0.5 rounded text-[10px] font-semibold uppercase {cryptoActive
-                    ? 'bg-zam-accent/20 text-zam-accent'
-                    : 'bg-zam-messageHover text-zam-textMuted'}"
+                class="chip {cryptoActive
+                    ? 'text-zam-accent'
+                    : 'text-zam-textMuted'}"
                 >{cryptoActive
                     ? t("sessionSettings.active")
                     : t("sessionSettings.unavailable")}</span
@@ -518,7 +515,7 @@
                 {t("sessionSettings.noOtherSessionsYouReOnly")}
             </p>
         {:else}
-            <div class="space-y-2">
+            <div>
                 {#each others as device (device.deviceId)}
                     {@render deviceRow(device, false)}
                 {/each}

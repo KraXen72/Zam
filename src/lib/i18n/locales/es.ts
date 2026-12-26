@@ -3662,6 +3662,7 @@ const messages: Partial<Record<MessageKey, string>> = {
     "videoTile.stopWatching": "Dejar de ver",
 
     // src/lib/components/settings/VoiceAudioSettings.svelte
+    "voiceAudioSettings.device": "Dispositivo",
     "voiceAudioSettings.inputDevice": "Dispositivo de entrada",
     "voiceAudioSettings.savedMicrophoneNotFoundUsingThe":
         "No se encuentra el micrófono guardado; se usa el predeterminado hasta que vuelva.",

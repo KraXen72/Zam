@@ -266,9 +266,9 @@
     {/if}
 
     {#if error}<p class="text-sm text-zam-danger">{error}</p>{/if}
-    <div class="space-y-1.5">
+    <div>
         {#each items as item (item.shortcode)}
-            <div class="flex items-center gap-3 p-2 rounded bg-zam-raised">
+            <div class="setting-row">
                 <div
                     class="w-12 h-12 rounded bg-zam-backgroundSecondary flex-shrink-0 overflow-hidden flex items-center justify-center"
                 >

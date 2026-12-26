@@ -578,7 +578,7 @@ export const SETTINGS_SEARCH_INDEX: readonly SettingsSearchEntry[] = [
             "hide edits",
             "privacy",
         ],
-        anchor: "notif-privacy",
+        anchor: "edit-history",
     },
     {
         tab: "privacy",
