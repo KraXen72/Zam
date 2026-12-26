@@ -122,6 +122,7 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(GitRefsPlugin.class);
         registerPlugin(NativeVaultPlugin.class);
         registerPlugin(FolderPickerPlugin.class);
+        registerPlugin(GalleryPlugin.class);
         bridgeStarted = true;
         inOnCreate = true;
         try {

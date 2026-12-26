@@ -264,8 +264,11 @@ features rarely branch on them:
 | `FormDialog`, `ConfirmDialog` | bottom sheet                                  | `ModalDialog`       |
 | `Select`                      | a value that opens a sheet                    | native `<select>`   |
 | `SettingRow`, `GroupRow`      | grouped rows; wide controls go below the text | grouped rows        |
-| `FullPage`, `PhonePages`      | full page that slides in                      | the caller's dialog |
+| `FullPage`, `PhonePages`      | full page                                     | the caller's dialog |
 
+- **Attachments.** In the Android and iOS apps the composer's "+" opens a sheet with the phone's
+  photos (`GalleryGrid`, `nativeGallery.ts`, `GalleryPlugin` on both platforms). Browsers cannot
+  list photos, so they get the desktop options menu, as does an older app without the plugin.
 - **Colours.** Rows, fields and cards use `zam-raised` on a page and `zam-raisedInSheet` in a sheet.
   In the AMOLED theme the other surfaces are all `#000000`, so a part without these is invisible.
 - **Hover.** On touchscreens `hover:` styles apply while the finger is down, and `group-hover:` never

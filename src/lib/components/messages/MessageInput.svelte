@@ -1,5 +1,10 @@
 <script lang="ts">
     import { hiddenSender } from "$lib/stores/softIgnore.svelte";
+    import {
+        galleryAvailable,
+        readGalleryFile,
+        type GalleryItem,
+    } from "$lib/nativeGallery";
     import { watchKeyboardInset } from "$lib/actions/aboveKeyboard";
     import Portal from "$lib/components/ui/Portal.svelte";
     import BottomSheet from "$lib/components/ui/BottomSheet.svelte";
@@ -3007,7 +3012,39 @@
         }
     }
 
-    function enqueueFile(file: File, defaultName?: string, direct = false) {
+    // Queue ids of the photos picked in the attachment sheet, by address.
+    let galleryPicks = $state<Record<string, string>>({});
+
+    function isGalleryItemPicked(uri: string): boolean {
+        const id = galleryPicks[uri];
+        return !!id && getFileQueue(effComposerKey).some((q) => q.id === id);
+    }
+
+    async function toggleGalleryItem(item: GalleryItem) {
+        if (isGalleryItemPicked(item.uri)) {
+            removeFromQueue(galleryPicks[item.uri]);
+            delete galleryPicks[item.uri];
+            return;
+        }
+        const key = effComposerKey;
+        try {
+            const file = await readGalleryFile(item);
+            if (key !== effComposerKey) return;
+            // The sheet stays open for more, so the keyboard must not come up.
+            const queued = enqueueFile(file, undefined, false, false);
+            if (queued) galleryPicks[item.uri] = queued.id;
+        } catch (err) {
+            console.error("[zam] could not read a photo", err);
+            showErrorToast(t("gallery.readFailed", { name: item.name ?? "" }));
+        }
+    }
+
+    function enqueueFile(
+        file: File,
+        defaultName?: string,
+        direct = false,
+        focus = true,
+    ): QueuedFile | undefined {
         // Attachments are not offered while editing a message.
         if (activeEdit) return;
         const name = file.name || defaultName || "file";
@@ -3033,7 +3070,8 @@
         // Look up the upload size limit now, while the user is still writing,
         // so its round trip isn't added to the send (slow links: Tor).
         void getMediaUploadSizeLimit();
-        textareaEl?.focus();
+        if (focus) textareaEl?.focus();
+        return queued;
     }
 
     /** Percent of a queued file's pre-upload sent so far (0 before the first
@@ -3300,6 +3338,8 @@
         onAddWidget={canAddWidget
             ? () => openAddWidgetDialog(roomId)
             : undefined}
+        {isGalleryItemPicked}
+        onToggleGalleryItem={toggleGalleryItem}
     />
 {/snippet}
 
@@ -3823,7 +3863,7 @@
                 >
                     <Plus size={20} />
                 </button>
-                {#if showActionsMenu && interfaceState.isMobile}
+                {#if showActionsMenu && interfaceState.isMobile && galleryAvailable()}
                     <Portal>
                         <BottomSheet onClose={closeModal}>
                             {@render actionsMenu("sheet")}

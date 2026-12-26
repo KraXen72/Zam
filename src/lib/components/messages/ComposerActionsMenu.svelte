@@ -10,19 +10,22 @@
         CalendarClock,
         ChartColumn,
         Clock,
-        File,
+        FileText,
         Gamepad2,
         Image,
         LayoutGrid,
         MapPin,
+        Menu,
         MessageSquareText,
         Mic,
         Send,
     } from "lucide-svelte";
+    import GalleryGrid from "$lib/components/messages/GalleryGrid.svelte";
+    import type { GalleryItem } from "$lib/nativeGallery";
     import type { IconComponent } from "$lib/utils/settingsIcons";
 
     interface Props {
-        /** `sheet`: large buttons and a grid, for a bottom sheet on phones. */
+        /** `sheet`: the photo grid and a bar of buttons, in the phone apps. */
         layout?: "menu" | "sheet";
         roomId: string;
         onClose: () => void;
@@ -41,6 +44,9 @@
         onScheduleMessage?: () => void;
         /** Set only when the user may manage the room's widgets. */
         onAddWidget?: () => void;
+        /** For the photo grid of the sheet. */
+        isGalleryItemPicked?: (uri: string) => boolean;
+        onToggleGalleryItem?: (item: GalleryItem) => Promise<void>;
     }
     let {
         layout = "menu",
@@ -59,6 +65,8 @@
         onInsertTimestamp,
         onScheduleMessage,
         onAddWidget,
+        isGalleryItemPicked,
+        onToggleGalleryItem,
     }: Props = $props();
 
     const FALLBACK_ICON =
@@ -204,65 +212,62 @@
             roomId,
         ).map((item) => ({ ...item, icon: item.icon || FALLBACK_ICON }));
     });
-    // How the sheet shows each action: a shorter name and a coloured icon.
-    const SHEET_LOOK: Record<
-        string,
-        { icon: IconComponent; color?: string; label?: string }
-    > = {
-        upload: { icon: File, label: t("composerActionsMenu.files") },
-        photos: { icon: Image },
-        camera: { icon: Camera },
-        voice: {
-            icon: Mic,
-            color: "text-zam-danger",
-            label: t("composerActionsMenu.voiceMessage"),
-        },
-        poll: {
-            icon: ChartColumn,
-            color: "text-zam-accent",
-            label: t("composerActionsMenu.poll"),
-        },
-        location: {
-            icon: MapPin,
-            color: "text-zam-online",
-            label: t("composerActionsMenu.location"),
-        },
-        thread: {
-            icon: MessageSquareText,
-            color: "text-zam-accent",
-            label: t("composerActionsMenu.thread"),
-        },
-        timestamp: {
-            icon: Clock,
-            color: "text-zam-idle",
-            label: t("composerActionsMenu.timestamp"),
-        },
-        schedule: { icon: CalendarClock, color: "text-zam-idle" },
-        sound: { icon: AudioLines, color: "text-zam-online" },
-        "invite-game": { icon: Gamepad2 },
-        widget: { icon: LayoutGrid, label: t("composerActionsMenu.widget") },
-        direct: { icon: Send },
+    const SHEET_ICONS: Record<string, IconComponent> = {
+        voice: Mic,
+        poll: ChartColumn,
+        location: MapPin,
+        timestamp: Clock,
+        schedule: CalendarClock,
+        sound: AudioLines,
+        "invite-game": Gamepad2,
+        widget: LayoutGrid,
+        direct: Send,
+        thread: MessageSquareText,
     };
-    const LARGE_KEYS = ["upload", "photos", "camera"];
-    const SMALL_KEYS = Object.keys(SHEET_LOOK).filter(
-        (key) => !LARGE_KEYS.includes(key),
-    );
+    // These are in the bar at the bottom of the sheet.
+    const BAR_KEYS = ["photos", "upload", "camera"];
 
     type Item = (typeof items)[number];
+    // A plugin may use any key, so only the built-in actions have one here.
     const keyOf = (item: Item) => ("entryId" in item ? "" : item.key);
+    const byKey = (key: string) => items.find((item) => keyOf(item) === key);
+    const moreItems = $derived(
+        items.filter((item) => !BAR_KEYS.includes(keyOf(item))),
+    );
 
-    function inOrder(keys: string[]): Item[] {
-        return keys.flatMap(
-            (key) => items.find((item) => keyOf(item) === key) ?? [],
-        );
+    let sheetTab = $state<"photos" | "more">("photos");
+
+    interface BarButton {
+        label: string;
+        icon: IconComponent;
+        /** Set for a button that switches the page above. */
+        tab?: "photos" | "more";
+        run: () => void;
     }
 
-    const largeItems = $derived(inOrder(LARGE_KEYS));
-    const smallItems = $derived([
-        ...inOrder(SMALL_KEYS),
-        // plugin actions come last
-        ...items.filter((item) => !(keyOf(item) in SHEET_LOOK)),
-    ]);
+    const barButtons = $derived.by(() => {
+        const action = (key: string, icon: IconComponent): BarButton[] => {
+            const item = byKey(key);
+            if (!item) return [];
+            return [{ label: item.label, icon, run: () => choose(item.run) }];
+        };
+        return [
+            {
+                label: t("composerActionsMenu.photosAndVideos"),
+                icon: Image,
+                tab: "photos",
+                run: () => (sheetTab = "photos"),
+            } satisfies BarButton,
+            ...action("upload", FileText),
+            ...action("camera", Camera),
+            {
+                label: t("composerActionsMenu.more"),
+                icon: Menu,
+                tab: "more",
+                run: () => (sheetTab = "more"),
+            } satisfies BarButton,
+        ];
+    });
 
     function choose(run: () => void | Promise<void>) {
         // Close this menu FIRST — it shares the single modal slot, so if `run`
@@ -281,50 +286,64 @@
     }
 </script>
 
-{#snippet sheetIcon(item: Item, color: string)}
-    {@const look = SHEET_LOOK[keyOf(item)]}
-    {#if look}
-        <look.icon size={20} class="flex-shrink-0 {color}" />
-    {:else}
-        <svg
-            class="w-5 h-5 text-zam-textMuted flex-shrink-0"
-            fill="currentColor"
-            viewBox="0 0 24 24"><path d={item.icon} /></svg
-        >
-    {/if}
-{/snippet}
-
 {#if layout === "sheet"}
-    <div role="menu" class="px-3 pb-2">
-        <div class="grid grid-cols-2 gap-x-2 px-1 pb-2">
-            {#each smallItems as item ("entryId" in item ? item.entryId : item.key)}
-                {@const look = SHEET_LOOK[keyOf(item)]}
+    <div class="relative h-[58vh]">
+        {#if sheetTab === "photos" && onToggleGalleryItem && isGalleryItemPicked}
+            <GalleryGrid
+                isPicked={isGalleryItemPicked}
+                onToggle={onToggleGalleryItem}
+            />
+        {:else}
+            <div
+                class="h-full overflow-y-auto overscroll-contain scrollbar-hide px-3 pb-20"
+            >
+                <div role="menu" class="row-group">
+                    {#each moreItems as item ("entryId" in item ? item.entryId : item.key)}
+                        {@const Icon = SHEET_ICONS[keyOf(item)]}
+                        <button
+                            role="menuitem"
+                            onclick={() => choose(item.run)}
+                            class="min-h-12 flex items-center gap-3 px-3.5 text-start text-[15px] text-zam-textPrimary active:brightness-125"
+                        >
+                            {#if Icon}
+                                <Icon
+                                    size={20}
+                                    class="flex-shrink-0 text-zam-textMuted"
+                                />
+                            {:else}
+                                <svg
+                                    class="w-5 h-5 text-zam-textMuted flex-shrink-0"
+                                    fill="currentColor"
+                                    viewBox="0 0 24 24"
+                                    ><path d={item.icon} /></svg
+                                >
+                            {/if}
+                            <span class="min-w-0 truncate">{item.label}</span>
+                        </button>
+                    {/each}
+                </div>
+            </div>
+        {/if}
+        <div
+            class="absolute bottom-2 inset-x-4 h-14 flex overflow-hidden rounded-xl bg-zam-backgroundSecondary border border-zam-divider shadow-xl"
+        >
+            {#each barButtons as button (button.label)}
                 <button
-                    role="menuitem"
-                    onclick={() => choose(item.run)}
-                    class="min-w-0 h-11 flex items-center gap-3 rounded text-start text-[15px] text-zam-textPrimary active:bg-zam-messageHover"
+                    type="button"
+                    onclick={button.run}
+                    aria-label={button.label}
+                    aria-current={button.tab === sheetTab ? "true" : undefined}
+                    class="relative flex-1 min-w-0 grid place-items-center focus-visible:-outline-offset-2 active:bg-zam-messageHover {button.tab ===
+                    sheetTab
+                        ? 'text-zam-textPrimary'
+                        : 'text-zam-textMuted'}"
                 >
-                    {@render sheetIcon(
-                        item,
-                        look?.color ?? "text-zam-textMuted",
-                    )}
-                    <span class="min-w-0 truncate"
-                        >{look?.label ?? item.label}</span
-                    >
-                </button>
-            {/each}
-        </div>
-        <div class="attachment-buttons flex gap-0.5">
-            {#each largeItems as item (keyOf(item))}
-                <button
-                    role="menuitem"
-                    onclick={() => choose(item.run)}
-                    class="flex-1 min-w-0 h-16 flex flex-col items-center justify-center gap-1.5 rounded bg-zam-raisedInSheet text-xs font-medium text-zam-textPrimary active:brightness-125"
-                >
-                    {@render sheetIcon(item, "")}
-                    <span class="max-w-full truncate px-1"
-                        >{SHEET_LOOK[keyOf(item)].label ?? item.label}</span
-                    >
+                    <button.icon size={24} />
+                    {#if button.tab === sheetTab}
+                        <span
+                            class="absolute bottom-0 inset-x-0 h-[3px] bg-zam-textPrimary"
+                        ></span>
+                    {/if}
                 </button>
             {/each}
         </div>
@@ -350,16 +369,3 @@
         {/each}
     </div>
 {/if}
-
-<style>
-    /* the corners of a group of rows, turned on its side */
-    .attachment-buttons > :first-child {
-        border-start-start-radius: 16px;
-        border-end-start-radius: 16px;
-    }
-
-    .attachment-buttons > :last-child {
-        border-start-end-radius: 16px;
-        border-end-end-radius: 16px;
-    }
-</style>

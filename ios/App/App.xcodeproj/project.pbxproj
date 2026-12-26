@@ -18,6 +18,7 @@
 		4698995155174952B6D135FB /* CallServicePlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = 55DDFE53459043F899B833C0 /* CallServicePlugin.swift */; };
 		8229C5257BDFAF14ABC508E9 /* AppBadgePlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = 16DFE25E26C85F9ECD7882BE /* AppBadgePlugin.swift */; };
 		A1F000010000000000000001 /* FolderPickerPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1F000020000000000000001 /* FolderPickerPlugin.swift */; };
+		D0FD61AEB9FA4D2399EAC8B4 /* GalleryPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = E082FC44FA9E4129BD8E15B6 /* GalleryPlugin.swift */; };
 		A1F000010000000000000002 /* GitRefsPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1F000020000000000000002 /* GitRefsPlugin.swift */; };
 		A1F000010000000000000003 /* NativeVaultPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1F000020000000000000003 /* NativeVaultPlugin.swift */; };
 		A1F000010000000000000004 /* NativeVaultStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1F000020000000000000004 /* NativeVaultStore.swift */; };
@@ -68,6 +69,7 @@
 		55DDFE53459043F899B833C0 /* CallServicePlugin.swift */ = {isa = PBXFileReference; name = "CallServicePlugin.swift"; path = "CallServicePlugin.swift"; sourceTree = "<group>"; fileEncoding = 4; lastKnownFileType = sourcecode.swift; includeInIndex = 0; };
 		16DFE25E26C85F9ECD7882BE /* AppBadgePlugin.swift */ = {isa = PBXFileReference; name = "AppBadgePlugin.swift"; path = "AppBadgePlugin.swift"; sourceTree = "<group>"; fileEncoding = 4; lastKnownFileType = sourcecode.swift; includeInIndex = 0; };
 		A1F000020000000000000001 /* FolderPickerPlugin.swift */ = {isa = PBXFileReference; name = "FolderPickerPlugin.swift"; path = "FolderPickerPlugin.swift"; sourceTree = "<group>"; fileEncoding = 4; lastKnownFileType = sourcecode.swift; includeInIndex = 0; };
+		E082FC44FA9E4129BD8E15B6 /* GalleryPlugin.swift */ = {isa = PBXFileReference; name = "GalleryPlugin.swift"; path = "GalleryPlugin.swift"; sourceTree = "<group>"; fileEncoding = 4; lastKnownFileType = sourcecode.swift; includeInIndex = 0; };
 		A1F000020000000000000002 /* GitRefsPlugin.swift */ = {isa = PBXFileReference; name = "GitRefsPlugin.swift"; path = "GitRefsPlugin.swift"; sourceTree = "<group>"; fileEncoding = 4; lastKnownFileType = sourcecode.swift; includeInIndex = 0; };
 		A1F000020000000000000003 /* NativeVaultPlugin.swift */ = {isa = PBXFileReference; name = "NativeVaultPlugin.swift"; path = "NativeVaultPlugin.swift"; sourceTree = "<group>"; fileEncoding = 4; lastKnownFileType = sourcecode.swift; includeInIndex = 0; };
 		A1F000020000000000000004 /* NativeVaultStore.swift */ = {isa = PBXFileReference; name = "NativeVaultStore.swift"; path = "NativeVaultStore.swift"; sourceTree = "<group>"; fileEncoding = 4; lastKnownFileType = sourcecode.swift; includeInIndex = 0; };
@@ -188,6 +190,7 @@
 				CB6A159E12884E8AA245E349 /* DebugToolsPlugin.swift */,
 				850B57170C044F81B7830FFF /* FileTransferPlugin.swift */,
 				A1F000020000000000000001 /* FolderPickerPlugin.swift */,
+				E082FC44FA9E4129BD8E15B6 /* GalleryPlugin.swift */,
 				A1F000020000000000000002 /* GitRefsPlugin.swift */,
 				7898333862204EAC98635277 /* HistoryPrefetchPlugin.swift */,
 				895E88407B0C46139A625CD4 /* HistoryPrefetchStore.swift */,
@@ -415,6 +418,7 @@
 				C4A69F54E7A5448487D3762B /* DebugToolsPlugin.swift in Sources */,
 				B34F1B9ACC3D4AC395BF0078 /* FileTransferPlugin.swift in Sources */,
 				A1F000010000000000000001 /* FolderPickerPlugin.swift in Sources */,
+				D0FD61AEB9FA4D2399EAC8B4 /* GalleryPlugin.swift in Sources */,
 				A1F000010000000000000002 /* GitRefsPlugin.swift in Sources */,
 				8F6B2EE30D324C92A21092B8 /* HistoryPrefetchPlugin.swift in Sources */,
 				CF6178DAC38F4DE0A2E2A9AD /* HistoryPrefetchStore.swift in Sources */,

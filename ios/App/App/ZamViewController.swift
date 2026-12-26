@@ -29,6 +29,7 @@ class ZamViewController: CAPBridgeViewController {
         bridge?.registerPluginInstance(GitRefsPlugin())
         bridge?.registerPluginInstance(NativeVaultPlugin())
         bridge?.registerPluginInstance(FolderPickerPlugin())
+        bridge?.registerPluginInstance(GalleryPlugin())
         bridge?.registerPluginInstance(WebBundlePlugin())
         bridge?.registerPluginInstance(ScreenSharePlugin())
 
