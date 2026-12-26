@@ -228,6 +228,7 @@
         type MatrixLinkTarget,
     } from "$lib/utils/matrixLinks";
     import { eventPreviewText } from "$lib/utils/eventPreviewText";
+    import { splitInlineEmotes } from "$lib/utils/inlineEmotes";
     import {
         describeJoinTarget,
         needsJoinConsent,
@@ -2158,6 +2159,12 @@
             eventPreviewText(replyTarget)
         );
     });
+    const replyTargetParts = $derived(
+        splitInlineEmotes(
+            replyTargetBody ?? "",
+            replyTarget && displayContent(replyTarget).formatted_body,
+        ),
+    );
 
     // Sticker URL
     const stickerHttpUrl = $derived(() => {
@@ -4153,7 +4160,12 @@
                                     <span
                                         class="text-xs text-zam-textSecondary truncate opacity-80"
                                     >
-                                        {replyTargetBody}
+                                        {#each replyTargetParts as part, i (i)}{#if part.kind === "emote"}<img
+                                                    src={mxcToHttp(part.mxc)}
+                                                    alt={part.name}
+                                                    title={part.name}
+                                                    class="inline-block w-4 h-4 object-contain align-text-bottom"
+                                                />{:else}{part.text}{/if}{/each}
                                     </span>
                                 </div>
                             </button>
