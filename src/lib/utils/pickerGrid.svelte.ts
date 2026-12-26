@@ -21,8 +21,8 @@ const SECTION_GAP = 8; // mb-2 under each section's grid
 interface PickerGridOptions {
     /** The component's `$props.id()`, which the option ids start with. */
     listId: string;
-    /** The grid fits as many columns of about this width as it can. */
-    cellWidth: number;
+    /** The grid fits as many columns as it can with cells at least this wide. */
+    minimumCellSize: number;
     minimumColumns: number;
     search: () => string;
     clearSearch: () => void;
@@ -65,7 +65,7 @@ export function createPickerGrid(options: PickerGridOptions) {
                 gridWidth = width;
                 columns = Math.max(
                     options.minimumColumns,
-                    Math.floor(width / options.cellWidth),
+                    Math.floor((width + GAP) / (options.minimumCellSize + GAP)),
                 );
             }
             viewHeight = element.clientHeight;
@@ -140,9 +140,17 @@ export function createPickerGrid(options: PickerGridOptions) {
     // Rows are either a section header or one line of cells, each at a computed
     // `top`, so the scroll box is sized to the whole list while only the rows in
     // view are rendered.
-    const cellSize = $derived(
-        gridWidth > 0 ? (gridWidth - GAP * (columns - 1)) / columns : 0,
-    );
+    //
+    // Cells are a whole number of screen pixels: the browser rounds each edge of
+    // an image to a pixel, which would leave some a pixel narrower than tall.
+    const cellSize = $derived.by(() => {
+        if (gridWidth <= 0) return 0;
+        const exactSize = (gridWidth - GAP * (columns - 1)) / columns;
+        return (
+            Math.floor(exactSize * window.devicePixelRatio) /
+            window.devicePixelRatio
+        );
+    });
     const layout = $derived(
         buildGridLayout(options.sections(), options.optionKeys().length, {
             cols: columns,

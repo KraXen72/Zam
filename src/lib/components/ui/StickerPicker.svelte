@@ -172,7 +172,7 @@
     // Fits as many ~68px cells as the width allows.
     const grid = createPickerGrid({
         listId,
-        cellWidth: 68,
+        minimumCellSize: 72,
         minimumColumns: 4,
         search: () => search,
         clearSearch: () => (search = ""),
@@ -461,7 +461,7 @@
             id="{listId}-listbox"
             role={hasOptions ? "listbox" : undefined}
             aria-label={hasOptions ? t("common.stickers") : undefined}
-            class="relative flex-1 overflow-y-auto min-h-0 px-2 pb-2"
+            class="relative flex-1 overflow-y-auto [scrollbar-gutter:stable] min-h-0 px-2 pb-2"
         >
             {#if search && !hasOptions}
                 <p class="text-center text-zam-textMuted text-sm py-8">
@@ -480,8 +480,8 @@
                         </p>
                     {:else}
                         <div
-                            class="absolute inset-x-0 grid gap-1"
-                            style="top: {row.top}px; height: {grid.cellSize}px; grid-template-columns: repeat({grid.columns}, minmax(0, 1fr))"
+                            class="absolute inset-x-0 grid gap-y-1 justify-between"
+                            style="top: {row.top}px; height: {grid.cellSize}px; grid-template-columns: repeat({grid.columns}, {grid.cellSize}px)"
                         >
                             {#each indexRange(row.start, row.end) as idx (idx)}
                                 {@const s = flatItems[idx]}

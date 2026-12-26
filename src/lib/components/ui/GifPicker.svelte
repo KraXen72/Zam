@@ -768,7 +768,7 @@
         id="{listId}-listbox"
         role={hasOptions ? "listbox" : undefined}
         aria-label={hasOptions ? t("gifPicker.gifResults") : undefined}
-        class="flex-1 overflow-y-auto min-h-0 px-2 pb-2"
+        class="flex-1 overflow-y-auto [scrollbar-gutter:stable] min-h-0 px-2 pb-2"
     >
         {#if tab === "favourites"}
             {#if visibleFavourites.length === 0}

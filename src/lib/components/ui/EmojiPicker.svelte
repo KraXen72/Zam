@@ -401,7 +401,9 @@
     // Fits as many ~40px cells as the width allows.
     const grid = createPickerGrid({
         listId,
-        cellWidth: 40,
+        // An image in the cell is 8px smaller. Below 32px browsers draw the
+        // sheets' 128px cells from a quarter-size copy, which looks smudged.
+        minimumCellSize: 40,
         minimumColumns: 6,
         search: () => search,
         clearSearch: () => (search = ""),
@@ -613,7 +615,7 @@
         id="{listId}-listbox"
         role={hasOptions ? "listbox" : undefined}
         aria-label={hasOptions ? t("common.emoji") : undefined}
-        class="relative flex-1 overflow-y-auto min-h-0 px-2 pb-2"
+        class="relative flex-1 overflow-y-auto [scrollbar-gutter:stable] min-h-0 px-2 pb-2"
     >
         {#if search && !hasOptions && emojiData}
             <p class="text-center text-zam-textMuted text-sm py-8">
@@ -635,8 +637,8 @@
                     </p>
                 {:else}
                     <div
-                        class="absolute inset-x-0 grid gap-1"
-                        style="top: {row.top}px; height: {grid.cellSize}px; grid-template-columns: repeat({grid.columns}, minmax(0, 1fr))"
+                        class="absolute inset-x-0 grid gap-y-1 justify-between"
+                        style="top: {row.top}px; height: {grid.cellSize}px; grid-template-columns: repeat({grid.columns}, {grid.cellSize}px)"
                     >
                         {#each indexRange(row.start, row.end) as idx (idx)}
                             {@const item = flatItems[idx]}
