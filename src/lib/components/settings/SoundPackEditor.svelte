@@ -37,6 +37,7 @@
     import { roomsState } from "$lib/stores/rooms.svelte";
     import { showErrorToast, showToast } from "$lib/stores/toasts.svelte";
     import RenameInline from "$lib/components/ui/RenameInline.svelte";
+    import PackHeader from "$lib/components/ui/PackHeader.svelte";
     import PackUploadForm from "$lib/components/ui/PackUploadForm.svelte";
     import {
         MAX_SOUND_BYTES,
@@ -176,6 +177,12 @@
         newPackName = "";
         roomsState.roomsTick++;
         load();
+    }
+
+    function packSource(pack: SoundPack): string | undefined {
+        if (!pack.sourceName) return undefined;
+        if (!pack.inherited) return pack.sourceName;
+        return t("soundboard.inheritedFrom", { sourceName: pack.sourceName });
     }
 
     function soundKey(pack: SoundPack, sound: Sound): string {
@@ -580,23 +587,7 @@
     <div class="space-y-4">
         {#each packs as pack (pack.id)}
             <div>
-                <div class="setting-row flex-wrap gap-2">
-                    <div class="min-w-0 flex-1">
-                        <p
-                            class="text-sm font-semibold text-zam-textPrimary truncate"
-                        >
-                            {pack.name}
-                        </p>
-                        {#if pack.sourceName}
-                            <p class="text-xs text-zam-textMuted truncate">
-                                {pack.inherited
-                                    ? t("soundboard.inheritedFrom", {
-                                          sourceName: pack.sourceName,
-                                      })
-                                    : pack.sourceName}
-                            </p>
-                        {/if}
-                    </div>
+                <PackHeader name={pack.name} subtitle={packSource(pack)}>
                     {#if room}
                         <button
                             onclick={() => toggleGlobal(pack)}
@@ -653,7 +644,7 @@
                             </button>
                         {/if}
                     {/if}
-                </div>
+                </PackHeader>
                 {#each pack.sounds as sound (sound.name)}
                     <div class="setting-row">
                         <button
