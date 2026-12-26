@@ -3812,7 +3812,7 @@
         role="dialog"
         aria-modal="true"
         aria-labelledby="room-settings-title"
-        class="settings-dialog relative z-10 bg-zam-backgroundSecondary rounded-none md:rounded-xl shadow-2xl w-full max-w-2xl flex flex-col overflow-hidden h-[100dvh] md:h-[85dvh] pt-safe md:pt-0"
+        class="settings-dialog relative z-10 bg-zam-backgroundSecondary rounded-none md:rounded-xl shadow-2xl w-full max-w-4xl flex flex-col overflow-hidden h-[100dvh] md:h-[85dvh] pt-safe md:pt-0"
         use:focusTrap
         transition:pageSlide|global={{ enabled: interfaceState.isMobile }}
     >
