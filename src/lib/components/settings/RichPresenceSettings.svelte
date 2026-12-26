@@ -26,6 +26,7 @@
         setAppAllowed,
         syncRichPresence,
         syncWidgetPresence,
+        type KnownApp,
         type SteamDebugOutcome,
     } from "$lib/stores/richPresence.svelte";
 
@@ -243,6 +244,22 @@
             );
         return t("richPresence.lastPlayed", { when });
     };
+
+    /** How Zam learned about an app, for its row. */
+    function appSourceLabel(app: KnownApp): string {
+        if (app.source === "plugin") return t("richPresence.viaPlugin");
+        if (app.source === "widget") return t("richPresence.viaWidget");
+        if (app.source !== "arrpc") return t("richPresence.viaMatrix");
+        if (app.viaMedia) return t("richPresence.viaMedia");
+
+        const detected = [
+            app.viaRpc && t("richPresence.viaRpc"),
+            app.viaScan && t("richPresence.viaScan"),
+            app.viaSteam && t("richPresence.viaSteam"),
+        ].filter(Boolean);
+        if (detected.length > 0) return detected.join(" + ");
+        return t("richPresence.viaDiscord");
+    }
 </script>
 
 <div class="space-y-8">
@@ -623,36 +640,7 @@
                                     </p>
                                 {:else}
                                     <p class="text-xs text-zam-textMuted">
-                                        {app.source === "plugin"
-                                            ? t("richPresence.viaPlugin")
-                                            : app.source === "widget"
-                                              ? t("richPresence.viaWidget")
-                                              : app.source !== "arrpc"
-                                                ? t("richPresence.viaMatrix")
-                                                : app.viaMedia
-                                                  ? t("richPresence.viaMedia")
-                                                  : app.viaScan ||
-                                                      app.viaRpc ||
-                                                      app.viaSteam
-                                                    ? [
-                                                          app.viaRpc &&
-                                                              t(
-                                                                  "richPresence.viaRpc",
-                                                              ),
-                                                          app.viaScan &&
-                                                              t(
-                                                                  "richPresence.viaScan",
-                                                              ),
-                                                          app.viaSteam &&
-                                                              t(
-                                                                  "richPresence.viaSteam",
-                                                              ),
-                                                      ]
-                                                          .filter(Boolean)
-                                                          .join(" + ")
-                                                    : t(
-                                                          "richPresence.viaDiscord",
-                                                      )}
+                                        {appSourceLabel(app)}
                                         · {lastPlayed(app.lastSeen)}
                                     </p>
                                 {/if}

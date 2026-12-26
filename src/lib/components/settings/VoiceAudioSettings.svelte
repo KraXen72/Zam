@@ -259,6 +259,52 @@
         ),
     );
 
+    /** What the chosen noise suppression does, or why this device can't run it. */
+    function noiseSuppressionHint(): string {
+        const mode = settingsState.noiseSuppressionMode;
+
+        if (isPluginFilterKey(mode)) {
+            if (!dfSupported)
+                return t("voiceAudioSettings.nsPluginUnsupported");
+            if (!nsFilter) return t("voiceAudioSettings.nsPluginUnavailable");
+            if (!micFilterUsable(nsFilter))
+                return t("voiceAudioSettings.nsPluginCantRun");
+            return nsFilter.description ?? t("voiceAudioSettings.nsPluginHint");
+        }
+
+        if (mode === "fastenhancer" || mode === "fastenhancer-tiny") {
+            if (!feSupported)
+                return t("voiceAudioSettings.nsFastEnhancerUnsupported");
+            if (mode === "fastenhancer")
+                return t("voiceAudioSettings.nsFastEnhancerHint");
+            return t("voiceAudioSettings.nsFastEnhancerTinyHint");
+        }
+
+        if (mode === "rnnoise") {
+            if (!rnnSupported)
+                return t("voiceAudioSettings.nsRnnoiseUnsupported");
+            return t("voiceAudioSettings.nsRnnoiseHint");
+        }
+
+        if (mode === "deepfilter") {
+            if (!dfSupported)
+                return t("voiceAudioSettings.nsDeepFilterUnsupported");
+            return t("voiceAudioSettings.nsDeepFilterHint");
+        }
+
+        if (mode === "browser") return t("voiceAudioSettings.nsBrowserHint");
+        return t("voiceAudioSettings.nsOffHint");
+    }
+
+    function autoGainHint(): string {
+        const mode = settingsState.micGainMode;
+        if (mode === "normalize")
+            return t("voiceAudioSettings.agcNormalizeHint");
+        if (mode === "zam") return t("voiceAudioSettings.agcZamHint");
+        if (mode === "browser") return t("voiceAudioSettings.agcBrowserHint");
+        return t("voiceAudioSettings.agcOffHint");
+    }
+
     async function startMeter(): Promise<void> {
         // Claim the channel first: two overlapping starts used to leave the
         // earlier meter's stream running with only the later handle stored.
@@ -749,33 +795,7 @@
         <SettingRow
             controlId="noise-suppression-mode"
             title={t("voiceAudioSettings.noiseSuppression")}
-            hint={isPluginFilterKey(nsMode)
-                ? !dfSupported
-                    ? t("voiceAudioSettings.nsPluginUnsupported")
-                    : !nsFilter
-                      ? t("voiceAudioSettings.nsPluginUnavailable")
-                      : !micFilterUsable(nsFilter)
-                        ? t("voiceAudioSettings.nsPluginCantRun")
-                        : (nsFilter.description ??
-                          t("voiceAudioSettings.nsPluginHint"))
-                : settingsState.noiseSuppressionMode === "fastenhancer" ||
-                    settingsState.noiseSuppressionMode === "fastenhancer-tiny"
-                  ? !feSupported
-                      ? t("voiceAudioSettings.nsFastEnhancerUnsupported")
-                      : settingsState.noiseSuppressionMode === "fastenhancer"
-                        ? t("voiceAudioSettings.nsFastEnhancerHint")
-                        : t("voiceAudioSettings.nsFastEnhancerTinyHint")
-                  : settingsState.noiseSuppressionMode === "rnnoise"
-                    ? rnnSupported
-                        ? t("voiceAudioSettings.nsRnnoiseHint")
-                        : t("voiceAudioSettings.nsRnnoiseUnsupported")
-                    : settingsState.noiseSuppressionMode === "deepfilter"
-                      ? dfSupported
-                          ? t("voiceAudioSettings.nsDeepFilterHint")
-                          : t("voiceAudioSettings.nsDeepFilterUnsupported")
-                      : settingsState.noiseSuppressionMode === "browser"
-                        ? t("voiceAudioSettings.nsBrowserHint")
-                        : t("voiceAudioSettings.nsOffHint")}
+            hint={noiseSuppressionHint()}
         >
             <Select
                 label={t("voiceAudioSettings.noiseSuppression")}
@@ -872,13 +892,7 @@
         <SettingRow
             controlId="mic-gain-mode"
             title={t("voiceAudioSettings.autoGainControl")}
-            hint={settingsState.micGainMode === "normalize"
-                ? t("voiceAudioSettings.agcNormalizeHint")
-                : settingsState.micGainMode === "zam"
-                  ? t("voiceAudioSettings.agcZamHint")
-                  : settingsState.micGainMode === "browser"
-                    ? t("voiceAudioSettings.agcBrowserHint")
-                    : t("voiceAudioSettings.agcOffHint")}
+            hint={autoGainHint()}
         >
             <Select
                 label={t("voiceAudioSettings.autoGainControl")}

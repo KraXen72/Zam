@@ -415,6 +415,14 @@
         permissionLoading = false;
     }
 
+    function permissionButtonLabel(): string {
+        if (permissionLoading) return t("notificationSettings.requesting");
+        if (permission === "denied") return t("notificationSettings.blocked");
+        if (permission === "unsupported")
+            return t("notificationSettings.unavailable");
+        return t("notificationSettings.enable");
+    }
+
     function setSoundEnabled(enabled: boolean) {
         soundEnabled = enabled;
         localStorage.setItem("notifSoundEnabled", String(enabled));
@@ -726,13 +734,7 @@
                         permission === "unsupported"}
                     class="button button-primary flex-shrink-0"
                 >
-                    {permissionLoading
-                        ? t("notificationSettings.requesting")
-                        : permission === "denied"
-                          ? t("notificationSettings.blocked")
-                          : permission === "unsupported"
-                            ? t("notificationSettings.unavailable")
-                            : t("notificationSettings.enable")}
+                    {permissionButtonLabel()}
                 </button>
             </SettingRow>
         </section>
