@@ -1187,9 +1187,20 @@
                     <OptionSelector
                         value={ruleLevels[rule.ruleId]}
                         options={[
-                            { value: "loud", label: "Loud" },
-                            { value: "silent", label: "Silent" },
-                            { value: "off", label: "Off" },
+                            {
+                                value: "loud",
+                                label: t("notificationSettings.ruleLevelLoud"),
+                            },
+                            {
+                                value: "silent",
+                                label: t(
+                                    "notificationSettings.ruleLevelSilent",
+                                ),
+                            },
+                            {
+                                value: "off",
+                                label: t("notificationSettings.ruleLevelOff"),
+                            },
                         ]}
                         onChange={(level) => setRuleLevel(rule, level)}
                         ariaLabel={rule.label}

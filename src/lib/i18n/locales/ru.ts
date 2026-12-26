@@ -103,6 +103,10 @@ const messages: Partial<Record<MessageKey, string>> = {
     "aboutSettings.version": "Версия",
     "aboutSettings.currentVersionV": "Текущая версия v{APP_VERSION}",
     "aboutSettings.checkForUpdates": "Проверить обновления",
+    "aboutSettings.autoUpdateHint":
+        "Автоматически скачивать и устанавливать обновления.",
+    "aboutSettings.autoUpdateOneTapHint":
+        "Автоматически скачивать обновления. Для установки всё ещё нужно одно нажатие.",
     "aboutSettings.updateAvailable": "Доступно обновление",
     "aboutSettings.reloading": "Перезагрузка…",
     "aboutSettings.update": "Обновить",
@@ -947,6 +951,7 @@ const messages: Partial<Record<MessageKey, string>> = {
     "debugSettings.roomListWindow": "Окно списка комнат",
     "debugSettings.of": "{requested} из {total}",
     "debugSettings.platform": "Платформа",
+    "debugSettings.webOrDesktop": "Веб/настольная версия",
     "debugSettings.nativeCapacitor": "Нативная (Capacitor)",
     "debugSettings.pushEnabledInBuild": "Push включены в сборке",
     "debugSettings.yes": "Да",
@@ -2118,6 +2123,9 @@ const messages: Partial<Record<MessageKey, string>> = {
     "notificationSettings.notificationRules": "Правила уведомлений",
     "notificationSettings.loudNotifyWithSoundSilentNotify":
         "Громко = уведомление со звуком · Тихо = уведомление без звука · Выкл. = без уведомления",
+    "notificationSettings.ruleLevelLoud": "Громко",
+    "notificationSettings.ruleLevelSilent": "Тихо",
+    "notificationSettings.ruleLevelOff": "Выкл.",
     "notificationSettings.keywordHighlights": "Выделение ключевых слов",
     "notificationSettings.getNotifiedWhenAMessageContains":
         "Получайте уведомление, когда сообщение содержит слово или фразу. Регистр не учитывается;",
@@ -2715,7 +2723,16 @@ const messages: Partial<Record<MessageKey, string>> = {
         "Участники пространства - присоединиться может любой из {parentSpaceNames}",
     "roomSettings.spaceMembersAnyoneInTheParent":
         "Участники пространства - присоединиться может любой из родительского пространства",
+    "roomSettings.joinRuleInvite":
+        "По приглашению - участников нужно приглашать",
+    "roomSettings.joinRuleKnock":
+        "По запросу - пользователи могут попросить о вступлении",
+    "roomSettings.joinRulePublic": "Открытая - присоединиться может любой",
     "roomSettings.messageHistory": "История сообщений",
+    "roomSettings.historyWorldReadable": "Все (включая гостей)",
+    "roomSettings.historyShared": "Все, кто присоединился",
+    "roomSettings.historyInvited": "Участники с момента приглашения",
+    "roomSettings.historyJoined": "Участники с момента вступления",
     "roomSettings.guestAccess": "Гостевой доступ",
     "roomSettings.allowGuestsToJoinWithoutAn":
         "Разрешить гостям присоединяться без учётной записи",
@@ -3037,6 +3054,24 @@ const messages: Partial<Record<MessageKey, string>> = {
         "Загрузка состояния шифрования…",
     "securitySettings.encryptionStatusUnknownOnThisSession":
         "Состояние шифрования в этом сеансе неизвестно.",
+    "securitySettings.endToEndEncryption": "Сквозное шифрование",
+    "securitySettings.crossSigning": "Перекрёстная подпись",
+    "securitySettings.recoverySecureBackup":
+        "Восстановление (защищённая резервная копия)",
+    "securitySettings.keysInSecretStorage": "Ключи в защищённом хранилище",
+    "securitySettings.passphraseUnlock": "Разблокировка парольной фразой",
+    "securitySettings.thisSession": "Этот сеанс",
+    "securitySettings.backupKeyOnThisSession":
+        "Ключ резервной копии в этом сеансе",
+    "securitySettings.statusUnknown": "Неизвестно",
+    "securitySettings.statusReady": "Готово",
+    "securitySettings.statusSetUp": "Настроено",
+    "securitySettings.statusStored": "Сохранены",
+    "securitySettings.statusNotStored": "Не сохранены",
+    "securitySettings.statusAvailable": "Доступно",
+    "securitySettings.statusKeyOnly": "Только ключ",
+    "securitySettings.statusMatches": "Совпадает",
+    "securitySettings.statusNotLoaded": "Не загружен",
     "securitySettings.recoveryKeyId": "ID ключа восстановления:",
     "securitySettings.setUpRecovery": "Настроить восстановление",
     "securitySettings.approveOnAccountPageHint":
@@ -3177,6 +3212,7 @@ const messages: Partial<Record<MessageKey, string>> = {
     "sessionSettings.accountPassword": "Пароль от учётной записи",
     "sessionSettings.signingOut": "Выход…",
     "sessionSettings.encryption": "Шифрование",
+    "sessionSettings.lastSeen": "Последняя активность: {time}",
     "sessionSettings.active": "Активно",
     "sessionSettings.unavailable": "Недоступно",
     "sessionSettings.thisDeviceSKey": "Ключ этого устройства",

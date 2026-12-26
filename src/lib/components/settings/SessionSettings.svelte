@@ -249,7 +249,9 @@
 {#snippet deviceRow(device: DeviceInfo, isCurrent: boolean)}
     {@const details = [
         describeUserAgent(device.lastSeenUserAgent),
-        `Last seen ${formatLastSeen(device.lastSeenTs, fetchedAt)}`,
+        t("sessionSettings.lastSeen", {
+            time: formatLastSeen(device.lastSeenTs, fetchedAt),
+        }),
         device.lastSeenIp,
     ]
         .filter(Boolean)

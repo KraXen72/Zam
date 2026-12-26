@@ -414,7 +414,7 @@
             t("debugSettings.platform"),
             pushDebug.native
                 ? t("debugSettings.nativeCapacitor")
-                : "Web/Desktop",
+                : t("debugSettings.webOrDesktop"),
         ],
         [
             t("debugSettings.pushEnabledInBuild"),

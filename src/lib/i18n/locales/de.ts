@@ -104,6 +104,10 @@ const messages: Partial<Record<MessageKey, string>> = {
     "aboutSettings.version": "Version",
     "aboutSettings.currentVersionV": "Aktuelle Version v{APP_VERSION}",
     "aboutSettings.checkForUpdates": "Nach Updates suchen",
+    "aboutSettings.autoUpdateHint":
+        "Updates automatisch herunterladen und installieren.",
+    "aboutSettings.autoUpdateOneTapHint":
+        "Updates automatisch herunterladen. Zum Installieren ist noch ein Tippen nötig.",
     "aboutSettings.updateAvailable": "Update verfügbar",
     "aboutSettings.reloading": "Wird neu geladen…",
     "aboutSettings.update": "Aktualisieren",
@@ -938,6 +942,7 @@ const messages: Partial<Record<MessageKey, string>> = {
     "debugSettings.roomListWindow": "Raumlisten-Fenster",
     "debugSettings.of": "{requested} von {total}",
     "debugSettings.platform": "Plattform",
+    "debugSettings.webOrDesktop": "Web/Desktop",
     "debugSettings.nativeCapacitor": "Nativ (Capacitor)",
     "debugSettings.pushEnabledInBuild": "Push im Build aktiviert",
     "debugSettings.yes": "Ja",
@@ -1949,6 +1954,9 @@ const messages: Partial<Record<MessageKey, string>> = {
     "notificationSettings.notificationRules": "Benachrichtigungsregeln",
     "notificationSettings.loudNotifyWithSoundSilentNotify":
         "Laut = mit Ton benachrichtigen · Leise = ohne Ton benachrichtigen · Aus = keine Benachrichtigung",
+    "notificationSettings.ruleLevelLoud": "Laut",
+    "notificationSettings.ruleLevelSilent": "Leise",
+    "notificationSettings.ruleLevelOff": "Aus",
     "notificationSettings.keywordHighlights": "Schlüsselwort-Hervorhebungen",
     "notificationSettings.getNotifiedWhenAMessageContains":
         "Werde benachrichtigt, wenn eine Nachricht ein Wort oder eine Phrase enthält. Groß-/Kleinschreibung wird ignoriert;",
@@ -2566,7 +2574,16 @@ const messages: Partial<Record<MessageKey, string>> = {
         "Space-Mitglieder - alle in {parentSpaceNames} dürfen beitreten",
     "roomSettings.spaceMembersAnyoneInTheParent":
         "Space-Mitglieder - alle im übergeordneten Space dürfen beitreten",
+    "roomSettings.joinRuleInvite":
+        "Nur mit Einladung - Mitglieder müssen eingeladen werden",
+    "roomSettings.joinRuleKnock":
+        "Anklopfen - Nutzer können den Beitritt anfragen",
+    "roomSettings.joinRulePublic": "Öffentlich - alle können beitreten",
     "roomSettings.messageHistory": "Nachrichtenverlauf",
+    "roomSettings.historyWorldReadable": "Alle (auch Gäste)",
+    "roomSettings.historyShared": "Alle, sobald sie beigetreten sind",
+    "roomSettings.historyInvited": "Mitglieder ab dem Zeitpunkt der Einladung",
+    "roomSettings.historyJoined": "Mitglieder ab dem Zeitpunkt des Beitritts",
     "roomSettings.guestAccess": "Gastzugang",
     "roomSettings.allowGuestsToJoinWithoutAn":
         "Gästen den Beitritt ohne Konto erlauben",
@@ -2882,6 +2899,24 @@ const messages: Partial<Record<MessageKey, string>> = {
         "Verschlüsselungsstatus wird geladen…",
     "securitySettings.encryptionStatusUnknownOnThisSession":
         "Verschlüsselungsstatus in dieser Sitzung unbekannt.",
+    "securitySettings.endToEndEncryption": "Ende-zu-Ende-Verschlüsselung",
+    "securitySettings.crossSigning": "Cross-Signing",
+    "securitySettings.recoverySecureBackup":
+        "Wiederherstellung (sicheres Backup)",
+    "securitySettings.keysInSecretStorage": "Schlüssel im sicheren Speicher",
+    "securitySettings.passphraseUnlock": "Entsperren mit Passphrase",
+    "securitySettings.thisSession": "Diese Sitzung",
+    "securitySettings.backupKeyOnThisSession":
+        "Backup-Schlüssel in dieser Sitzung",
+    "securitySettings.statusUnknown": "Unbekannt",
+    "securitySettings.statusReady": "Bereit",
+    "securitySettings.statusSetUp": "Eingerichtet",
+    "securitySettings.statusStored": "Gespeichert",
+    "securitySettings.statusNotStored": "Nicht gespeichert",
+    "securitySettings.statusAvailable": "Verfügbar",
+    "securitySettings.statusKeyOnly": "Nur Schlüssel",
+    "securitySettings.statusMatches": "Stimmt überein",
+    "securitySettings.statusNotLoaded": "Nicht geladen",
     "securitySettings.recoveryKeyId": "ID des Wiederherstellungsschlüssels:",
     "securitySettings.setUpRecovery": "Wiederherstellung einrichten",
     "securitySettings.approveOnAccountPageHint":
@@ -3025,6 +3060,7 @@ const messages: Partial<Record<MessageKey, string>> = {
     "sessionSettings.accountPassword": "Kontopasswort",
     "sessionSettings.signingOut": "Wird abgemeldet…",
     "sessionSettings.encryption": "Verschlüsselung",
+    "sessionSettings.lastSeen": "Zuletzt gesehen: {time}",
     "sessionSettings.active": "Aktiv",
     "sessionSettings.unavailable": "Nicht verfügbar",
     "sessionSettings.thisDeviceSKey": "Schlüssel dieses Geräts",

@@ -463,14 +463,11 @@
         </div>
 
         {#if isDesktopUpdater()}
-            {@render updaterStatus(
-                view,
-                "Download and install updates automatically.",
-            )}
+            {@render updaterStatus(view, t("aboutSettings.autoUpdateHint"))}
         {:else if isAndroidUpdater()}
             {@render updaterStatus(
                 androidView,
-                "Download updates automatically. Installing still needs one tap.",
+                t("aboutSettings.autoUpdateOneTapHint"),
             )}
         {/if}
     </section>

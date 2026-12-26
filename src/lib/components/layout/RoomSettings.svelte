@@ -2067,17 +2067,17 @@
                         choices={[
                             {
                                 value: "invite",
-                                label: "Invite only - members must be invited",
+                                label: t("roomSettings.joinRuleInvite"),
                                 disabled: !canEditState,
                             },
                             {
                                 value: "knock",
-                                label: "Knock - users can request to join",
+                                label: t("roomSettings.joinRuleKnock"),
                                 disabled: !canEditState,
                             },
                             {
                                 value: "public",
-                                label: "Public - anyone can join",
+                                label: t("roomSettings.joinRulePublic"),
                                 disabled: !canEditState,
                             },
                             {
@@ -2108,14 +2108,20 @@
                         choices={[
                             {
                                 value: "world_readable",
-                                label: "Anyone (including guests)",
+                                label: t("roomSettings.historyWorldReadable"),
                             },
-                            { value: "shared", label: "Anyone once joined" },
+                            {
+                                value: "shared",
+                                label: t("roomSettings.historyShared"),
+                            },
                             {
                                 value: "invited",
-                                label: "Members since invited",
+                                label: t("roomSettings.historyInvited"),
                             },
-                            { value: "joined", label: "Members since joining" },
+                            {
+                                value: "joined",
+                                label: t("roomSettings.historyJoined"),
+                            },
                         ]}
                         disabled={!canEditState}
                         onChange={(visibility) =>

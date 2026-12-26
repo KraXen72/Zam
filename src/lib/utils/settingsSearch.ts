@@ -155,7 +155,7 @@ export const SETTINGS_SEARCH_INDEX: readonly SettingsSearchEntry[] = [
     },
     {
         tab: "appearance",
-        label: "Always show absolute dates",
+        label: t("appearanceSettings.alwaysShowAbsoluteDates"),
         keywords: ["relative", "today", "yesterday"],
         anchor: "cust-timestamps",
     },

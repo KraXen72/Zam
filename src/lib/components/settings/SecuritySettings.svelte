@@ -762,40 +762,40 @@
                     verificationStatusState.view?.label ?? t("common.checking"),
                 )}
                 {@render statusRow(
-                    "End-to-end encryption",
+                    t("securitySettings.endToEndEncryption"),
                     statusRead === "ok",
-                    "Active",
-                    "Unknown",
+                    t("sessionSettings.active"),
+                    t("securitySettings.statusUnknown"),
                 )}
                 {@render statusRow(
-                    "Cross-signing",
+                    t("securitySettings.crossSigning"),
                     status.crossSigningReady,
-                    "Ready",
-                    "Not set up",
+                    t("securitySettings.statusReady"),
+                    t("verificationStatus.notSetUp"),
                 )}
                 {@render statusRow(
-                    "Recovery (secure backup)",
+                    t("securitySettings.recoverySecureBackup"),
                     status.secretStorageReady,
-                    "Set up",
-                    "Not set up",
+                    t("securitySettings.statusSetUp"),
+                    t("verificationStatus.notSetUp"),
                 )}
                 {@render statusRow(
-                    "Keys in secure storage",
+                    t("securitySettings.keysInSecretStorage"),
                     status.privateKeysInSecretStorage,
-                    "Stored",
-                    "Not stored",
+                    t("securitySettings.statusStored"),
+                    t("securitySettings.statusNotStored"),
                 )}
                 {@render statusRow(
-                    "Unlock with passphrase",
+                    t("securitySettings.passphraseUnlock"),
                     status.passphraseRecovery,
-                    "Available",
-                    "Key only",
+                    t("securitySettings.statusAvailable"),
+                    t("securitySettings.statusKeyOnly"),
                 )}
                 {@render statusRow(
-                    "This session",
+                    t("securitySettings.thisSession"),
                     status.thisDeviceVerified,
-                    "Verified",
-                    "Unverified",
+                    t("verificationStatus.verified"),
+                    t("verificationStatus.unverified"),
                 )}
             </div>
         {:else if panel.state === "loading"}
@@ -1333,10 +1333,10 @@
                  truthful for every off-state the single boolean can represent. -->
             {#if backup.exists}
                 {@render statusRow(
-                    "Backup key on this session",
+                    t("securitySettings.backupKeyOnThisSession"),
                     backup.matchesDecryptionKey,
-                    "Matches",
-                    "Not loaded",
+                    t("securitySettings.statusMatches"),
+                    t("securitySettings.statusNotLoaded"),
                 )}
             {/if}
 

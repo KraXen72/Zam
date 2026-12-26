@@ -105,6 +105,10 @@ const messages: Partial<Record<MessageKey, string>> = {
     "aboutSettings.version": "Версія",
     "aboutSettings.currentVersionV": "Поточна версія v{APP_VERSION}",
     "aboutSettings.checkForUpdates": "Перевірити наявність оновлень",
+    "aboutSettings.autoUpdateHint":
+        "Автоматично завантажувати й установлювати оновлення.",
+    "aboutSettings.autoUpdateOneTapHint":
+        "Автоматично завантажувати оновлення. Для встановлення все ще потрібен один дотик.",
     "aboutSettings.updateAvailable": "Доступне оновлення",
     "aboutSettings.reloading": "Перезавантаження…",
     "aboutSettings.update": "Оновити",
@@ -969,6 +973,7 @@ const messages: Partial<Record<MessageKey, string>> = {
     "debugSettings.roomListWindow": "Вікно списку кімнат",
     "debugSettings.of": "{requested} з {total}",
     "debugSettings.platform": "Платформа",
+    "debugSettings.webOrDesktop": "Веб/настільна версія",
     "debugSettings.nativeCapacitor": "Нативна (Capacitor)",
     "debugSettings.pushEnabledInBuild": "Push увімкнено в збірці",
     "debugSettings.yes": "Так",
@@ -2145,6 +2150,9 @@ const messages: Partial<Record<MessageKey, string>> = {
     "notificationSettings.notificationRules": "Правила сповіщень",
     "notificationSettings.loudNotifyWithSoundSilentNotify":
         "Гучно = сповіщати зі звуком · Тихо = сповіщати без звуку · Вимк. = без сповіщення",
+    "notificationSettings.ruleLevelLoud": "Гучно",
+    "notificationSettings.ruleLevelSilent": "Тихо",
+    "notificationSettings.ruleLevelOff": "Вимк.",
     "notificationSettings.keywordHighlights": "Виділення за ключовими словами",
     "notificationSettings.getNotifiedWhenAMessageContains":
         "Отримуйте сповіщення, коли повідомлення містить слово чи фразу. Регістр не враховується;",
@@ -2741,7 +2749,16 @@ const messages: Partial<Record<MessageKey, string>> = {
         "Учасники простору - приєднатися може будь-хто з {parentSpaceNames}",
     "roomSettings.spaceMembersAnyoneInTheParent":
         "Учасники простору - приєднатися може будь-хто з батьківського простору",
+    "roomSettings.joinRuleInvite":
+        "За запрошенням - учасників потрібно запрошувати",
+    "roomSettings.joinRuleKnock":
+        "За запитом - користувачі можуть попросити приєднатися",
+    "roomSettings.joinRulePublic": "Відкрита - приєднатися може будь-хто",
     "roomSettings.messageHistory": "Історія повідомлень",
+    "roomSettings.historyWorldReadable": "Усі (зокрема гості)",
+    "roomSettings.historyShared": "Усі, хто приєднався",
+    "roomSettings.historyInvited": "Учасники з моменту запрошення",
+    "roomSettings.historyJoined": "Учасники з моменту приєднання",
     "roomSettings.guestAccess": "Гостьовий доступ",
     "roomSettings.allowGuestsToJoinWithoutAn":
         "Дозволити гостям приєднуватися без облікового запису",
@@ -3061,6 +3078,24 @@ const messages: Partial<Record<MessageKey, string>> = {
         "Завантаження стану шифрування…",
     "securitySettings.encryptionStatusUnknownOnThisSession":
         "Стан шифрування в цьому сеансі невідомий.",
+    "securitySettings.endToEndEncryption": "Наскрізне шифрування",
+    "securitySettings.crossSigning": "Перехресне підписування",
+    "securitySettings.recoverySecureBackup":
+        "Відновлення (захищена резервна копія)",
+    "securitySettings.keysInSecretStorage": "Ключі в захищеному сховищі",
+    "securitySettings.passphraseUnlock": "Розблокування парольною фразою",
+    "securitySettings.thisSession": "Цей сеанс",
+    "securitySettings.backupKeyOnThisSession":
+        "Ключ резервної копії в цьому сеансі",
+    "securitySettings.statusUnknown": "Невідомо",
+    "securitySettings.statusReady": "Готово",
+    "securitySettings.statusSetUp": "Налаштовано",
+    "securitySettings.statusStored": "Збережено",
+    "securitySettings.statusNotStored": "Не збережено",
+    "securitySettings.statusAvailable": "Доступно",
+    "securitySettings.statusKeyOnly": "Лише ключ",
+    "securitySettings.statusMatches": "Збігається",
+    "securitySettings.statusNotLoaded": "Не завантажено",
     "securitySettings.recoveryKeyId": "ID ключа відновлення:",
     "securitySettings.setUpRecovery": "Налаштувати відновлення",
     "securitySettings.approveOnAccountPageHint":
@@ -3200,6 +3235,7 @@ const messages: Partial<Record<MessageKey, string>> = {
     "sessionSettings.accountPassword": "Пароль облікового запису",
     "sessionSettings.signingOut": "Вихід…",
     "sessionSettings.encryption": "Шифрування",
+    "sessionSettings.lastSeen": "Остання активність: {time}",
     "sessionSettings.active": "Активне",
     "sessionSettings.unavailable": "Недоступне",
     "sessionSettings.thisDeviceSKey": "Ключ цього пристрою",
