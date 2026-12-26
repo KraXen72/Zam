@@ -1,13 +1,13 @@
 <script lang="ts">
     import type { Snippet } from "svelte";
     import { ArrowLeft } from "lucide-svelte";
-    import { fade, fly } from "svelte/transition";
-    import { cubicIn, cubicOut } from "svelte/easing";
+    import { fade } from "svelte/transition";
     import { t } from "$lib/i18n";
     import { focusTrap } from "$lib/actions/focusTrap";
     import { aboveKeyboard } from "$lib/actions/aboveKeyboard";
     import { sheetDrag } from "$lib/actions/sheetDrag";
     import { motionOK } from "$lib/utils/motionPreference";
+    import { sheetSlide } from "$lib/utils/pageTransition";
 
     interface Props {
         /** Dismiss the sheet (backdrop tap, Escape, or a swipe down). */
@@ -96,8 +96,8 @@
         onProgress: fadeBackdrop,
         animate: motionOK,
     }}
-    in:fly|global={{ y: "100%", duration: duration(260), easing: cubicOut }}
-    out:fly|global={{ y: "100%", duration: duration(200), easing: cubicIn }}
+    in:sheetSlide|global={{ duration: duration(260) }}
+    out:sheetSlide|global={{ duration: duration(200) }}
     class="fixed bottom-0 start-0 end-0 z-50 bg-zam-backgroundTertiary border-t border-zam-divider rounded-t-2xl shadow-2xl pb-safe pt-2 max-h-[min(85vh,calc(100dvh_-_var(--keyboard-inset,0px)_-_2rem))] overflow-y-auto overscroll-contain"
 >
     <div

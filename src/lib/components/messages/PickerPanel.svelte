@@ -23,7 +23,13 @@
         type PickerKind,
     } from "$lib/components/ui/PickerPlaceholder.svelte";
     import { t } from "$lib/i18n";
-    import type { CustomEmoji, CustomSticker } from "$lib/matrix/client";
+    import {
+        getCustomStickerPacks,
+        type CustomEmoji,
+        type CustomSticker,
+    } from "$lib/matrix/client";
+    import { ensurePackSheets, sheetImagesOf } from "$lib/matrix/packSheets";
+    import { roomsState } from "$lib/stores/rooms.svelte";
     import type { PickerSearchBinding } from "$lib/utils/pickerSearch";
 
     interface Props {
@@ -84,6 +90,16 @@
         onTab(next);
     }
 
+    // Get the sticker sheets while the emoji are in view. Without them the
+    // stickers load one image at a time.
+    function prepareStickers() {
+        const packs = getCustomStickerPacks(roomsState.activeSpaceId, room);
+        ensurePackSheets(
+            "sticker",
+            packs.map((pack) => sheetImagesOf(pack.stickers)),
+        );
+    }
+
     // Rendering a picker blocks the main thread for a moment, and the slide can
     // only start on a free one. So the panel opens with the placeholder, and the
     // picker follows once the slide runs, two frames later.
@@ -92,7 +108,10 @@
         preloadPickers();
         requestAnimationFrame(() =>
             requestAnimationFrame(() =>
-                setTimeout(() => (slideStarted = true)),
+                setTimeout(() => {
+                    slideStarted = true;
+                    prepareStickers();
+                }),
             ),
         );
     });
