@@ -4941,7 +4941,6 @@ const messages: Partial<Record<MessageKey, string>> = {
     "messageActionsMenu.textCopied": "メッセージのテキストをコピーしました",
     "messageActionsMenu.couldnTCopyText":
         "メッセージのテキストをコピーできませんでした",
-    "messageActionsMenu.selectHint": "テキストを長押しして一部を選択",
     "roomSettings.readReceipts": "既読情報",
     "roomSettings.readReceiptsRoomHelp":
         "このルームで既読にしたメッセージを他のメンバーが見られるかどうかを選択します。",

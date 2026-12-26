@@ -4908,7 +4908,6 @@ const messages: Partial<Record<MessageKey, string>> = {
     "messageActionsMenu.copyText": "复制消息文本",
     "messageActionsMenu.textCopied": "消息文本已复制",
     "messageActionsMenu.couldnTCopyText": "无法复制消息文本",
-    "messageActionsMenu.selectHint": "按住文本可选择部分内容",
     "roomSettings.readReceipts": "已读回执",
     "roomSettings.readReceiptsRoomHelp":
         "选择其他成员能否看到你在此房间中已读的消息。",

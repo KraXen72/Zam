@@ -806,6 +806,22 @@ details[open] > summary > .disclosure-arrow {
         border-end-end-radius: 16px;
     }
 
+    /* The same, side by side: buttons with an icon above a short label. */
+    .tile-group {
+        display: flex;
+        gap: 2px;
+    }
+
+    .tile-group > :first-child {
+        border-start-start-radius: 16px;
+        border-end-start-radius: 16px;
+    }
+
+    .tile-group > :last-child {
+        border-start-end-radius: 16px;
+        border-end-end-radius: 16px;
+    }
+
     [data-bottom-sheet] .row-group > * {
         background-color: var(--zam-bg-raised-in-sheet);
     }

@@ -5429,8 +5429,6 @@ const messages: Partial<Record<MessageKey, string>> = {
     "messageActionsMenu.textCopied": "Текст повідомлення скопійовано",
     "messageActionsMenu.couldnTCopyText":
         "Не вдалося скопіювати текст повідомлення",
-    "messageActionsMenu.selectHint":
-        "Натисніть і утримуйте текст, щоб виділити його частину",
     "roomSettings.readReceipts": "Позначки про прочитання",
     "roomSettings.readReceiptsRoomHelp":
         "Виберіть, чи можуть інші учасники бачити, які повідомлення ви прочитали в цій кімнаті.",

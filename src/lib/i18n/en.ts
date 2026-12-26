@@ -4690,8 +4690,6 @@ export const en = {
     "messageActionsMenu.copyText": "Copy message text",
     "messageActionsMenu.textCopied": "Message text copied",
     "messageActionsMenu.couldnTCopyText": "Couldn't copy the message text",
-    "messageActionsMenu.selectHint":
-        "Press and hold the text to select part of it",
     "messageActionsMenu.selectMessages": "Select messages",
 
     // src/lib/components/messages/MessageSelectionBar.svelte

@@ -5509,8 +5509,6 @@ const messages: Partial<Record<MessageKey, string>> = {
     "messageActionsMenu.textCopied": "Texto del mensaje copiado",
     "messageActionsMenu.couldnTCopyText":
         "No se pudo copiar el texto del mensaje",
-    "messageActionsMenu.selectHint":
-        "Mantén pulsado el texto para seleccionar una parte",
     "roomSettings.readReceipts": "Confirmaciones de lectura",
     "roomSettings.readReceiptsRoomHelp":
         "Elige si otros miembros pueden ver qué mensajes has leído en esta sala.",
