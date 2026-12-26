@@ -62,7 +62,7 @@
                         aria-label={t("common.cancel")}
                         title={t("common.cancel")}
                         onclick={cancelStickerDrag}
-                        class="pointer-events-auto -me-1 p-0.5 rounded-full text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover transition-colors"
+                        class="icon-button pointer-events-auto -me-1 p-0.5 rounded-full"
                     >
                         <X size={14} />
                     </button>

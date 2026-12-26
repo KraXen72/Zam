@@ -856,7 +856,7 @@
                                 {/each}
                             </ul>
                             <label
-                                class="flex items-start gap-2 text-sm text-zam-textSecondary cursor-pointer"
+                                class="flex items-start gap-2 text-sm text-zam-textSecondary"
                             >
                                 <input
                                     type="checkbox"
@@ -1527,7 +1527,7 @@
                                 <button
                                     onclick={() => onContinueAs(account.userId)}
                                     disabled={isLoading}
-                                    class="w-full flex items-center gap-2.5 p-2 rounded bg-zam-backgroundSecondary hover:bg-zam-messageHover text-start transition-colors disabled:opacity-50"
+                                    class="w-full flex items-center gap-2.5 p-2 rounded bg-zam-backgroundSecondary hover:bg-hover text-start transition-colors disabled:opacity-50"
                                 >
                                     <AccountAvatar {account} size={28} />
                                     <span class="flex-1 min-w-0">

@@ -185,7 +185,7 @@
                         onclick={() => (showQuality = !showQuality)}
                         aria-expanded={showQuality}
                         aria-controls="screenshare-picker-quality"
-                        class="me-auto rounded px-3 py-2 text-sm text-zam-textSecondary hover:text-zam-textPrimary hover:bg-zam-messageHover"
+                        class="me-auto rounded px-3 py-2 text-sm text-zam-textSecondary hover:text-zam-textPrimary hover:bg-hover"
                         >{#if showQuality}<ChevronDown
                                 size={12}
                                 class="inline-block align-[-2px]"

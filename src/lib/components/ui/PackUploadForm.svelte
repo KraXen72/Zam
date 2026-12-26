@@ -349,7 +349,7 @@
                 aria-label={playing
                     ? t("packUpload.stop")
                     : t("soundboard.preview")}
-                class="p-2 rounded-full text-zam-textPrimary bg-zam-backgroundSecondary hover:bg-zam-messageHover"
+                class="p-2 rounded-full text-zam-textPrimary bg-zam-backgroundSecondary hover:bg-hover"
             >
                 {#if playing}
                     <Square size={14} aria-hidden="true" />

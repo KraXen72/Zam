@@ -20,7 +20,7 @@
     import { X } from "lucide-svelte";
     import { roomsState } from "$lib/stores/rooms.svelte";
     import { showErrorToast } from "$lib/stores/toasts.svelte";
-    import RenameInline from "$lib/components/ui/RenameInline.svelte";
+    import PackImageRow from "$lib/components/ui/PackImageRow.svelte";
     import { normalizeImageShortcodeName } from "$lib/utils/packRename";
     import PackUploadForm from "$lib/components/ui/PackUploadForm.svelte";
     import TelegramImport from "./TelegramImport.svelte";
@@ -218,9 +218,7 @@
 
 <div class="space-y-4">
     <section class="space-y-2">
-        <h3
-            class="block text-xs font-semibold text-zam-textMuted uppercase tracking-wide"
-        >
+        <h3 class="section-heading block">
             {t("customPackSettings.add", { singular })}
         </h3>
         <PackUploadForm
@@ -266,38 +264,15 @@
     {/if}
 
     {#if error}<p class="text-sm text-zam-danger">{error}</p>{/if}
-    <div class="space-y-1.5">
+    <div>
         {#each items as item (item.shortcode)}
-            <div class="flex items-center gap-3 p-2 rounded bg-zam-raised">
-                <div
-                    class="w-12 h-12 rounded bg-zam-backgroundSecondary flex-shrink-0 overflow-hidden flex items-center justify-center"
-                >
-                    <img
-                        src={item.url}
-                        alt=""
-                        class="max-w-full max-h-full object-contain"
-                    />
-                </div>
-                {#if renamingShortcode === item.shortcode}
-                    <RenameInline
-                        value={item.shortcode}
-                        label={t("common.rename")}
-                        busy={pending !== null}
-                        onSave={(name) => saveRename(item, name)}
-                        onCancel={() => (renamingShortcode = null)}
-                    />
-                {:else}
-                    <div class="flex-1 min-w-0">
-                        <p
-                            class="text-sm font-medium text-zam-textPrimary truncate"
-                        >
-                            :{item.shortcode}:
-                        </p>
-                        <p class="text-xs text-zam-textMuted truncate">
-                            {item.mxcUrl}
-                        </p>
-                    </div>
-                {/if}
+            <PackImageRow
+                image={item}
+                renaming={renamingShortcode === item.shortcode}
+                busy={pending !== null}
+                onRename={(name) => saveRename(item, name)}
+                onCancelRename={() => (renamingShortcode = null)}
+            >
                 {#if kind === "emotes"}
                     <label
                         class="flex items-center gap-1.5 text-xs text-zam-textPrimary"
@@ -335,21 +310,21 @@
                 <button
                     onclick={() => (renamingShortcode = item.shortcode)}
                     disabled={pending !== null}
-                    class="px-2 py-1 rounded text-xs text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover disabled:opacity-50"
+                    class="px-2 py-1 rounded text-xs text-zam-textMuted hover:text-zam-textPrimary hover:bg-hover disabled:opacity-50"
                 >
                     {t("common.rename")}
                 </button>
                 <button
                     onclick={() => remove(item)}
                     disabled={pending === `${item.shortcode}:remove`}
-                    class="p-1 rounded text-zam-textMuted hover:text-zam-danger hover:bg-zam-messageHover disabled:opacity-50"
+                    class="icon-button p-1"
                     title={t("customPackSettings.remove", {
                         toLowerCase: singular.toLowerCase(),
                     })}
                 >
                     <X size={14} aria-hidden="true" />
                 </button>
-            </div>
+            </PackImageRow>
         {/each}
         {#if items.length === 0}
             <p class="text-sm text-zam-textMuted text-center py-4">

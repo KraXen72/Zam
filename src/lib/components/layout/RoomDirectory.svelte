@@ -213,7 +213,7 @@
                               if (e.key === "Enter") openJoined(entry);
                           }
                         : undefined}
-                    class="flex items-center rounded hover:bg-zam-messageHover transition-colors {interfaceState.isMobile
+                    class="flex items-center rounded hover:bg-hover transition-colors {interfaceState.isMobile
                         ? 'gap-2.5 py-[7px]'
                         : 'gap-3 px-3 py-2'}"
                 >
@@ -238,10 +238,12 @@
                             {/if}
                         </div>
                         <p class="text-xs text-zam-textMuted truncate">
-                            {#if entry.alias}{entry.alias} ·
-                            {/if}{t("common.memberCount", {
-                                count: entry.memberCount,
-                            })}
+                            {#if entry.alias}{entry.alias}{" · "}{/if}{t(
+                                "common.memberCount",
+                                {
+                                    count: entry.memberCount,
+                                },
+                            )}
                             {#if entry.topic}
                                 · {entry.topic}{/if}
                         </p>
@@ -256,13 +258,13 @@
                     {:else if isJoined(entry.roomId)}
                         <button
                             onclick={() => openJoined(entry)}
-                            class="px-3 py-1.5 rounded text-sm font-medium bg-zam-backgroundSecondary hover:bg-zam-messageHover text-zam-textPrimary transition-colors flex-shrink-0"
+                            class="px-3 py-1.5 rounded text-sm font-medium bg-zam-backgroundSecondary hover:bg-hover text-zam-textPrimary transition-colors flex-shrink-0"
                             >{t("roomDirectory.open")}</button
                         >
                     {:else if entry.joinRule === "knock" && isKnocked(entry.roomId)}
                         <button
                             disabled
-                            class="px-3 py-1.5 rounded text-sm font-medium bg-zam-backgroundSecondary text-zam-textMuted opacity-60 cursor-not-allowed flex-shrink-0"
+                            class="px-3 py-1.5 rounded text-sm font-medium bg-zam-backgroundSecondary text-zam-textMuted opacity-60 flex-shrink-0"
                             >{t("roomDirectory.requested")}</button
                         >
                     {:else if entry.joinRule === "knock"}
@@ -293,7 +295,7 @@
                 <button
                     onclick={loadMore}
                     disabled={loadingMore}
-                    class="mt-1 py-2 rounded text-sm font-medium text-zam-textSecondary hover:text-zam-textPrimary hover:bg-zam-messageHover transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
+                    class="mt-1 py-2 rounded text-sm font-medium text-zam-textSecondary hover:text-zam-textPrimary hover:bg-hover transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
                 >
                     {#if loadingMore}
                         <div
@@ -370,7 +372,7 @@
             <!-- svelte-ignore a11y_consider_explicit_label -->
             <button
                 onclick={closeModal}
-                class="text-zam-textMuted hover:text-zam-textPrimary transition-colors p-1"
+                class="icon-button p-1"
                 title={t("common.close")}
             >
                 <svg

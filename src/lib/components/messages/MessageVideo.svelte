@@ -786,7 +786,7 @@
             >
         </div>
         <button
-            class="px-2 py-1 text-xs font-medium text-zam-textPrimary bg-zam-backgroundSecondary hover:bg-zam-messageHover rounded transition-colors"
+            class="px-2 py-1 text-xs font-medium text-zam-textPrimary bg-zam-backgroundSecondary hover:bg-hover rounded transition-colors"
             onclick={retryVideoDecrypt}
         >
             {t("common.retry")}
@@ -822,7 +822,8 @@
     <!-- Drawn at the player's own size so the rows around it don't move. -->
     <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
     <div
-        class="relative max-w-lg mt-1 rounded-lg overflow-hidden cursor-pointer group group/vid bg-black {gifCandidate
+        data-tap-target
+        class="relative max-w-lg mt-1 rounded-lg overflow-hidden group group/vid bg-black {gifCandidate
             ? ''
             : 'w-full'}"
         style={boxStyle}
@@ -881,7 +882,8 @@
 {:else}
     <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
     <div
-        class="relative max-w-lg mt-1 rounded-lg overflow-hidden cursor-pointer group group/vid bg-black {gifCandidate &&
+        data-tap-target
+        class="relative max-w-lg mt-1 rounded-lg overflow-hidden group group/vid bg-black {gifCandidate &&
         videoThumbnailUrl &&
         !videoThumbFailed
             ? ''
@@ -932,7 +934,7 @@
              asking /media/thumbnail for the video itself would
              download the whole file (see videoThumbnailUrl). -->
             <div
-                class="flex items-center gap-3 px-4 py-3 bg-zam-backgroundTertiary group-hover:bg-zam-messageHover transition-colors rounded-lg"
+                class="flex items-center gap-3 px-4 py-3 bg-zam-backgroundTertiary group-hover:bg-hover transition-colors rounded-lg"
             >
                 <div
                     class="w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0 {videoFailed

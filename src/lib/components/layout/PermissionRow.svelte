@@ -79,7 +79,7 @@
         role="option"
         aria-selected={selected}
         {onclick}
-        class="menu-row w-full min-h-11 flex items-center gap-3 text-start text-zam-textPrimary active:bg-zam-messageHover"
+        class="menu-row w-full min-h-11 flex items-center gap-3 text-start text-zam-textPrimary hover:bg-hover"
     >
         <span class="flex-1 min-w-0">{text}</span>
         {#if selected}

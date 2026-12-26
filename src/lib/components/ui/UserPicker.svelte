@@ -211,7 +211,7 @@
                     {userId}
                     <button
                         onclick={() => remove(userId)}
-                        class="text-zam-textMuted hover:text-zam-textPrimary flex items-center"
+                        class="icon-button flex items-center p-1 -m-1"
                         aria-label={t("userPicker.remove", { userId })}
                     >
                         <X size={14} />
@@ -274,7 +274,7 @@
                     aria-selected={activeIndex === 0}
                     tabindex="-1"
                     class:opacity-50={disabled || candidateExcluded}
-                    class="w-full flex items-center gap-2.5 px-2.5 py-2 text-start rounded bg-zam-backgroundSecondary hover:bg-zam-messageHover transition-colors {activeIndex ===
+                    class="w-full flex items-center gap-2.5 px-2.5 py-2 text-start rounded bg-zam-backgroundSecondary hover:bg-hover transition-colors {activeIndex ===
                     0
                         ? 'ring-1 ring-inset ring-zam-accent'
                         : ''}"
@@ -318,7 +318,7 @@
                             aria-selected={flatIndex === activeIndex}
                             tabindex="-1"
                             class:opacity-50={disabled}
-                            class="w-full flex items-center gap-2.5 px-2.5 py-2 text-start hover:bg-zam-messageHover transition-colors {flatIndex ===
+                            class="w-full flex items-center gap-2.5 px-2.5 py-2 text-start hover:bg-hover transition-colors {flatIndex ===
                             activeIndex
                                 ? 'ring-1 ring-inset ring-zam-accent'
                                 : ''}"

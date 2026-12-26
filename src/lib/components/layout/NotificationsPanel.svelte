@@ -3,6 +3,7 @@
     import { roomLabel } from "$lib/utils/roomLabel";
     import { t } from "$lib/i18n";
     import { displayContent } from "$lib/utils/displayContent";
+    import { eventPreviewText } from "$lib/utils/eventPreviewText";
     import type { MatrixEvent } from "matrix-js-sdk";
     import {
         getRoom,
@@ -108,7 +109,10 @@
             eventId: e.getId() ?? "",
             ts: n.ts,
             sender: e.getSender() ?? "",
-            body: typeof content?.body === "string" ? content.body : "",
+            body:
+                typeof content?.body === "string"
+                    ? content.body
+                    : (eventPreviewText(e) ?? ""),
             read: n.read,
             isInvite:
                 e.getType() === "m.room.member" &&
@@ -241,7 +245,7 @@
     <button
         type="button"
         onclick={() => jump(n.roomId, n.eventId)}
-        class="w-full flex gap-2.5 px-3 py-[7px] text-start hover:bg-zam-messageHover transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-zam-accent"
+        class="w-full flex gap-2.5 px-3 py-[7px] text-start hover:bg-hover transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-zam-accent"
     >
         <span class="sr-only">{t("notificationsPanel.jumpToMessage")}</span>
         <Avatar

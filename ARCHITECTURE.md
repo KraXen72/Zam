@@ -264,6 +264,7 @@ features rarely branch on them:
 | `FormDialog`, `ConfirmDialog` | bottom sheet                                  | `ModalDialog`       |
 | `Select`                      | a value that opens a sheet                    | native `<select>`   |
 | `SettingRow`, `GroupRow`      | grouped rows; wide controls go below the text | grouped rows        |
+| `ChoiceList`                  | pick one: rows with a check mark              | the same            |
 | `FullPage`, `PhonePages`      | full page                                     | the caller's dialog |
 
 - **Attachments.** In the Android and iOS apps the composer's "+" opens a sheet with the phone's
@@ -271,8 +272,13 @@ features rarely branch on them:
   list photos, so they get the desktop options menu, as does an older app without the plugin.
 - **Colours.** Rows, fields and cards use `zam-raised` on a page and `zam-raisedInSheet` in a sheet.
   In the AMOLED theme the other surfaces are all `#000000`, so a part without these is invisible.
-- **Hover.** On touchscreens `hover:` styles apply while the finger is down, and `group-hover:` never
-  applies. A control that only shows on hover also needs `touch:` or `touchReveal`.
+- **Hover.** Controls use `hover:bg-hover`, a translucent layer over the element's own background.
+  A button that is only an icon uses `.icon-button`. Controls keep the arrow cursor; only links in
+  text get the hand. On touchscreens `hover:` styles apply while the finger is down, and
+  `group-hover:` never applies. A control that only shows on hover also needs `touch:` or
+  `touchReveal`.
+- **Tap targets.** Something in a message that reacts to a tap and is not a button or link needs
+  `data-tap-target`, so that double tap and long press leave it alone.
 - **Screen edges.** The page lies under the status bar, navigation bar and notch
   (`viewport-fit=cover`). Every full-height surface keeps its content clear with `pt-safe` and
   `pb-safe`. `applyPreset` colours the bars.

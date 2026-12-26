@@ -197,7 +197,7 @@
                                         mxcUrl: sound.mxcUrl,
                                     })}
                                 title={sound.name}
-                                class="max-w-[10rem] truncate pl-3 pr-2 py-1.5 rounded-l hover:bg-zam-accent hover:text-white transition-colors"
+                                class="max-w-[10rem] truncate pl-3 pr-2 py-1.5 rounded-l hover:bg-hover transition-colors"
                             >
                                 {#if sound.emoji}<span
                                         class="me-1 inline-flex align-text-bottom"
@@ -215,7 +215,7 @@
                                 aria-label={t("soundboard.addToMineNamed", {
                                     name: sound.name,
                                 })}
-                                class="px-2 py-1.5 rounded-r border-l border-zam-divider hover:bg-zam-accent hover:text-white transition-colors disabled:opacity-50"
+                                class="px-2 py-1.5 rounded-r border-l border-zam-divider hover:bg-hover transition-colors disabled:opacity-50"
                             >
                                 {@render plusIcon()}
                             </button>
@@ -240,7 +240,7 @@
                                     onclick={() => play(sound)}
                                     title={sound.body ?? sound.name}
                                     aria-label={sound.name}
-                                    class="flex w-16 max-w-full flex-col items-center gap-0.5 px-1 py-1.5 rounded bg-zam-backgroundSecondary hover:bg-zam-accent hover:text-white text-zam-textPrimary transition-colors"
+                                    class="flex w-16 max-w-full flex-col items-center gap-0.5 px-1 py-1.5 rounded bg-zam-backgroundSecondary hover:bg-hover text-zam-textPrimary transition-colors"
                                 >
                                     <span
                                         class="flex leading-none"
@@ -261,7 +261,7 @@
                                     type="button"
                                     onclick={() => play(sound)}
                                     title={sound.body ?? sound.name}
-                                    class="max-w-full truncate px-3 py-1.5 rounded bg-zam-backgroundSecondary hover:bg-zam-accent hover:text-white text-sm text-zam-textPrimary transition-colors"
+                                    class="max-w-full truncate px-3 py-1.5 rounded bg-zam-backgroundSecondary hover:bg-hover text-sm text-zam-textPrimary transition-colors"
                                 >
                                     {sound.name}
                                 </button>
@@ -275,7 +275,7 @@
                                     aria-label={t("soundboard.addToMineNamed", {
                                         name: sound.name,
                                     })}
-                                    class="absolute -top-1.5 -right-1.5 flex h-5 w-5 items-center justify-center rounded-full border border-zam-divider bg-zam-backgroundTertiary text-zam-textPrimary shadow hover:bg-zam-accent hover:text-white transition-opacity disabled:opacity-50 {touch
+                                    class="absolute -top-1.5 -right-1.5 flex h-5 w-5 items-center justify-center rounded-full border border-zam-divider bg-zam-backgroundTertiary text-zam-textPrimary shadow hover:bg-hover transition-opacity disabled:opacity-50 {touch
                                         ? ''
                                         : 'opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 focus:opacity-100'}"
                                 >

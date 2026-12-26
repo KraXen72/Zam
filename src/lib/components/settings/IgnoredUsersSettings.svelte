@@ -63,9 +63,9 @@
                 label={t("ignoredUsers.enabled")}
             />
         </SettingRow>
-        <div class="space-y-1">
+        <div>
             {#each entries as entry (entry.id)}
-                <div class="flex items-center gap-3 p-2 rounded bg-zam-raised">
+                <div class="setting-row">
                     <Avatar
                         src={null}
                         name={entry.label.replace(/^@/, "")}

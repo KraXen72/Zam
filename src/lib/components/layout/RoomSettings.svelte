@@ -5,6 +5,7 @@
     } from "$lib/stores/softIgnore.svelte";
     import SearchField from "$lib/components/ui/SearchField.svelte";
     import PermissionRow from "$lib/components/layout/PermissionRow.svelte";
+    import ChoiceList from "$lib/components/settings/ChoiceList.svelte";
     import SettingRow from "$lib/components/settings/SettingRow.svelte";
     import ToggleSwitch from "$lib/components/ui/ToggleSwitch.svelte";
     import Select from "$lib/components/ui/Select.svelte";
@@ -143,7 +144,7 @@
     import { roomSettingsIcon } from "$lib/utils/settingsIcons";
     import { roomStateTrustBadge } from "$lib/utils/roomStateTrust";
     import { focusTrap } from "$lib/actions/focusTrap";
-    import { Circle, TriangleAlert, Smile } from "lucide-svelte";
+    import { EllipsisVertical, Smile, TriangleAlert, X } from "lucide-svelte";
 
     import { discardRoomSession, isRoomEncrypted } from "$lib/matrix/crypto";
     import {
@@ -180,7 +181,6 @@
     } from "$lib/stores/ignoredUsers.svelte";
     import { mapWithConcurrency } from "$lib/utils/async";
     import { collectSpaceAndDescendantRoomIds } from "$lib/utils/spaceNotifications";
-    import { nextActiveIndex } from "$lib/utils/listboxNavigation";
     import { showErrorToast, showToast } from "$lib/stores/toasts.svelte";
     import PowerLevelTagBadge from "$lib/components/ui/PowerLevelTagBadge.svelte";
     import EmojiPicker from "$lib/components/ui/EmojiPicker.svelte";
@@ -305,45 +305,53 @@
             settingsState.privateReadReceipts,
         );
     });
-    const RECEIPT_CHOICES = $derived<
-        readonly [ReceiptOverride | null, string, string][]
+    const receiptChoices = $derived<
+        { value: ReceiptOverride | null; label: string; hint: string }[]
     >([
-        [
-            null,
-            t("common.default"),
-            inheritedReceiptsPrivate
+        {
+            value: null,
+            label: t("common.default"),
+            hint: inheritedReceiptsPrivate
                 ? t("roomSettings.readReceiptsDefaultHide")
                 : t("roomSettings.readReceiptsDefaultShare"),
-        ],
-        [
-            "public",
-            t("roomSettings.readReceiptsShare"),
-            t("roomSettings.readReceiptsShareDesc"),
-        ],
-        [
-            "private",
-            t("roomSettings.readReceiptsHide"),
-            t("roomSettings.readReceiptsHideDesc"),
-        ],
+        },
+        {
+            value: "public",
+            label: t("roomSettings.readReceiptsShare"),
+            hint: t("roomSettings.readReceiptsShareDesc"),
+        },
+        {
+            value: "private",
+            label: t("roomSettings.readReceiptsHide"),
+            hint: t("roomSettings.readReceiptsHideDesc"),
+        },
     ]);
 
-    const NOTIF_LEVELS: readonly [RoomNotificationSetting, string, string][] = [
-        [
-            "default",
-            t("common.default"),
-            t("roomSettings.useYourGlobalNotificationSettings"),
-        ],
-        [
-            "all",
-            t("roomSettings.allMessages"),
-            t("roomSettings.notifyForEveryMessage"),
-        ],
-        [
-            "mentions",
-            t("roomSettings.mentionsOnly"),
-            t("roomSettings.notifyOnlyForMentionsAndKeywords"),
-        ],
-        ["mute", t("common.mute"), t("roomSettings.neverNotify")],
+    const notificationChoices: {
+        value: RoomNotificationSetting;
+        label: string;
+        hint: string;
+    }[] = [
+        {
+            value: "default",
+            label: t("common.default"),
+            hint: t("roomSettings.useYourGlobalNotificationSettings"),
+        },
+        {
+            value: "all",
+            label: t("roomSettings.allMessages"),
+            hint: t("roomSettings.notifyForEveryMessage"),
+        },
+        {
+            value: "mentions",
+            label: t("roomSettings.mentionsOnly"),
+            hint: t("roomSettings.notifyOnlyForMentionsAndKeywords"),
+        },
+        {
+            value: "mute",
+            label: t("common.mute"),
+            hint: t("roomSettings.neverNotify"),
+        },
     ];
 
     async function applyNotification(setting: RoomNotificationSetting) {
@@ -374,39 +382,6 @@
         } finally {
             notifSaving = false;
         }
-    }
-
-    // Arrow-key roving over the notification radiogroup (the ARIA radio pattern).
-    // Only the checked radio is a tab stop; arrows move FOCUS between radios,
-    // Space/Enter (native <button>) still commits the selection. Focus-only —
-    // NOT selection-follows-focus — so a keypress never fires the push-rule
-    // network write (APG allows this when selection has a surprising side
-    // effect). Left/Right mirror Up/Down; Home/End jump to the ends; wraps.
-    function onNotifKeydown(e: KeyboardEvent) {
-        const key =
-            e.key === "ArrowRight"
-                ? "ArrowDown"
-                : e.key === "ArrowLeft"
-                  ? "ArrowUp"
-                  : e.key;
-        if (
-            key !== "ArrowDown" &&
-            key !== "ArrowUp" &&
-            key !== "Home" &&
-            key !== "End"
-        )
-            return;
-        const radios = Array.from(
-            (
-                e.currentTarget as HTMLElement
-            ).querySelectorAll<HTMLButtonElement>('[role="radio"]'),
-        );
-        if (radios.length === 0) return;
-        const from = radios.findIndex((el) => el === document.activeElement);
-        const next = nextActiveIndex(from, radios.length, key);
-        if (next < 0) return;
-        e.preventDefault();
-        radios[next].focus();
     }
 
     // Register the mobile sub-page with the central dismiss stack so Escape and
@@ -465,7 +440,8 @@
     function tabValue(tab: RoomSettingsTab): string | number | undefined {
         if (tab === "access" && stateLoaded) return joinRuleName(joinRule);
         if (tab === "notifications")
-            return NOTIF_LEVELS.find(([level]) => level === notifSetting)?.[1];
+            return notificationChoices.find((x) => x.value === notifSetting)
+                ?.label;
         // The member list may still be loading, but the server's count is known.
         if (tab === "members")
             return (void roomsState.roomsTick, room.getJoinedMemberCount());
@@ -1860,9 +1836,7 @@
         <div class="space-y-5">
             <!-- Avatar -->
             <div>
-                <p
-                    class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide mb-2"
-                >
+                <p class="section-heading mb-2">
                     {t("roomSettings.roomAvatar")}
                 </p>
                 <div class="flex items-center gap-4">
@@ -1883,7 +1857,7 @@
                     </div>
                     {#if canEditState}
                         <label
-                            class="cursor-pointer px-3 py-1.5 rounded bg-zam-raised hover:bg-zam-messageHover text-zam-textPrimary text-sm font-medium transition-colors {avatarUploading
+                            class=" px-3 py-1.5 rounded bg-zam-raised hover:bg-hover text-zam-textPrimary text-sm font-medium transition-colors {avatarUploading
                                 ? 'opacity-50 pointer-events-none'
                                 : ''}"
                         >
@@ -1906,7 +1880,7 @@
             <div>
                 <label
                     for="room-settings-name"
-                    class="block text-xs font-semibold text-zam-textMuted uppercase tracking-wide mb-1.5"
+                    class="section-heading block mb-1.5"
                     >{t("roomSettings.roomName")}</label
                 >
                 <input
@@ -1922,7 +1896,7 @@
             <div>
                 <label
                     for="room-settings-topic"
-                    class="block text-xs font-semibold text-zam-textMuted uppercase tracking-wide mb-1.5"
+                    class="section-heading block mb-1.5"
                     >{t("common.topic")}</label
                 >
                 <textarea
@@ -1954,17 +1928,13 @@
             <div
                 class="pt-4 mt-2 border-t border-zam-backgroundTertiary space-y-3"
             >
-                <p
-                    class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide"
-                >
+                <p class="section-heading">
                     {t("roomSettings.advanced")}
                 </p>
 
                 <!-- Room / Space ID (read-only, copyable) -->
                 <div>
-                    <p
-                        class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide mb-1.5"
-                    >
+                    <p class="section-heading mb-1.5">
                         {isSpace
                             ? t("roomSettings.spaceId")
                             : t("roomSettings.roomId")}
@@ -2017,7 +1987,7 @@
                                         class="rounded border border-zam-divider px-3 py-2"
                                     >
                                         <summary
-                                            class="cursor-pointer select-none text-sm text-zam-textPrimary"
+                                            class=" select-none text-sm text-zam-textPrimary"
                                             ><DisclosureArrow />{t(
                                                 "roomSettings.additionalCreators",
                                             )}
@@ -2070,7 +2040,7 @@
                                             upgradeCreators = [];
                                         }}
                                         disabled={upgrading}
-                                        class="px-4 py-2 rounded text-sm font-medium text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover transition-colors disabled:opacity-50"
+                                        class="px-4 py-2 rounded text-sm font-medium text-zam-textMuted hover:text-zam-textPrimary hover:bg-hover transition-colors disabled:opacity-50"
                                         >{t("common.cancel")}</button
                                     >
                                 </div>
@@ -2088,91 +2058,79 @@
         {:else}
             <div class="space-y-5">
                 <div>
-                    <p
-                        class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide mb-2"
-                    >
+                    <p class="section-heading mb-2">
                         {t("roomSettings.whoCanJoin")}
                     </p>
-                    <div class="space-y-1.5">
-                        {#each [["invite", "Invite only - members must be invited"], ["knock", "Knock - users can request to join"], ["public", "Public - anyone can join"]] as [value, label]}
-                            <label
-                                class="flex items-center gap-2.5 cursor-pointer {!canEditState
-                                    ? 'opacity-50 pointer-events-none'
-                                    : ''}"
-                            >
-                                <input
-                                    type="radio"
-                                    bind:group={joinRule}
-                                    {value}
-                                    class="accent-zam-accent"
-                                />
-                                <span class="text-sm text-zam-textPrimary"
-                                    >{label}</span
-                                >
-                            </label>
-                        {/each}
-                        <label
-                            class="flex items-center gap-2.5 cursor-pointer {!restrictedJoin.available
-                                ? 'opacity-50 pointer-events-none'
-                                : ''}"
-                        >
-                            <input
-                                type="radio"
-                                bind:group={joinRule}
-                                value={RESTRICTED_JOIN_RULE}
-                                disabled={!restrictedJoin.available}
-                                class="accent-zam-accent"
-                            />
-                            <span class="text-sm text-zam-textPrimary"
-                                >{parentSpaceNames
+                    <ChoiceList
+                        label={t("roomSettings.whoCanJoin")}
+                        value={joinRule}
+                        choices={[
+                            {
+                                value: "invite",
+                                label: t("roomSettings.joinRuleInvite"),
+                                disabled: !canEditState,
+                            },
+                            {
+                                value: "knock",
+                                label: t("roomSettings.joinRuleKnock"),
+                                disabled: !canEditState,
+                            },
+                            {
+                                value: "public",
+                                label: t("roomSettings.joinRulePublic"),
+                                disabled: !canEditState,
+                            },
+                            {
+                                value: RESTRICTED_JOIN_RULE,
+                                label: parentSpaceNames
                                     ? t(
                                           "roomSettings.spaceMembersAnyoneInCanJoin",
                                           { parentSpaceNames },
                                       )
                                     : t(
                                           "roomSettings.spaceMembersAnyoneInTheParent",
-                                      )}</span
-                            >
-                        </label>
-                        {#if restrictedJoin.reason}
-                            <p class="text-xs text-zam-textMuted ms-6">
-                                {restrictedJoin.reason}
-                            </p>
-                        {/if}
-                    </div>
+                                      ),
+                                hint: restrictedJoin.reason || undefined,
+                                disabled: !restrictedJoin.available,
+                            },
+                        ]}
+                        onChange={(rule) => (joinRule = rule)}
+                    />
                 </div>
 
                 <div>
-                    <p
-                        class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide mb-2"
-                    >
+                    <p class="section-heading mb-2">
                         {t("roomSettings.messageHistory")}
                     </p>
-                    <div class="space-y-1.5">
-                        {#each [["world_readable", "Anyone (including guests)"], ["shared", "Anyone once joined"], ["invited", "Members since invited"], ["joined", "Members since joining"]] as [value, label]}
-                            <label
-                                class="flex items-center gap-2.5 cursor-pointer {!canEditState
-                                    ? 'opacity-50 pointer-events-none'
-                                    : ''}"
-                            >
-                                <input
-                                    type="radio"
-                                    bind:group={historyVisibility}
-                                    {value}
-                                    class="accent-zam-accent"
-                                />
-                                <span class="text-sm text-zam-textPrimary"
-                                    >{label}</span
-                                >
-                            </label>
-                        {/each}
-                    </div>
+                    <ChoiceList
+                        label={t("roomSettings.messageHistory")}
+                        value={historyVisibility}
+                        choices={[
+                            {
+                                value: "world_readable",
+                                label: t("roomSettings.historyWorldReadable"),
+                            },
+                            {
+                                value: "shared",
+                                label: t("roomSettings.historyShared"),
+                            },
+                            {
+                                value: "invited",
+                                label: t("roomSettings.historyInvited"),
+                            },
+                            {
+                                value: "joined",
+                                label: t("roomSettings.historyJoined"),
+                            },
+                        ]}
+                        disabled={!canEditState}
+                        onChange={(visibility) =>
+                            (historyVisibility = visibility)}
+                    />
                 </div>
 
                 <div>
-                    <p
-                        class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide mb-2"
-                    >
+                    <p class="section-heading mb-2">
                         {t("roomSettings.guestAccess")}
                     </p>
                     <SettingRow
@@ -2193,9 +2151,7 @@
                 </div>
 
                 <div>
-                    <p
-                        class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide mb-2"
-                    >
+                    <p class="section-heading mb-2">
                         {t("roomSettings.discoverability")}
                     </p>
                     <SettingRow title={directoryLabel}
@@ -2220,9 +2176,7 @@
                 </div>
 
                 <div>
-                    <p
-                        class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide mb-2"
-                    >
+                    <p class="section-heading mb-2">
                         {t("roomSettings.addresses")}
                     </p>
                     <p class="text-xs text-zam-textMuted mb-2">
@@ -2246,9 +2200,9 @@
                                 </p>
                             {/if}
                         {:else}
-                            <ul class="space-y-1">
+                            <ul>
                                 {#each sortedAliases as alias (alias)}
-                                    <li class="flex items-center gap-2 min-w-0">
+                                    <li class="setting-row gap-2 min-w-0">
                                         <span
                                             class="text-sm text-zam-textPrimary font-mono truncate"
                                             title={alias}>{alias}</span
@@ -2373,9 +2327,7 @@
                 {/if}
 
                 <div>
-                    <p
-                        class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide mb-2"
-                    >
+                    <p class="section-heading mb-2">
                         {t("roomSettings.serverAccessControl")}
                     </p>
                     <p class="text-xs text-zam-textMuted mb-3">
@@ -2393,9 +2345,7 @@
                         </p>
                     {/if}
 
-                    <label
-                        for="acl-allow"
-                        class="block text-xs font-semibold text-zam-textMuted uppercase tracking-wide mb-1"
+                    <label for="acl-allow" class="section-heading block mb-1"
                         >{t("roomSettings.allowedServersOnePerLine")}</label
                     >
                     <textarea
@@ -2409,7 +2359,7 @@
 
                     <label
                         for="acl-deny"
-                        class="block text-xs font-semibold text-zam-textMuted uppercase tracking-wide mb-1 mt-3"
+                        class="section-heading block mb-1 mt-3"
                         >{t("roomSettings.deniedServersOnePerLine")}</label
                     >
                     <textarea
@@ -2468,9 +2418,7 @@
                 </div>
 
                 <div>
-                    <p
-                        class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide mb-2"
-                    >
+                    <p class="section-heading mb-2">
                         {t("roomSettings.policyServer")}
                     </p>
                     <p class="text-sm text-zam-textPrimary">
@@ -2491,9 +2439,7 @@
     {:else if activeTab === "notifications"}
         <div class="space-y-5">
             <div>
-                <p
-                    class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide mb-2"
-                >
+                <p class="section-heading mb-2">
                     {t("common.notifications")}
                 </p>
                 <p class="text-xs text-zam-textMuted mb-3">
@@ -2505,50 +2451,16 @@
                             "roomSettings.appliesToTheSpaceAndAll",
                         )}{/if}
                 </p>
-                <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
-                <div
-                    class="flex flex-col gap-1"
-                    role="radiogroup"
-                    aria-label={t("roomSettings.notificationLevel")}
-                    tabindex="-1"
-                    onkeydown={onNotifKeydown}
-                >
-                    {#each NOTIF_LEVELS as [val, label, desc] (val)}
-                        <button
-                            type="button"
-                            role="radio"
-                            aria-checked={notifSetting === val}
-                            tabindex={notifSetting === val ? 0 : -1}
-                            disabled={notifSaving}
-                            onclick={() => applyNotification(val)}
-                            class="w-full text-start px-3 py-2 rounded flex items-start gap-3 transition-colors hover:bg-zam-messageHover disabled:opacity-60"
-                            class:bg-zam-messageHover={notifSetting === val}
-                        >
-                            <span
-                                class="mt-0.5 w-3 flex items-center justify-center flex-shrink-0 text-zam-accent"
-                            >
-                                {#if notifSetting === val}<Circle
-                                        size={8}
-                                        fill="currentColor"
-                                    />{/if}
-                            </span>
-                            <span class="min-w-0">
-                                <span
-                                    class="block text-sm font-medium text-zam-textPrimary"
-                                    >{label}</span
-                                >
-                                <span class="block text-xs text-zam-textMuted"
-                                    >{desc}</span
-                                >
-                            </span>
-                        </button>
-                    {/each}
-                </div>
+                <ChoiceList
+                    label={t("roomSettings.notificationLevel")}
+                    value={notifSetting}
+                    choices={notificationChoices}
+                    disabled={notifSaving}
+                    onChange={applyNotification}
+                />
             </div>
             <div>
-                <p
-                    class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide mb-2"
-                >
+                <p class="section-heading mb-2">
                     {t("roomSettings.readReceipts")}
                 </p>
                 <p class="text-xs text-zam-textMuted mb-3">
@@ -2556,50 +2468,18 @@
                         ? t("roomSettings.readReceiptsSpaceHelp")
                         : t("roomSettings.readReceiptsRoomHelp")}
                 </p>
-                <div
-                    class="flex flex-col gap-1"
-                    role="radiogroup"
-                    aria-label={t("roomSettings.readReceipts")}
-                >
-                    {#each RECEIPT_CHOICES as [val, label, desc] (val ?? "default")}
-                        <button
-                            type="button"
-                            role="radio"
-                            aria-checked={receiptChoice === val}
-                            onclick={() => setReceiptOverride(room.roomId, val)}
-                            class="w-full text-start px-3 py-2 rounded flex items-start gap-3 transition-colors hover:bg-zam-messageHover"
-                            class:bg-zam-messageHover={receiptChoice === val}
-                        >
-                            <span
-                                class="mt-0.5 w-3 flex items-center justify-center flex-shrink-0 text-zam-accent"
-                            >
-                                {#if receiptChoice === val}<Circle
-                                        size={8}
-                                        fill="currentColor"
-                                    />{/if}
-                            </span>
-                            <span class="min-w-0">
-                                <span
-                                    class="block text-sm font-medium text-zam-textPrimary"
-                                    >{label}</span
-                                >
-                                <span class="block text-xs text-zam-textMuted"
-                                    >{desc}</span
-                                >
-                            </span>
-                        </button>
-                    {/each}
-                </div>
+                <ChoiceList
+                    label={t("roomSettings.readReceipts")}
+                    value={receiptChoice}
+                    choices={receiptChoices}
+                    onChange={(choice) =>
+                        setReceiptOverride(room.roomId, choice)}
+                />
             </div>
-            <div>
-                <p
-                    class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide mb-2"
-                >
-                    {t("roomSettings.mediaPreviews")}
-                </p>
+            <SettingRow title={t("roomSettings.mediaPreviews")}>
                 <Select
                     label={t("roomSettings.mediaPreviews")}
-                    class="w-full"
+                    variant="row"
                     value={mediaPreviewOverride ?? "default"}
                     onchange={onRoomMediaPreviewsChange}
                 >
@@ -2614,16 +2494,14 @@
                     >
                     <option value="off">{mediaPreviewLabel("off")}</option>
                 </Select>
-            </div>
+            </SettingRow>
         </div>
 
         <!-- ── Security ────────────────────────────────────────── -->
     {:else if activeTab === "security"}
         <div class="space-y-5">
             <div>
-                <p
-                    class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide mb-2"
-                >
+                <p class="section-heading mb-2">
                     {t("roomSettings.encryption")}
                 </p>
                 <span
@@ -2645,9 +2523,7 @@
 
             {#if encrypted}
                 <div>
-                    <p
-                        class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide mb-2"
-                    >
+                    <p class="section-heading mb-2">
                         {t("roomSettings.roomKey")}
                     </p>
                     <p class="text-xs text-zam-textMuted mb-2">
@@ -2691,7 +2567,7 @@
                     <div class="space-y-2">
                         <label
                             for="room-settings-enc-confirm"
-                            class="block text-xs font-semibold text-zam-textMuted uppercase tracking-wide"
+                            class="section-heading block"
                             >{t("roomSettings.typeToConfirm", {
                                 ENABLE_ENCRYPTION_CONFIRM_PHRASE,
                             })}</label
@@ -2727,7 +2603,7 @@
                                     encError = "";
                                 }}
                                 disabled={encEnabling}
-                                class="px-4 py-2 rounded text-sm font-medium text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover transition-colors disabled:opacity-50"
+                                class="px-4 py-2 rounded text-sm font-medium text-zam-textMuted hover:text-zam-textPrimary hover:bg-hover transition-colors disabled:opacity-50"
                                 >{t("common.cancel")}</button
                             >
                         </div>
@@ -2816,9 +2692,7 @@
                 {#each permGroups as { group, entries } (group)}
                     {#if entries.length > 0}
                         <div class="space-y-3">
-                            <h4
-                                class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide"
-                            >
+                            <h4 class="section-heading">
                                 {t(PERM_GROUP_LABEL_KEYS[group] as any)}
                             </h4>
                             <div class={permissionListClass}>
@@ -2951,9 +2825,7 @@
                 {/each}
 
                 <div class="space-y-3">
-                    <h4
-                        class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide"
-                    >
+                    <h4 class="section-heading">
                         {t("roomSettings.perm.groupModeration")}
                     </h4>
                     <div class={permissionListClass}>
@@ -2999,9 +2871,7 @@
                 </div>
 
                 <div class="space-y-3">
-                    <h4
-                        class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide"
-                    >
+                    <h4 class="section-heading">
                         {t("roomSettings.perm.groupDefaults")}
                     </h4>
                     <div class={permissionListClass}>
@@ -3021,9 +2891,7 @@
                 </div>
 
                 <div class="space-y-3">
-                    <h4
-                        class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide"
-                    >
+                    <h4 class="section-heading">
                         {t("roomSettings.perm.groupCustom")}
                     </h4>
                     <p class="text-xs text-zam-textMuted">
@@ -3133,9 +3001,7 @@
         <!-- ── Role tags (MSC3949) ─────────────────────────────── -->
         <div class="space-y-3 mt-6 pt-6 border-t border-zam-divider">
             <div class="space-y-1">
-                <h4
-                    class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide"
-                >
+                <h4 class="section-heading">
                     {t("roomSettings.roleTags")}
                 </h4>
                 <p class="text-xs text-zam-textMuted">
@@ -3148,192 +3014,198 @@
                 {/if}
             </div>
 
-            {#each roleTagRows as row (row.key)}
-                {@const imageIcon = row.icon.startsWith("mxc://")}
-                <div
-                    class="flex flex-wrap items-center gap-2 p-2 rounded bg-zam-raised"
-                >
-                    <input
-                        enterkeyhint="next"
-                        type="number"
-                        step="1"
-                        aria-label={t("roomSettings.roleTagLevel")}
-                        title={t("roomSettings.roleTagLevel")}
-                        value={row.level}
-                        oninput={(e) =>
-                            updateRoleTag(row.key, {
-                                level: (e.currentTarget as HTMLInputElement)
-                                    .value,
-                            })}
-                        disabled={!canEditTags || roleTagsSaving}
-                        class="field w-16 text-center"
-                    />
-                    <input
-                        enterkeyhint="done"
-                        type="text"
-                        maxlength="64"
-                        placeholder={t("roomSettings.roleTagName")}
-                        aria-label={t("roomSettings.roleTagName")}
-                        value={row.name}
-                        oninput={(e) =>
-                            updateRoleTag(row.key, {
-                                name: (e.currentTarget as HTMLInputElement)
-                                    .value,
-                            })}
-                        disabled={!canEditTags || roleTagsSaving}
-                        class="field flex-1 min-w-[8rem]"
-                    />
-                    <div class="flex items-center gap-1">
+            <div>
+                {#each roleTagRows as row (row.key)}
+                    {@const imageIcon = row.icon.startsWith("mxc://")}
+                    <div class="setting-row flex-wrap gap-2 py-2">
                         <input
-                            type="color"
-                            aria-label={t("roomSettings.roleTagColor")}
-                            title={t("roomSettings.roleTagColor")}
-                            value={row.color || "#808080"}
+                            enterkeyhint="next"
+                            type="number"
+                            step="1"
+                            aria-label={t("roomSettings.roleTagLevel")}
+                            title={t("roomSettings.roleTagLevel")}
+                            value={row.level}
                             oninput={(e) =>
                                 updateRoleTag(row.key, {
-                                    color: (e.currentTarget as HTMLInputElement)
+                                    level: (e.currentTarget as HTMLInputElement)
                                         .value,
                                 })}
                             disabled={!canEditTags || roleTagsSaving}
-                            class="w-9 h-8 rounded cursor-pointer bg-transparent border border-zam-divider disabled:opacity-50"
+                            class="field w-16 text-center"
                         />
-                        <button
-                            type="button"
-                            onclick={() =>
-                                updateRoleTag(row.key, {
-                                    color: "",
-                                })}
-                            disabled={!canEditTags ||
-                                !row.color ||
-                                roleTagsSaving}
-                            class="px-2 py-1 rounded text-xs text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover transition-colors disabled:opacity-40"
-                            >{t("roomSettings.roleTagClearColor")}</button
-                        >
-                    </div>
-                    <div class="flex items-center gap-1">
-                        {#if row.icon}
-                            <PowerLevelTagBadge
-                                tag={{
-                                    name: row.name || "?",
-                                    icon: {
-                                        key: row.icon,
-                                        info: row.iconInfo,
-                                    },
-                                }}
-                                showName={false}
-                                size="md"
-                            />
-                        {/if}
-                        <div class="relative" data-role-tag-emoji>
-                            <button
-                                type="button"
-                                onclick={(e) => toggleRoleTagPicker(row, e)}
-                                disabled={!canEditTags || roleTagsSaving}
-                                aria-label={t("roomSettings.roleTagPickEmoji")}
-                                title={t("roomSettings.roleTagPickEmoji")}
-                                aria-expanded={roleTagPickerKey === row.key}
-                                class="button button-small button-secondary"
-                            >
-                                <Smile size={16} />
-                            </button>
-                            {#if roleTagPickerKey === row.key}
-                                <Portal>
-                                    <!-- svelte-ignore a11y_no_static_element_interactions -->
-                                    <div
-                                        class="fixed z-[1000]"
-                                        data-role-tag-emoji
-                                        style:left="{roleTagPickerPos.left}px"
-                                        style:top="{roleTagPickerPos.top}px"
-                                        onkeydown={(e) => {
-                                            // Escape closes just
-                                            // this picker, not the
-                                            // settings dialog.
-                                            if (e.key === "Escape")
-                                                e.stopPropagation();
-                                        }}
-                                    >
-                                        <EmojiPicker
-                                            {room}
-                                            onSelect={(emoji) =>
-                                                pickRoleTagEmoji(
-                                                    row.key,
-                                                    emoji,
-                                                )}
-                                            onSelectCustom={(emoji) =>
-                                                pickRoleTagCustomEmoji(
-                                                    row.key,
-                                                    emoji,
-                                                )}
-                                            onClose={() =>
-                                                (roleTagPickerKey = null)}
-                                        />
-                                    </div>
-                                </Portal>
-                            {/if}
-                        </div>
                         <input
                             enterkeyhint="done"
                             type="text"
-                            maxlength="256"
-                            placeholder={t("roomSettings.roleTagIcon")}
-                            aria-label={t("roomSettings.roleTagIcon")}
-                            value={imageIcon ? "" : row.icon}
+                            maxlength="64"
+                            placeholder={t("roomSettings.roleTagName")}
+                            aria-label={t("roomSettings.roleTagName")}
+                            value={row.name}
                             oninput={(e) =>
                                 updateRoleTag(row.key, {
-                                    icon: (e.currentTarget as HTMLInputElement)
+                                    name: (e.currentTarget as HTMLInputElement)
                                         .value,
-                                    iconInfo: undefined,
                                 })}
-                            disabled={!canEditTags ||
-                                roleTagsSaving ||
-                                imageIcon}
-                            class="field w-28"
+                            disabled={!canEditTags || roleTagsSaving}
+                            class="field flex-1 min-w-[8rem]"
                         />
-                        <label
-                            class="px-2 py-1 rounded text-xs bg-zam-backgroundSecondary hover:bg-zam-messageHover text-zam-textPrimary cursor-pointer transition-colors {!canEditTags ||
-                            roleTagsSaving ||
-                            roleTagIconBusy !== null
-                                ? 'opacity-50 pointer-events-none'
-                                : ''}"
-                            >{roleTagIconBusy === row.key
-                                ? t("common.uploading")
-                                : t("roomSettings.roleTagUploadIcon")}
+                        <div class="flex items-center gap-1">
                             <input
-                                type="file"
-                                accept="image/*"
-                                class="hidden"
-                                onchange={(e) =>
-                                    handleRoleTagIconUpload(row, e)}
-                                disabled={!canEditTags ||
-                                    roleTagsSaving ||
-                                    roleTagIconBusy !== null}
+                                type="color"
+                                aria-label={t("roomSettings.roleTagColor")}
+                                title={t("roomSettings.roleTagColor")}
+                                value={row.color || "#808080"}
+                                oninput={(e) =>
+                                    updateRoleTag(row.key, {
+                                        color: (
+                                            e.currentTarget as HTMLInputElement
+                                        ).value,
+                                    })}
+                                disabled={!canEditTags || roleTagsSaving}
+                                class="w-9 h-8 rounded bg-transparent border border-zam-divider disabled:opacity-50"
                             />
-                        </label>
-                        {#if row.icon}
                             <button
                                 type="button"
                                 onclick={() =>
                                     updateRoleTag(row.key, {
-                                        icon: "",
+                                        color: "",
+                                    })}
+                                disabled={!canEditTags ||
+                                    !row.color ||
+                                    roleTagsSaving}
+                                class="px-2 py-1 rounded text-xs text-zam-textMuted hover:text-zam-textPrimary hover:bg-hover transition-colors disabled:opacity-40"
+                                >{t("roomSettings.roleTagClearColor")}</button
+                            >
+                        </div>
+                        <div class="flex items-center gap-1">
+                            {#if row.icon}
+                                <PowerLevelTagBadge
+                                    tag={{
+                                        name: row.name || "?",
+                                        icon: {
+                                            key: row.icon,
+                                            info: row.iconInfo,
+                                        },
+                                    }}
+                                    showName={false}
+                                    size="md"
+                                />
+                            {/if}
+                            <div class="relative" data-role-tag-emoji>
+                                <button
+                                    type="button"
+                                    onclick={(e) => toggleRoleTagPicker(row, e)}
+                                    disabled={!canEditTags || roleTagsSaving}
+                                    aria-label={t(
+                                        "roomSettings.roleTagPickEmoji",
+                                    )}
+                                    title={t("roomSettings.roleTagPickEmoji")}
+                                    aria-expanded={roleTagPickerKey === row.key}
+                                    class="button button-small button-secondary"
+                                >
+                                    <Smile size={16} />
+                                </button>
+                                {#if roleTagPickerKey === row.key}
+                                    <Portal>
+                                        <!-- svelte-ignore a11y_no_static_element_interactions -->
+                                        <div
+                                            class="fixed z-[1000]"
+                                            data-role-tag-emoji
+                                            style:left="{roleTagPickerPos.left}px"
+                                            style:top="{roleTagPickerPos.top}px"
+                                            onkeydown={(e) => {
+                                                // Escape closes just
+                                                // this picker, not the
+                                                // settings dialog.
+                                                if (e.key === "Escape")
+                                                    e.stopPropagation();
+                                            }}
+                                        >
+                                            <EmojiPicker
+                                                {room}
+                                                onSelect={(emoji) =>
+                                                    pickRoleTagEmoji(
+                                                        row.key,
+                                                        emoji,
+                                                    )}
+                                                onSelectCustom={(emoji) =>
+                                                    pickRoleTagCustomEmoji(
+                                                        row.key,
+                                                        emoji,
+                                                    )}
+                                                onClose={() =>
+                                                    (roleTagPickerKey = null)}
+                                            />
+                                        </div>
+                                    </Portal>
+                                {/if}
+                            </div>
+                            <input
+                                enterkeyhint="done"
+                                type="text"
+                                maxlength="256"
+                                placeholder={t("roomSettings.roleTagIcon")}
+                                aria-label={t("roomSettings.roleTagIcon")}
+                                value={imageIcon ? "" : row.icon}
+                                oninput={(e) =>
+                                    updateRoleTag(row.key, {
+                                        icon: (
+                                            e.currentTarget as HTMLInputElement
+                                        ).value,
                                         iconInfo: undefined,
                                     })}
-                                disabled={!canEditTags || roleTagsSaving}
-                                class="px-2 py-1 rounded text-xs text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover transition-colors disabled:opacity-40"
-                                >{t("roomSettings.roleTagRemoveIcon")}</button
+                                disabled={!canEditTags ||
+                                    roleTagsSaving ||
+                                    imageIcon}
+                                class="field w-28"
+                            />
+                            <label
+                                class="px-2 py-1 rounded text-xs bg-zam-backgroundSecondary hover:bg-hover text-zam-textPrimary transition-colors {!canEditTags ||
+                                roleTagsSaving ||
+                                roleTagIconBusy !== null
+                                    ? 'opacity-50 pointer-events-none'
+                                    : ''}"
+                                >{roleTagIconBusy === row.key
+                                    ? t("common.uploading")
+                                    : t("roomSettings.roleTagUploadIcon")}
+                                <input
+                                    type="file"
+                                    accept="image/*"
+                                    class="hidden"
+                                    onchange={(e) =>
+                                        handleRoleTagIconUpload(row, e)}
+                                    disabled={!canEditTags ||
+                                        roleTagsSaving ||
+                                        roleTagIconBusy !== null}
+                                />
+                            </label>
+                            {#if row.icon}
+                                <button
+                                    type="button"
+                                    onclick={() =>
+                                        updateRoleTag(row.key, {
+                                            icon: "",
+                                            iconInfo: undefined,
+                                        })}
+                                    disabled={!canEditTags || roleTagsSaving}
+                                    class="px-2 py-1 rounded text-xs text-zam-textMuted hover:text-zam-textPrimary hover:bg-hover transition-colors disabled:opacity-40"
+                                    >{t(
+                                        "roomSettings.roleTagRemoveIcon",
+                                    )}</button
+                                >
+                            {/if}
+                        </div>
+                        {#if canEditTags}
+                            <button
+                                type="button"
+                                onclick={() => removeRoleTag(row.key)}
+                                disabled={roleTagsSaving}
+                                class="ms-auto px-2 py-1 rounded text-xs text-zam-danger hover:bg-hover transition-colors disabled:opacity-40"
+                                >{t("roomSettings.removeRoleTag")}</button
                             >
                         {/if}
                     </div>
-                    {#if canEditTags}
-                        <button
-                            type="button"
-                            onclick={() => removeRoleTag(row.key)}
-                            disabled={roleTagsSaving}
-                            class="ms-auto px-2 py-1 rounded text-xs text-zam-danger hover:bg-zam-messageHover transition-colors disabled:opacity-40"
-                            >{t("roomSettings.removeRoleTag")}</button
-                        >
-                    {/if}
-                </div>
-            {/each}
+                {/each}
+            </div>
 
             {#if canEditTags}
                 <div class="flex flex-wrap items-center gap-2">
@@ -3404,18 +3276,16 @@
                     </p>{/if}
 
                 {#if canModerateKnocks && knockingMembers.length > 0}
-                    <div class="space-y-1">
-                        <p
-                            class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide"
-                        >
+                    <div>
+                        <p class="section-heading">
                             {t("roomSettings.pendingJoinRequests", {
                                 length: knockingMembers.length,
                             })}
                         </p>
                         {#each knockingMembers as member (member.userId)}
                             {@const reason = getMemberKnockReason(member)}
-                            <div class="rounded bg-zam-raised overflow-hidden">
-                                <div class="flex items-center gap-3 p-2">
+                            <div class="setting-row setting-row-tall">
+                                <div class="flex items-center gap-3">
                                     <Avatar
                                         src={mxcToHttp(
                                             member.getMxcAvatarUrl(),
@@ -3445,7 +3315,7 @@
                                                     doDenyKnock(member.userId)}
                                                 disabled={memberActionPending ===
                                                     member.userId}
-                                                class="px-2.5 py-1 rounded text-xs font-semibold text-zam-textMuted hover:text-white hover:bg-zam-danger border border-zam-divider hover:border-zam-danger transition-colors disabled:opacity-50"
+                                                class="px-2.5 py-1 rounded text-xs font-semibold text-zam-textMuted hover:bg-hover border border-zam-divider hover:border-zam-danger transition-colors disabled:opacity-50"
                                                 >{t(
                                                     "roomSettings.deny",
                                                 )}</button
@@ -3469,7 +3339,7 @@
                                 </div>
                                 {#if reason}
                                     <div
-                                        class="px-3 pb-2 -mt-1 text-xs text-zam-textMuted break-words"
+                                        class="mt-1 text-xs text-zam-textMuted break-words"
                                     >
                                         "{reason}"
                                     </div>
@@ -3586,17 +3456,13 @@
                                                     member.userId
                                                         ? null
                                                         : member.userId)}
-                                            class="p-1 rounded text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover transition-colors"
+                                            class="icon-button p-1"
                                             title={t("common.actions")}
                                         >
-                                            <svg
+                                            <EllipsisVertical
                                                 class="w-4 h-4"
-                                                fill="currentColor"
-                                                viewBox="0 0 24 24"
-                                                ><path
-                                                    d="M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"
-                                                /></svg
-                                            >
+                                                aria-hidden="true"
+                                            />
                                         </button>
                                     {/if}
                                 </div>
@@ -3778,11 +3644,9 @@
             {#if roomsError}<p class="text-sm text-zam-danger">
                     {roomsError}
                 </p>{/if}
-            <div class="space-y-1.5">
+            <div>
                 {#each spaceChildren as child (child.roomId)}
-                    <div
-                        class="flex items-center gap-3 p-2 rounded bg-zam-raised"
-                    >
+                    <div class="setting-row">
                         <div
                             class="w-7 h-7 rounded-full bg-zam-backgroundSecondary flex-shrink-0 overflow-hidden flex items-center justify-center text-xs font-bold text-zam-textMuted"
                         >
@@ -3819,7 +3683,7 @@
                                 disabled={roomActionPending === child.roomId}
                                 class="px-2.5 py-1 rounded text-xs font-semibold {child.suggested
                                     ? 'text-zam-textMuted hover:text-zam-textPrimary'
-                                    : 'text-zam-accent hover:underline'} transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                                    : 'text-zam-accent hover:underline'} transition-colors disabled:opacity-50"
                                 title={child.suggested
                                     ? t("roomSettings.removeSuggestedHint")
                                     : t("roomSettings.markAsSuggested")}
@@ -3848,17 +3712,10 @@
                             <button
                                 onclick={() => doRemoveChild(child)}
                                 disabled={roomActionPending === child.roomId}
-                                class="p-1 rounded text-zam-textMuted hover:text-zam-danger hover:bg-zam-messageHover transition-colors disabled:opacity-50"
+                                class="icon-button p-1"
                                 title={t("roomSettings.removeFromSpace")}
                             >
-                                <svg
-                                    class="w-4 h-4"
-                                    fill="currentColor"
-                                    viewBox="0 0 24 24"
-                                    ><path
-                                        d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"
-                                    /></svg
-                                >
+                                <X class="w-4 h-4" aria-hidden="true" />
                             </button>
                         {/if}
                     </div>
@@ -3903,7 +3760,7 @@
         role="dialog"
         aria-modal="true"
         aria-labelledby="room-settings-title"
-        class="relative z-10 bg-zam-backgroundSecondary rounded-none md:rounded-xl shadow-2xl w-full max-w-2xl flex flex-col overflow-hidden h-[100dvh] md:h-[85dvh] pt-safe md:pt-0"
+        class="settings-dialog relative z-10 bg-zam-backgroundSecondary rounded-none md:rounded-xl shadow-2xl w-full max-w-4xl flex flex-col overflow-hidden h-[100dvh] md:h-[85dvh] pt-safe md:pt-0"
         use:focusTrap
         transition:pageSlide|global={{ enabled: interfaceState.isMobile }}
     >
@@ -3947,13 +3804,9 @@
                 <button
                     onclick={onClose}
                     aria-label={t("roomSettings.closeSettings")}
-                    class="p-1.5 rounded text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover transition-colors flex-shrink-0"
+                    class="icon-button p-1.5 flex-shrink-0"
                 >
-                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"
-                        ><path
-                            d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"
-                        /></svg
-                    >
+                    <X class="w-5 h-5" aria-hidden="true" />
                 </button>
             </div>
 

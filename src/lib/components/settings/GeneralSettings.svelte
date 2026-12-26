@@ -53,9 +53,7 @@
 <div class="space-y-6">
     {#if isDesktopTray()}
         <section data-setting-anchor="cust-behavior">
-            <p
-                class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide mb-3"
-            >
+            <p class="section-heading mb-3">
                 {t("generalSettings.desktop")}
             </p>
             {#if autostartInfo?.available}

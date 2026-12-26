@@ -518,21 +518,19 @@
 
 <section>
     <div class="mb-2 flex items-center gap-2">
-        <p
-            class="flex-1 text-xs font-semibold text-zam-textMuted uppercase tracking-wide"
-        >
+        <p class="section-heading flex-1">
             {t("gpuDebug.title")}
         </p>
         <button
             onclick={load}
             disabled={loading}
-            class="px-2.5 py-1 rounded text-xs font-semibold bg-zam-backgroundSecondary hover:bg-zam-messageHover text-zam-textPrimary disabled:opacity-50"
+            class="px-2.5 py-1 rounded text-xs font-semibold bg-zam-backgroundSecondary hover:bg-hover text-zam-textPrimary disabled:opacity-50"
             >{t("debugSettings.refresh")}</button
         >
         <button
             onclick={copy}
             disabled={!reportJson}
-            class="px-2.5 py-1 rounded text-xs font-semibold bg-zam-backgroundSecondary hover:bg-zam-messageHover text-zam-textPrimary disabled:opacity-50"
+            class="px-2.5 py-1 rounded text-xs font-semibold bg-zam-backgroundSecondary hover:bg-hover text-zam-textPrimary disabled:opacity-50"
             >{copied ? t("debugSettings.copied") : t("common.copy")}</button
         >
     </div>
@@ -686,14 +684,14 @@
         >
             <button
                 onclick={() => void window.desktop?.gpu?.repaint?.()}
-                class="px-2.5 py-1 rounded text-xs font-semibold bg-zam-backgroundSecondary hover:bg-zam-messageHover text-zam-textPrimary"
+                class="px-2.5 py-1 rounded text-xs font-semibold bg-zam-backgroundSecondary hover:bg-hover text-zam-textPrimary"
                 >{t("gpuDebug.repaint")}</button
             >
         </SettingRow>
     {/if}
 
     {#if canMeasureMemory}
-        <div class="setting-row block">
+        <div class="setting-row setting-row-tall">
             <div class="flex items-center gap-3">
                 <div class="flex-1 min-w-0">
                     <p class="text-sm text-zam-textPrimary">
@@ -706,7 +704,7 @@
                 {#if memoryText}
                     <button
                         onclick={copyMemory}
-                        class="px-2.5 py-1 rounded text-xs font-semibold bg-zam-backgroundSecondary hover:bg-zam-messageHover text-zam-textPrimary"
+                        class="px-2.5 py-1 rounded text-xs font-semibold bg-zam-backgroundSecondary hover:bg-hover text-zam-textPrimary"
                         >{memoryCopied
                             ? t("debugSettings.copied")
                             : t("common.copy")}</button
@@ -715,7 +713,7 @@
                 <button
                     onclick={measureMemory}
                     disabled={measuringMemory}
-                    class="px-2.5 py-1 rounded text-xs font-semibold bg-zam-backgroundSecondary hover:bg-zam-messageHover text-zam-textPrimary disabled:opacity-50"
+                    class="px-2.5 py-1 rounded text-xs font-semibold bg-zam-backgroundSecondary hover:bg-hover text-zam-textPrimary disabled:opacity-50"
                     >{measuringMemory
                         ? t("gpuDebug.memoryMeasuring")
                         : t("gpuDebug.memoryMeasure")}</button
@@ -727,7 +725,7 @@
                 </p>
             {:else if memoryText}
                 <pre
-                    class="mt-2 max-h-80 overflow-auto whitespace-pre rounded bg-zam-raised p-2 text-xs font-mono text-zam-textPrimary select-text">{memoryText}</pre>
+                    class="mt-2 max-h-80 overflow-auto whitespace-pre text-xs font-mono text-zam-textPrimary select-text">{memoryText}</pre>
             {/if}
             {#if memoryRecord}
                 <SettingRow
@@ -737,7 +735,6 @@
                     <Select
                         variant="row"
                         label={t("gpuDebug.memoryRecordInterval")}
-                        class="w-full"
                         bind:value={recordInterval}
                         disabled={recording}
                     >
@@ -753,7 +750,7 @@
                         onclick={toggleRecording}
                         class="px-2.5 py-1 rounded text-xs font-semibold {recording
                             ? 'bg-zam-danger text-white'
-                            : 'bg-zam-backgroundSecondary hover:bg-zam-messageHover text-zam-textPrimary'}"
+                            : 'bg-zam-backgroundSecondary hover:bg-hover text-zam-textPrimary'}"
                         >{recording
                             ? t("gpuDebug.memoryRecordStop")
                             : t("gpuDebug.memoryRecordStart")}</button
@@ -775,21 +772,21 @@
                         {#if seriesText}
                             <button
                                 onclick={copySeries}
-                                class="px-2.5 py-1 rounded text-xs font-semibold bg-zam-backgroundSecondary hover:bg-zam-messageHover text-zam-textPrimary"
+                                class="px-2.5 py-1 rounded text-xs font-semibold bg-zam-backgroundSecondary hover:bg-hover text-zam-textPrimary"
                                 >{seriesCopied
                                     ? t("debugSettings.copied")
                                     : t("common.copy")}</button
                             >
                             <button
                                 onclick={saveSeriesCsv}
-                                class="px-2.5 py-1 rounded text-xs font-semibold bg-zam-backgroundSecondary hover:bg-zam-messageHover text-zam-textPrimary"
+                                class="px-2.5 py-1 rounded text-xs font-semibold bg-zam-backgroundSecondary hover:bg-hover text-zam-textPrimary"
                                 >{t("gpuDebug.memoryRecordCsv")}</button
                             >
                         {/if}
                     </div>
                     {#if seriesText}
                         <pre
-                            class="mt-2 max-h-80 overflow-auto whitespace-pre rounded bg-zam-raised p-2 text-xs font-mono text-zam-textPrimary select-text">{seriesText}</pre>
+                            class="mt-2 max-h-80 overflow-auto whitespace-pre text-xs font-mono text-zam-textPrimary select-text">{seriesText}</pre>
                     {/if}
                 {/if}
             {/if}
@@ -803,9 +800,7 @@
             {t("common.loading")}
         </p>
     {:else}
-        <p
-            class="mt-3 mb-1 text-xs font-semibold text-zam-textMuted uppercase tracking-wide"
-        >
+        <p class="section-heading mt-3 mb-1">
             {t("gpuDebug.videoDecoding")}
         </p>
         {#each decode as [name, d]}
@@ -825,9 +820,7 @@
         {/each}
 
         {#if encode.length}
-            <p
-                class="mt-3 mb-1 text-xs font-semibold text-zam-textMuted uppercase tracking-wide"
-            >
+            <p class="section-heading mt-3 mb-1">
                 {t("gpuDebug.videoEncoding")}
             </p>
             {#each encode as [name, d]}
@@ -854,7 +847,7 @@
                     <button
                         onclick={runEncodeTest}
                         disabled={encodeTesting}
-                        class="px-2.5 py-1 rounded text-xs font-semibold bg-zam-backgroundSecondary hover:bg-zam-messageHover text-zam-textPrimary disabled:opacity-50"
+                        class="px-2.5 py-1 rounded text-xs font-semibold bg-zam-backgroundSecondary hover:bg-hover text-zam-textPrimary disabled:opacity-50"
                         >{t("gpuDebug.encodeTest")}</button
                     >
                     <span class="text-xs text-zam-textMuted"
@@ -878,9 +871,7 @@
         {/if}
 
         {#if report}
-            <p
-                class="mt-3 mb-1 text-xs font-semibold text-zam-textMuted uppercase tracking-wide"
-            >
+            <p class="section-heading mt-3 mb-1">
                 {t("gpuDebug.featureStatus")}
             </p>
             {#each Object.entries(report.featureStatus) as [feature, status]}
@@ -899,8 +890,7 @@
             {/each}
 
             <details class="mt-3">
-                <summary
-                    class="cursor-pointer text-xs font-semibold text-zam-textMuted uppercase tracking-wide"
+                <summary class="section-heading"
                     ><DisclosureArrow />{t("gpuDebug.details")}</summary
                 >
                 <pre

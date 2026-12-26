@@ -330,45 +330,8 @@
 </script>
 
 <div class="space-y-6">
-    {#if canLinkDevice || canShowQr}
-        <section class="space-y-3">
-            <h3
-                class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide"
-            >
-                {t("qrLogin.loginSectionTitle")}
-            </h3>
-            <p class="text-sm text-zam-textMuted">
-                {canLinkDevice
-                    ? t("qrLogin.loginSectionIntro")
-                    : t("qrLogin.tokenSectionIntro")}
-            </p>
-            <div class="flex flex-wrap gap-2">
-                {#if canLinkDevice}
-                    <button
-                        onclick={() => (linkMode = "scan")}
-                        class="button button-primary"
-                        >{t("qrLogin.linkButton")}</button
-                    >
-                    <button
-                        onclick={() => (linkMode = "code")}
-                        class="button button-secondary"
-                        >{t("qrLogin.codeButton")}</button
-                    >
-                {/if}
-                {#if canShowQr}
-                    <button
-                        onclick={() => (linkMode = "show")}
-                        class="button button-secondary"
-                        >{t("qrLogin.showButton")}</button
-                    >
-                {/if}
-            </div>
-        </section>
-    {/if}
     <section>
-        <p
-            class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide mb-3"
-        >
+        <p class="section-heading mb-3">
             {t("accountSettings.profile")}
         </p>
         <div class="flex items-center gap-4">
@@ -447,9 +410,7 @@
     />
 
     <section class="space-y-2 text-sm">
-        <p
-            class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide"
-        >
+        <p class="section-heading">
             {t("accountSettings.account")}
         </p>
         <div class="setting-row justify-between text-sm">
@@ -481,9 +442,7 @@
     </section>
 
     <section>
-        <p
-            class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide mb-3"
-        >
+        <p class="section-heading mb-3">
             {t("accountSettings.presence")}
         </p>
         {#if presenceControlsShown(settingsState.presenceUnsupported, settingsState.shareProfilePresence)}
@@ -534,9 +493,7 @@
     </section>
 
     <section>
-        <p
-            class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide mb-3"
-        >
+        <p class="section-heading mb-3">
             {t("accountSettings.password")}
         </p>
         {#if providerManaged}
@@ -615,9 +572,7 @@
     </section>
 
     <section>
-        <p
-            class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide mb-3"
-        >
+        <p class="section-heading mb-3">
             {t("accountSettings.emailPhoneNumbers")}
         </p>
         {#if !securityLoaded}
@@ -652,6 +607,42 @@
             </p>
         {/if}
     </section>
+
+    <!-- Appears once the server has answered, so it sits below the sections that
+         are always there and moves none of them. -->
+    {#if canLinkDevice || canShowQr}
+        <section class="space-y-3">
+            <h3 class="section-heading">
+                {t("qrLogin.loginSectionTitle")}
+            </h3>
+            <p class="text-sm text-zam-textMuted">
+                {canLinkDevice
+                    ? t("qrLogin.loginSectionIntro")
+                    : t("qrLogin.tokenSectionIntro")}
+            </p>
+            <div class="flex flex-wrap gap-2">
+                {#if canLinkDevice}
+                    <button
+                        onclick={() => (linkMode = "scan")}
+                        class="button button-primary"
+                        >{t("qrLogin.linkButton")}</button
+                    >
+                    <button
+                        onclick={() => (linkMode = "code")}
+                        class="button button-secondary"
+                        >{t("qrLogin.codeButton")}</button
+                    >
+                {/if}
+                {#if canShowQr}
+                    <button
+                        onclick={() => (linkMode = "show")}
+                        class="button button-secondary"
+                        >{t("qrLogin.showButton")}</button
+                    >
+                {/if}
+            </div>
+        </section>
+    {/if}
 
     {#if lastDeviceWarning}
         <div

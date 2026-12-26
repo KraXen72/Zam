@@ -98,6 +98,8 @@ const messages: Partial<Record<MessageKey, string>> = {
     "aboutSettings.version": "版本",
     "aboutSettings.currentVersionV": "当前版本 v{APP_VERSION}",
     "aboutSettings.checkForUpdates": "检查更新",
+    "aboutSettings.autoUpdateHint": "自动下载并安装更新。",
+    "aboutSettings.autoUpdateOneTapHint": "自动下载更新。安装时仍需点按一次。",
     "aboutSettings.updateAvailable": "有可用更新",
     "aboutSettings.reloading": "正在重新加载…",
     "aboutSettings.update": "更新",
@@ -895,6 +897,7 @@ const messages: Partial<Record<MessageKey, string>> = {
     "debugSettings.roomListWindow": "房间列表窗口",
     "debugSettings.of": "{requested} / {total}",
     "debugSettings.platform": "平台",
+    "debugSettings.webOrDesktop": "网页/桌面端",
     "debugSettings.nativeCapacitor": "原生（Capacitor）",
     "debugSettings.pushEnabledInBuild": "构建中已启用推送",
     "debugSettings.yes": "是",
@@ -1946,10 +1949,12 @@ const messages: Partial<Record<MessageKey, string>> = {
     "notificationSettings.retrySavingTheOtherDeviceQuiet":
         "重试保存其他设备的静默设置",
     "notificationSettings.retrying": "正在重试…",
-    "notificationSettings.rules": "规则",
     "notificationSettings.notificationRules": "通知规则",
     "notificationSettings.loudNotifyWithSoundSilentNotify":
         "响铃 = 带声音通知 · 静默 = 不带声音通知 · 关闭 = 不通知",
+    "notificationSettings.ruleLevelLoud": "响铃",
+    "notificationSettings.ruleLevelSilent": "静默",
+    "notificationSettings.ruleLevelOff": "关闭",
     "notificationSettings.keywordHighlights": "关键词高亮",
     "notificationSettings.getNotifiedWhenAMessageContains":
         "当消息包含某个词或短语时收到通知。匹配不区分大小写；",
@@ -2495,7 +2500,14 @@ const messages: Partial<Record<MessageKey, string>> = {
         "空间成员：{parentSpaceNames} 中的任何人都可以加入",
     "roomSettings.spaceMembersAnyoneInTheParent":
         "空间成员：上级空间中的任何人都可以加入",
+    "roomSettings.joinRuleInvite": "仅限邀请：成员必须受邀加入",
+    "roomSettings.joinRuleKnock": "申请加入：用户可以请求加入",
+    "roomSettings.joinRulePublic": "公开：任何人都可以加入",
     "roomSettings.messageHistory": "消息历史",
+    "roomSettings.historyWorldReadable": "任何人（包括访客）",
+    "roomSettings.historyShared": "任何已加入的人",
+    "roomSettings.historyInvited": "成员（自受邀时起）",
+    "roomSettings.historyJoined": "成员（自加入时起）",
     "roomSettings.guestAccess": "访客访问",
     "roomSettings.allowGuestsToJoinWithoutAn": "允许访客无需账户加入",
     "roomSettings.guestsAreAnonymousAccountsTheHomeserver":
@@ -2790,6 +2802,22 @@ const messages: Partial<Record<MessageKey, string>> = {
     "securitySettings.loadingEncryptionStatus": "正在加载加密状态…",
     "securitySettings.encryptionStatusUnknownOnThisSession":
         "此会话的加密状态未知。",
+    "securitySettings.endToEndEncryption": "端到端加密",
+    "securitySettings.crossSigning": "交叉签名",
+    "securitySettings.recoverySecureBackup": "恢复（安全备份）",
+    "securitySettings.keysInSecretStorage": "安全存储中的密钥",
+    "securitySettings.passphraseUnlock": "使用密码短语解锁",
+    "securitySettings.thisSession": "此会话",
+    "securitySettings.backupKeyOnThisSession": "此会话上的备份密钥",
+    "securitySettings.statusUnknown": "未知",
+    "securitySettings.statusReady": "就绪",
+    "securitySettings.statusSetUp": "已设置",
+    "securitySettings.statusStored": "已存储",
+    "securitySettings.statusNotStored": "未存储",
+    "securitySettings.statusAvailable": "可用",
+    "securitySettings.statusKeyOnly": "仅密钥",
+    "securitySettings.statusMatches": "匹配",
+    "securitySettings.statusNotLoaded": "未加载",
     "securitySettings.recoveryKeyId": "恢复密钥 ID：",
     "securitySettings.setUpRecovery": "设置恢复",
     "securitySettings.approveOnAccountPageHint":
@@ -2914,6 +2942,7 @@ const messages: Partial<Record<MessageKey, string>> = {
     "sessionSettings.accountPassword": "账户密码",
     "sessionSettings.signingOut": "正在登出…",
     "sessionSettings.encryption": "加密",
+    "sessionSettings.lastSeen": "上次在线：{time}",
     "sessionSettings.active": "已启用",
     "sessionSettings.unavailable": "不可用",
     "sessionSettings.thisDeviceSKey": "此设备的密钥",
@@ -3320,6 +3349,7 @@ const messages: Partial<Record<MessageKey, string>> = {
     "videoTile.stopWatching": "停止观看",
 
     // src/lib/components/settings/VoiceAudioSettings.svelte
+    "voiceAudioSettings.device": "设备",
     "voiceAudioSettings.inputDevice": "输入设备",
     "voiceAudioSettings.savedMicrophoneNotFoundUsingThe":
         "未找到已保存的麦克风，在其恢复之前将使用默认设备。",
@@ -4908,7 +4938,6 @@ const messages: Partial<Record<MessageKey, string>> = {
     "messageActionsMenu.copyText": "复制消息文本",
     "messageActionsMenu.textCopied": "消息文本已复制",
     "messageActionsMenu.couldnTCopyText": "无法复制消息文本",
-    "messageActionsMenu.selectHint": "按住文本可选择部分内容",
     "roomSettings.readReceipts": "已读回执",
     "roomSettings.readReceiptsRoomHelp":
         "选择其他成员能否看到你在此房间中已读的消息。",

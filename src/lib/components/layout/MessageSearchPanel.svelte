@@ -744,7 +744,7 @@
                 <button
                     type="button"
                     onclick={onMenuOpen}
-                    class="p-1.5 -ms-1.5 rounded text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover transition-colors"
+                    class="icon-button p-1.5 -ms-1.5"
                     aria-label={t("common.openRoomList")}
                 >
                     <Menu size={20} />
@@ -759,7 +759,7 @@
             <button
                 type="button"
                 onclick={onClose}
-                class="p-1.5 rounded text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover transition-colors"
+                class="icon-button p-1.5"
                 aria-label={t("common.close")}
             >
                 <X size={18} />
@@ -975,7 +975,7 @@
                         eventRoomId !== room?.roomId}
                     <button
                         onclick={() => void jumpTo(eventRoomId, row.jumpId)}
-                        class="w-full text-start p-2 rounded-lg hover:bg-zam-messageHover transition-colors"
+                        class="w-full text-start p-2 rounded-lg hover:bg-hover transition-colors"
                     >
                         <div class="flex items-center gap-2 mb-1">
                             <Avatar

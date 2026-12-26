@@ -792,9 +792,7 @@
     <div class="space-y-6">
         <!-- Installed -->
         <section>
-            <p
-                class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide mb-3"
-            >
+            <p class="section-heading mb-3">
                 {t("pluginsSettings.installed")}
             </p>
             {#if installedList.length === 0}
@@ -802,12 +800,12 @@
                     {t("pluginsSettings.noPluginsInstalled")}
                 </p>
             {:else}
-                <div class="space-y-2">
+                <div>
                     {#each installedList as p (p.id)}
                         {@const hasSettings =
                             (installedPlugins[p.id]?.manifest.settings
                                 ?.length ?? 0) > 0}
-                        <div class="p-3 rounded bg-zam-raised">
+                        <div class="setting-row setting-row-tall">
                             <div class="flex items-start gap-3">
                                 <div class="flex-1 min-w-0">
                                     <p
@@ -940,7 +938,7 @@
                                             title={t(
                                                 "pluginsSettings.pluginSettings",
                                             )}
-                                            class="p-1.5 rounded text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover transition-colors"
+                                            class="icon-button p-1.5"
                                         >
                                             <Settings size={16} />
                                         </button>
@@ -1017,7 +1015,7 @@
                                                 title={t(
                                                     "pluginsSettings.reloadFromFolder",
                                                 )}
-                                                class="px-2 py-1 rounded text-xs font-semibold text-zam-accent hover:bg-zam-messageHover transition-colors disabled:opacity-50"
+                                                class="px-2 py-1 rounded text-xs font-semibold text-zam-accent hover:bg-hover transition-colors disabled:opacity-50"
                                             >
                                                 {localBusy === p.id
                                                     ? t(
@@ -1033,7 +1031,7 @@
                                                 type="button"
                                                 onclick={() =>
                                                     (removePending = null)}
-                                                class="px-2 py-1 rounded text-xs text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover transition-colors"
+                                                class="px-2 py-1 rounded text-xs text-zam-textMuted hover:text-zam-textPrimary hover:bg-hover transition-colors"
                                             >
                                                 {t("common.cancel")}
                                             </button>
@@ -1061,7 +1059,7 @@
                                                     "pluginsSettings.remove",
                                                     { name: p.name },
                                                 )}
-                                                class="p-1.5 rounded text-zam-textMuted hover:text-zam-danger hover:bg-zam-messageHover transition-colors disabled:opacity-50"
+                                                class="icon-button p-1.5"
                                             >
                                                 <Trash2 size={16} />
                                             </button>
@@ -1077,9 +1075,7 @@
 
         <!-- Browse -->
         <section>
-            <p
-                class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide mb-3"
-            >
+            <p class="section-heading mb-3">
                 {t("pluginsSettings.browse")}
             </p>
             {#if installError}
@@ -1155,11 +1151,11 @@
                                         )}
                                     </p>
                                 {/if}
-                                <div class="space-y-2">
+                                <div>
                                     {#each browse[repo.ref].widgets as widget (widget.id)}
                                         {@const key = `${repo.ref}|${widget.id}`}
                                         <div
-                                            class="flex flex-col gap-2 p-2 rounded bg-zam-backgroundSecondary"
+                                            class="setting-row setting-row-tall space-y-2"
                                         >
                                             <div>
                                                 <p
@@ -1233,7 +1229,7 @@
                                     {t("pluginsSettings.noThemesInThisRepoYet")}
                                 </p>
                             {:else}
-                                <div class="space-y-2">
+                                <div>
                                     {#each browse[repo.ref].themes as theme (theme.id)}
                                         {@const key = `${repo.ref}|${theme.id}`}
                                         {@const installedName =
@@ -1253,7 +1249,7 @@
                                                 theme.colors,
                                             )}
                                         <div
-                                            class="flex items-start gap-3 p-2 rounded bg-zam-backgroundSecondary"
+                                            class="setting-row items-start py-2.5"
                                         >
                                             <div class="flex-1 min-w-0">
                                                 <p
@@ -1305,7 +1301,7 @@
                                                     >
                                                 {:else}
                                                     <span
-                                                        class="px-2.5 py-1 rounded text-xs font-semibold bg-zam-raised text-zam-textMuted"
+                                                        class="py-1 text-xs font-semibold text-zam-textMuted"
                                                         >{t(
                                                             "pluginsSettings.installed",
                                                         )}</span
@@ -1360,13 +1356,11 @@
                                 {t("pluginsSettings.noPluginsInThisRepoYet")}
                             </p>
                         {:else}
-                            <div class="space-y-2">
+                            <div>
                                 {#each repoPlugins(repo.ref) as entry (entry.id)}
                                     {@const alreadyInstalled =
                                         entry.id in installedPlugins}
-                                    <div
-                                        class="flex items-start gap-3 p-2 rounded bg-zam-backgroundSecondary"
-                                    >
+                                    <div class="setting-row items-start py-2.5">
                                         <div class="flex-1 min-w-0">
                                             <p
                                                 class="text-sm font-medium text-zam-textPrimary"
@@ -1386,7 +1380,7 @@
                                         </div>
                                         {#if alreadyInstalled}
                                             <span
-                                                class="px-2.5 py-1 rounded text-xs font-semibold bg-zam-raised text-zam-textMuted"
+                                                class="py-1 text-xs font-semibold text-zam-textMuted"
                                                 >{t(
                                                     "pluginsSettings.installed",
                                                 )}</span
@@ -1414,12 +1408,10 @@
 
         <!-- Local folder (plugin development) -->
         <section>
-            <p
-                class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide mb-3"
-            >
+            <p class="section-heading mb-3">
                 {t("pluginsSettings.localFolder")}
             </p>
-            <div class="p-3 rounded bg-zam-raised space-y-3">
+            <div class="setting-row setting-row-tall space-y-3">
                 <p class="text-xs text-zam-textPrimary font-medium">
                     {t("pluginsSettings.loadFromFolder")}
                 </p>
@@ -1451,16 +1443,12 @@
 
         <!-- Repos -->
         <section>
-            <p
-                class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide mb-3"
-            >
+            <p class="section-heading mb-3">
                 {t("pluginsSettings.repos")}
             </p>
-            <div class="space-y-2 mb-4">
+            <div>
                 {#each repoList as repo (repo.ref)}
-                    <div
-                        class="flex items-center gap-3 p-2 rounded bg-zam-raised"
-                    >
+                    <div class="setting-row">
                         <div class="flex-1 min-w-0">
                             <p class="text-sm text-zam-textPrimary truncate">
                                 {repo.ref}
@@ -1476,7 +1464,7 @@
                                 type="button"
                                 onclick={() => removeRepo(repo.ref)}
                                 title={t("pluginsSettings.removeRepo")}
-                                class="p-1.5 rounded text-zam-textMuted hover:text-zam-danger hover:bg-zam-messageHover transition-colors"
+                                class="icon-button p-1.5"
                             >
                                 <Trash2 size={16} />
                             </button>
@@ -1485,7 +1473,7 @@
                 {/each}
             </div>
 
-            <div class="p-3 rounded bg-zam-raised space-y-3">
+            <div class="setting-row setting-row-tall space-y-3">
                 <p class="text-xs text-zam-textPrimary font-medium">
                     {t("pluginsSettings.addARepo")}
                 </p>
@@ -1518,9 +1506,7 @@
 
         <!-- Actions -->
         <section>
-            <p
-                class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide mb-3"
-            >
+            <p class="section-heading mb-3">
                 {t("common.actions")}
             </p>
             <div class="space-y-3">

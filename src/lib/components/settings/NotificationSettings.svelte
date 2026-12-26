@@ -415,6 +415,14 @@
         permissionLoading = false;
     }
 
+    function permissionButtonLabel(): string {
+        if (permissionLoading) return t("notificationSettings.requesting");
+        if (permission === "denied") return t("notificationSettings.blocked");
+        if (permission === "unsupported")
+            return t("notificationSettings.unavailable");
+        return t("notificationSettings.enable");
+    }
+
     function setSoundEnabled(enabled: boolean) {
         soundEnabled = enabled;
         localStorage.setItem("notifSoundEnabled", String(enabled));
@@ -692,17 +700,13 @@
         </SettingRow>
     </section>
 
-    <h3
-        class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide mb-2"
-    >
+    <h3 class="section-heading mb-2">
         {t("notificationSettings.thisDevice")}
     </h3>
 
     {#if !iosNative && permission !== "granted"}
         <section data-setting-anchor="notif-system">
-            <p
-                class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide mb-2"
-            >
+            <p class="section-heading mb-2">
                 {t("notificationSettings.systemPermission")}
             </p>
             <SettingRow title={t("notificationSettings.pushNotifications")}>
@@ -730,13 +734,7 @@
                         permission === "unsupported"}
                     class="button button-primary flex-shrink-0"
                 >
-                    {permissionLoading
-                        ? t("notificationSettings.requesting")
-                        : permission === "denied"
-                          ? t("notificationSettings.blocked")
-                          : permission === "unsupported"
-                            ? t("notificationSettings.unavailable")
-                            : t("notificationSettings.enable")}
+                    {permissionButtonLabel()}
                 </button>
             </SettingRow>
         </section>
@@ -744,17 +742,15 @@
 
     {#if pushServiceSupported && upStatus}
         <section data-setting-anchor="notif-push-service">
-            <p
-                class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide mb-2"
-            >
+            <p class="section-heading mb-2">
                 {t("notificationSettings.pushService")}
             </p>
             <SettingRow
                 title={t("notificationSettings.pushServiceLabel")}
                 hint={t("notificationSettings.pushServiceDescription")}
-                stacked
             >
                 <Select
+                    variant="row"
                     label={t("notificationSettings.pushService")}
                     value={pushSelectValue}
                     disabled={pushSwitching}
@@ -802,16 +798,12 @@
 
     {#if iosNative}
         <section data-setting-anchor="notif-ios-push">
-            <p
-                class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide mb-2"
-            >
+            <p class="section-heading mb-2">
                 {t("notificationSettings.iosPushTitle")}
             </p>
-            <SettingRow
-                title={t("notificationSettings.iosPushModeLabel")}
-                stacked
-            >
+            <SettingRow title={t("notificationSettings.iosPushModeLabel")}>
                 <Select
+                    variant="row"
                     label={t("notificationSettings.iosPushModeLabel")}
                     value={iosMode}
                     disabled={iosPushSaving}
@@ -833,7 +825,7 @@
             </SettingRow>
 
             {#if iosMode === "bark"}
-                <div class="setting-row block space-y-2">
+                <div class="setting-row setting-row-tall space-y-2">
                     <p class="text-sm text-zam-textPrimary">
                         {t("notificationSettings.iosPushBarkUrlLabel")}
                     </p>
@@ -848,9 +840,7 @@
                         {t("notificationSettings.iosPushBarkUrlHint")}
                     </p>
                     {#if iosBarkCustomHost}
-                        <div
-                            class="rounded-md p-3 bg-zam-warning/20 border border-zam-warning/40 text-xs text-zam-textPrimary"
-                        >
+                        <div class="text-xs text-zam-warning">
                             {t("notificationSettings.iosPushCustomHostWarning")}
                         </div>
                     {/if}
@@ -865,7 +855,7 @@
                     </button>
                 </div>
             {:else if iosMode === "ntfy"}
-                <div class="setting-row block space-y-2">
+                <div class="setting-row setting-row-tall space-y-2">
                     <p class="text-sm text-zam-textPrimary">
                         {t("notificationSettings.iosPushNtfyUrlLabel")}
                     </p>
@@ -880,9 +870,7 @@
                         {t("notificationSettings.iosPushNtfyUrlHint")}
                     </p>
                     {#if iosNtfyCustomHost}
-                        <div
-                            class="rounded-md p-3 bg-zam-warning/20 border border-zam-warning/40 text-xs text-zam-textPrimary"
-                        >
+                        <div class="text-xs text-zam-warning">
                             {t("notificationSettings.iosPushCustomHostWarning")}
                         </div>
                     {/if}
@@ -907,12 +895,12 @@
                     </button>
                 </div>
             {:else if iosMode === "pwa"}
-                <div class="setting-row block space-y-2">
+                <div class="setting-row setting-row-tall space-y-2">
                     <p class="text-xs text-zam-textMuted">
                         {t("notificationSettings.iosPushPwaDescription")}
                     </p>
                     <div
-                        class="p-2 rounded bg-zam-raised border border-zam-divider font-mono text-xs text-zam-textPrimary break-all"
+                        class="font-mono text-xs text-zam-textPrimary break-all"
                     >
                         {pwaSetupUrl}
                     </div>
@@ -995,31 +983,29 @@
             {/if}
 
             {#if iosMode === "bark" || iosMode === "ntfy"}
-                <div class="setting-row block space-y-3">
-                    <SettingRow
-                        title={t(
+                <SettingRow
+                    title={t(
+                        "notificationSettings.iosPushSendUnencryptedLabel",
+                    )}
+                    hint={t(
+                        "notificationSettings.iosPushSendUnencryptedDescription",
+                    )}
+                >
+                    {#snippet details()}
+                        <p class="mt-1 text-xs text-zam-warning">
+                            {t(
+                                "notificationSettings.iosPushSendUnencryptedWarning",
+                            )}
+                        </p>
+                    {/snippet}
+                    <ToggleSwitch
+                        checked={iosSendUnencrypted}
+                        onChange={toggleIosSendUnencrypted}
+                        label={t(
                             "notificationSettings.iosPushSendUnencryptedLabel",
                         )}
-                        hint={t(
-                            "notificationSettings.iosPushSendUnencryptedDescription",
-                        )}
-                    >
-                        <ToggleSwitch
-                            checked={iosSendUnencrypted}
-                            onChange={toggleIosSendUnencrypted}
-                            label={t(
-                                "notificationSettings.iosPushSendUnencryptedLabel",
-                            )}
-                        />
-                    </SettingRow>
-                    <div
-                        class="rounded-md p-3 bg-zam-warning/20 border border-zam-warning/40 text-xs text-zam-textPrimary"
-                    >
-                        {t(
-                            "notificationSettings.iosPushSendUnencryptedWarning",
-                        )}
-                    </div>
-                </div>
+                    />
+                </SettingRow>
             {/if}
 
             <p class="text-xs text-zam-textMuted mt-2" aria-live="polite">
@@ -1043,9 +1029,7 @@
     {/if}
 
     <section data-setting-anchor="notif-sound">
-        <p
-            class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide mb-2"
-        >
+        <p class="section-heading mb-2">
             {t("notificationSettings.sound")}
         </p>
         <SettingRow
@@ -1062,9 +1046,7 @@
 
     {#if !nativeApp}
         <section data-setting-anchor="notif-desktop">
-            <p
-                class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide mb-2"
-            >
+            <p class="section-heading mb-2">
                 {taskbarFlash
                     ? t("notificationSettings.desktopAlerts")
                     : t("notificationSettings.popUps")}
@@ -1078,9 +1060,9 @@
                     : t(
                           "notificationSettings.whichNotificationsShowASystemPopUp",
                       )}
-                stacked
             >
                 <OptionSelector
+                    collapse
                     value={settingsState.desktopAlertMode}
                     options={alertModeOptions}
                     onChange={setDesktopAlertMode}
@@ -1093,17 +1075,15 @@
     {/if}
 
     <section data-setting-anchor="notif-devices">
-        <p
-            class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide mb-2"
-        >
+        <p class="section-heading mb-2">
             {t("notificationSettings.multipleDevices")}
         </p>
         <SettingRow
             title={t("notificationSettings.quietOnMyOtherDevices")}
             hint={t("notificationSettings.whileYouReActivelyUsingOne")}
-            stacked
         >
             <Select
+                variant="row"
                 label={t("notificationSettings.quietOnMyOtherDevices")}
                 value={graceIsCustom
                     ? CUSTOM_OPTION
@@ -1188,30 +1168,34 @@
         {/if}
     </section>
 
-    <h3
-        class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide mb-2"
-    >
-        {t("notificationSettings.rules")}
-    </h3>
-
     <section data-setting-anchor="notif-rules">
-        <p
-            class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide mb-1"
-        >
+        <p class="section-heading mb-1">
             {t("notificationSettings.notificationRules")}
         </p>
         <p class="text-xs text-zam-textMuted mb-3">
             {t("notificationSettings.loudNotifyWithSoundSilentNotify")}
         </p>
-        <div class="space-y-1">
+        <div>
             {#each DEFAULT_PUSH_RULES as rule}
-                <SettingRow title={rule.label} hint={rule.description} stacked>
+                <SettingRow title={rule.label} hint={rule.description}>
                     <OptionSelector
+                        collapse
                         value={ruleLevels[rule.ruleId]}
                         options={[
-                            { value: "loud", label: "Loud" },
-                            { value: "silent", label: "Silent" },
-                            { value: "off", label: "Off" },
+                            {
+                                value: "loud",
+                                label: t("notificationSettings.ruleLevelLoud"),
+                            },
+                            {
+                                value: "silent",
+                                label: t(
+                                    "notificationSettings.ruleLevelSilent",
+                                ),
+                            },
+                            {
+                                value: "off",
+                                label: t("notificationSettings.ruleLevelOff"),
+                            },
                         ]}
                         onChange={(level) => setRuleLevel(rule, level)}
                         ariaLabel={rule.label}
@@ -1222,9 +1206,7 @@
     </section>
 
     <section data-setting-anchor="notif-keywords">
-        <p
-            class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide mb-1"
-        >
+        <p class="section-heading mb-1">
             {t("notificationSettings.keywordHighlights")}
         </p>
         <p class="text-xs text-zam-textMuted mb-3">

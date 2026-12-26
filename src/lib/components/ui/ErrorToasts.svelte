@@ -28,7 +28,7 @@
                         {toast.message}
                     </span>
                     <button
-                        class="-me-1 shrink-0 text-zam-textMuted hover:text-zam-textPrimary transition-colors"
+                        class="icon-button -me-1 shrink-0 p-1 -m-1"
                         onclick={() => dismissToast(toast.id)}
                         aria-label={t("errorToasts.dismiss")}
                     >
@@ -39,7 +39,7 @@
                     <div class="mt-2 flex justify-end">
                         <button
                             type="button"
-                            class="shrink-0 px-2 py-1 rounded bg-zam-messageHover text-zam-textPrimary text-xs hover:bg-zam-accent hover:text-white transition-colors"
+                            class="shrink-0 px-2 py-1 rounded bg-zam-messageHover text-zam-textPrimary text-xs hover:bg-hover transition-colors"
                             onclick={() => {
                                 const action = toast.action;
                                 dismissToast(toast.id);

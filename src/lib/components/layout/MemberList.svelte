@@ -490,7 +490,7 @@
         data-user-id={member.userId}
         title={deco?.tooltip ?? undefined}
         style="height: {MEMBER_H}px"
-        class="w-[calc(100%-1rem)] text-start flex items-center gap-2 px-2 mx-2 rounded overflow-hidden hover:bg-zam-messageHover transition-colors cursor-pointer group"
+        class="w-[calc(100%-1rem)] text-start flex items-center gap-2 px-2 mx-2 rounded overflow-hidden hover:bg-hover transition-colors group"
     >
         <div class="relative flex-shrink-0">
             <Avatar

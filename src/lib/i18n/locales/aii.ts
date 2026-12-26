@@ -1327,7 +1327,6 @@ const messages: Partial<Record<MessageKey, string>> = {
     "notificationSettings.retrySavingTheOtherDeviceQuiet":
         "ܢܣܝ ܡܢ ܕܪܝܫ ܢܛܪܐ ܕܛܘܝܒܐ ܕܫܬܩܐ ܕܡܐܢ̈ܐ ܐܚܪ̈ܢܐ",
     "notificationSettings.retrying": "ܒܢܣܝܐ ܡܢ ܕܪܝܫ…",
-    "notificationSettings.rules": "ܢܡܘܣ̈ܐ",
     "notificationSettings.notificationRules": "ܢܡܘܣ̈ܐ ܕܡܘܕܥܢܘ̈ܬܐ",
     "notificationSettings.loudNotifyWithSoundSilentNotify":
         "ܥܡ ܩܠܐ = ܡܘܕܥ ܥܡ ܩܠܐ · ܫܬܝܩܐ = ܡܘܕܥ ܕܠܐ ܩܠܐ · ܛܦܝܐ = ܠܝܬ ܡܘܕܥܢܘܬܐ",

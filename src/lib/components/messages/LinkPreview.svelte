@@ -883,8 +883,8 @@
     );
     const cardImgClass = $derived(
         cardImageBox
-            ? "relative block max-w-full h-auto max-h-72 rounded object-contain cursor-pointer"
-            : "relative block w-full aspect-[1200/630] bg-black/10 rounded object-contain cursor-pointer",
+            ? "relative block max-w-full h-auto max-h-72 rounded object-contain"
+            : "relative block w-full aspect-[1200/630] bg-black/10 rounded object-contain",
     );
 
     // What the preview most likely is, for the placeholder: media on its own
@@ -973,10 +973,11 @@
             }}
         >
             <img
+                data-tap-target
                 src={directEmbed.imageUrl}
                 use:cancelOffscreenImage={directEmbed.imageUrl}
                 alt=""
-                class="max-w-full max-h-96 rounded-lg object-contain cursor-pointer block"
+                class="max-w-full max-h-96 rounded-lg object-contain block"
                 loading="lazy"
                 referrerpolicy="no-referrer"
                 onerror={() => (imageError = true)}
@@ -1132,7 +1133,7 @@
                 {#if embedImageBox}
                     {@render previewImage(
                         "block w-fit max-w-full rounded-lg",
-                        "max-w-full h-auto rounded-lg object-contain cursor-pointer",
+                        "max-w-full h-auto rounded-lg object-contain",
                         "",
                         embedImageBox.width,
                         embedImageBox.height,
@@ -1140,7 +1141,7 @@
                 {:else}
                     {@render previewImage(
                         "block w-fit max-w-full max-h-96 rounded-lg",
-                        "max-w-full max-h-96 rounded-lg object-contain cursor-pointer",
+                        "max-w-full max-h-96 rounded-lg object-contain",
                         "",
                     )}
                 {/if}
@@ -1197,7 +1198,7 @@
                 href={preview.canonicalUrl || url}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="relative flex max-w-lg rounded overflow-hidden border border-zam-divider bg-zam-backgroundSecondary hover:bg-zam-messageHover transition-colors no-underline"
+                class="relative flex max-w-lg rounded overflow-hidden border border-zam-divider bg-zam-backgroundSecondary hover:bg-hover transition-colors no-underline"
                 aria-busy={imageFetching}
             >
                 <!-- Left accent bar -->
@@ -1426,7 +1427,7 @@
                 <button
                     type="button"
                     aria-label={t("linkPreview.playVideo")}
-                    class="relative max-w-lg w-full max-h-96 rounded-lg overflow-hidden cursor-pointer bg-black block p-0 border-0"
+                    class="relative max-w-lg w-full max-h-96 rounded-lg overflow-hidden bg-black block p-0 border-0"
                     style={`aspect-ratio: ${videoAspect}; max-height: 24rem;`}
                     onclick={() => (videoPlaying = true)}
                 >

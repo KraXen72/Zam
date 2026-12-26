@@ -120,7 +120,7 @@
                         disabled={answers.length <= 2}
                         aria-label={t("createPollDialog.removeOption")}
                         title={t("createPollDialog.removeOption")}
-                        class="flex-shrink-0 flex h-8 w-8 items-center justify-center rounded text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover transition-colors disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:bg-transparent"
+                        class="icon-button flex-shrink-0 flex h-8 w-8 items-center justify-center"
                     >
                         <svg
                             class="w-4 h-4"

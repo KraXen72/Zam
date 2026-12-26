@@ -262,9 +262,6 @@
         }
         void confirmDelete(handle);
     }
-
-    const inputClass =
-        "w-full bg-zam-raised text-zam-textPrimary placeholder-zam-textMuted text-sm rounded px-3 py-1.5 outline-none border border-transparent focus:border-zam-accent/50 disabled:opacity-50";
 </script>
 
 <div class="space-y-6">
@@ -287,13 +284,9 @@
         {/if}
 
         {#if draft !== null}
-            <div
-                class="rounded-lg border border-zam-divider bg-zam-backgroundSecondary p-4 space-y-4"
-            >
+            <div class="space-y-4">
                 <div class="space-y-1">
-                    <label
-                        class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide"
-                        for="mention-group-name"
+                    <label class="section-heading" for="mention-group-name"
                         >{t("mentionGroups.name")}</label
                     >
                     <input
@@ -305,7 +298,7 @@
                             onNameInput((e.target as HTMLInputElement).value)}
                         placeholder={t("mentionGroups.namePlaceholder")}
                         disabled={saving}
-                        class={inputClass}
+                        class="field w-full"
                     />
                     {#if draft.handle !== ""}
                         <p class="text-xs text-zam-textSecondary font-mono">
@@ -322,9 +315,7 @@
                 </div>
 
                 <div class="space-y-2">
-                    <p
-                        class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide"
-                    >
+                    <p class="section-heading">
                         {t("mentionGroups.members")}
                         <span class="normal-case font-normal"
                             >· {t("mentionGroups.memberCount", {
@@ -358,7 +349,7 @@
                                             "mentionGroups.removeMember",
                                             { name: nameFor(userId) },
                                         )}
-                                        class="p-0.5 rounded-full text-zam-textMuted hover:text-zam-danger disabled:opacity-50"
+                                        class="icon-button p-0.5 rounded-full"
                                     >
                                         <X size={12} />
                                     </button>
@@ -368,7 +359,7 @@
                     {/if}
 
                     <label
-                        class="block text-xs font-semibold text-zam-textMuted uppercase tracking-wide pt-1"
+                        class="block section-heading pt-1"
                         for="mention-group-add"
                         >{t("mentionGroups.addMember")}</label
                     >
@@ -379,7 +370,7 @@
                         bind:value={memberQuery}
                         placeholder={t("mentionGroups.searchMembers")}
                         disabled={saving}
-                        class={inputClass}
+                        class="field w-full"
                     />
                     {#if directMxid !== null || memberSearchResults.length > 0}
                         <ul class="space-y-1">
@@ -388,7 +379,7 @@
                                     <button
                                         onclick={() => addUser(directMxid)}
                                         disabled={saving}
-                                        class="w-full flex items-center gap-2 px-2 py-1.5 rounded text-sm text-start hover:bg-zam-messageHover disabled:opacity-50"
+                                        class="w-full flex items-center gap-2 px-2 py-1.5 rounded text-sm text-start hover:bg-hover disabled:opacity-50"
                                     >
                                         <Avatar
                                             name={directMxid}
@@ -408,7 +399,7 @@
                                     <button
                                         onclick={() => addUser(result.userId)}
                                         disabled={saving}
-                                        class="w-full flex items-center gap-2 px-2 py-1.5 rounded text-sm text-start hover:bg-zam-messageHover disabled:opacity-50"
+                                        class="w-full flex items-center gap-2 px-2 py-1.5 rounded text-sm text-start hover:bg-hover disabled:opacity-50"
                                     >
                                         <Avatar
                                             src={result.member
@@ -439,7 +430,7 @@
                     <button
                         onclick={closeEditor}
                         disabled={saving}
-                        class="px-3 py-1.5 rounded text-sm font-medium bg-zam-raised text-zam-textMuted hover:text-zam-textPrimary transition-colors disabled:opacity-50"
+                        class="button button-secondary"
                         >{t("mentionGroups.cancel")}</button
                     >
                     <button
@@ -459,11 +450,9 @@
                 </p>
             {/if}
         {:else}
-            <ul class="space-y-2">
+            <ul>
                 {#each ownGroups as group (group.handle)}
-                    <li
-                        class="rounded-lg bg-zam-backgroundSecondary p-3 space-y-2"
-                    >
+                    <li class="setting-row setting-row-tall space-y-2">
                         <div class="flex items-center gap-3">
                             <div class="flex-1 min-w-0">
                                 <p
@@ -500,7 +489,7 @@
                                     disabled={saving || deletingHandle !== null}
                                     aria-label={t("mentionGroups.edit")}
                                     title={t("mentionGroups.edit")}
-                                    class="p-1.5 rounded text-zam-textMuted hover:text-zam-textPrimary disabled:opacity-50"
+                                    class="icon-button p-1.5"
                                 >
                                     <Pencil size={14} />
                                 </button>
@@ -515,7 +504,7 @@
                                     <button
                                         onclick={() => (armedDelete = null)}
                                         disabled={deletingHandle !== null}
-                                        class="px-2 py-1 rounded text-xs font-medium bg-zam-raised text-zam-textMuted hover:text-zam-textPrimary disabled:opacity-50"
+                                        class="button button-small button-secondary"
                                         >{t("mentionGroups.cancel")}</button
                                     >
                                 {:else}
@@ -526,7 +515,7 @@
                                             deletingHandle !== null}
                                         aria-label={t("mentionGroups.delete")}
                                         title={t("mentionGroups.delete")}
-                                        class="p-1.5 rounded text-zam-textMuted hover:text-zam-danger disabled:opacity-50"
+                                        class="icon-button p-1.5"
                                     >
                                         <Trash2 size={14} />
                                     </button>
@@ -549,16 +538,12 @@
     <!-- ── Inherited from parent spaces (read-only) ─────────────── -->
     {#if inheritedRows.length > 0}
         <section class="space-y-2">
-            <h3
-                class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide"
-            >
+            <h3 class="section-heading">
                 {t("mentionGroups.inheritedHeading")}
             </h3>
-            <ul class="space-y-2">
+            <ul>
                 {#each inheritedRows as row (row.spaceId + ":" + row.group.handle)}
-                    <li
-                        class="flex items-center gap-3 rounded-lg bg-zam-backgroundSecondary p-3 opacity-80"
-                    >
+                    <li class="setting-row opacity-80">
                         <div class="flex-1 min-w-0">
                             <p
                                 class="text-sm font-medium text-zam-textPrimary truncate"

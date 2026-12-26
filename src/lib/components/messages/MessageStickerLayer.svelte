@@ -411,7 +411,7 @@
                         name: sticker.body,
                     })}
                     title={sticker.body}
-                    class="pointer-events-auto absolute p-0 border-0 bg-transparent cursor-pointer select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zam-accent rounded transition-transform duration-150 hover:z-[18] hover:scale-105"
+                    class="pointer-events-auto absolute p-0 border-0 bg-transparent select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zam-accent rounded transition-transform duration-150 hover:z-[18] hover:scale-105"
                     class:opacity-60={sticker.isPending}
                     style="left: {layout.left}px; top: {layout.top}px; width: {layout.size}px; height: {layout.size}px; transform: translate(-50%, -50%) rotate({layout.rotation}deg); filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.35));"
                 >
@@ -497,7 +497,7 @@
             <button
                 type="button"
                 onclick={handleHide}
-                class="flex-1 px-2.5 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap bg-zam-backgroundTertiary text-zam-textPrimary hover:bg-zam-messageHover transition-colors"
+                class="flex-1 px-2.5 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap bg-zam-backgroundTertiary text-zam-textPrimary hover:bg-hover transition-colors"
             >
                 {t("stickerAttachment.hideOnMessage")}
             </button>
@@ -505,7 +505,7 @@
                 <button
                     type="button"
                     onclick={() => handleHideSender(sticker)}
-                    class="w-full px-2.5 py-1.5 rounded-lg text-xs font-medium bg-zam-backgroundTertiary text-zam-textPrimary hover:bg-zam-messageHover transition-colors"
+                    class="w-full px-2.5 py-1.5 rounded-lg text-xs font-medium bg-zam-backgroundTertiary text-zam-textPrimary hover:bg-hover transition-colors"
                 >
                     {t("stickerAttachment.hideSender", {
                         name: activeSenderName,

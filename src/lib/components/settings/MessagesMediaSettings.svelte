@@ -533,9 +533,7 @@
 
 <div class="space-y-6">
     <section data-setting-anchor="cust-messages">
-        <p
-            class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide mb-3"
-        >
+        <p class="section-heading mb-3">
             {t("messagesMediaSettings.messages")}
         </p>
         <SettingRow
@@ -786,9 +784,7 @@
     </section>
 
     <section data-setting-anchor="cust-gifs">
-        <p
-            class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide mb-3"
-        >
+        <p class="section-heading mb-3">
             {t("common.gifs")}
         </p>
         <SettingRow
@@ -941,7 +937,7 @@
                     }}
                 >
                     <summary
-                        class="cursor-pointer text-xs text-zam-textMuted hover:text-zam-textPrimary"
+                        class=" text-xs text-zam-textMuted hover:text-zam-textPrimary"
                         ><DisclosureArrow />{t(
                             "messagesMediaSettings.discordRefreshServiceUseOwn",
                         )}</summary
@@ -959,9 +955,7 @@
     </section>
 
     <section data-setting-anchor="cust-midi">
-        <p
-            class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide mb-3"
-        >
+        <p class="section-heading mb-3">
             {t("midiSoundBank.midi")}
         </p>
         <SettingRow
@@ -1014,7 +1008,7 @@
                 {#if customBank}
                     <button
                         type="button"
-                        class="px-2 py-1 rounded text-xs text-zam-danger hover:bg-zam-danger hover:text-white disabled:opacity-50 transition-colors"
+                        class="px-2 py-1 rounded text-xs text-zam-danger hover:bg-hover disabled:opacity-50 transition-colors"
                         onclick={removeCustomBank}
                         disabled={bankUploadBusy}
                     >

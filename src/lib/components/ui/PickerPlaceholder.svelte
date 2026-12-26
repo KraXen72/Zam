@@ -9,8 +9,7 @@
 
     let { kind, gridOnly = false }: Props = $props();
 
-    const EMOJI_COLUMNS = 9;
-    const EMOJI_ROWS = 7;
+    const EMOJI_COUNT = 63;
     const STICKER_COLUMNS = 4;
     const STICKER_ROWS = 4;
     const GIF_COLUMN_HEIGHTS = [
@@ -31,7 +30,7 @@
                 <i class="shape flex-1 rounded"></i>
             </div>
         {:else}
-            <div class="h-9 px-3 pt-1.5 flex gap-3.5">
+            <div class="h-9 px-3.5 pt-1.5 flex gap-3.5">
                 {#each range(categoryCount) as i (i)}
                     <i class="shape w-5 h-5 rounded-full"></i>
                 {/each}
@@ -43,9 +42,9 @@
         <div class="px-3 py-2"><i class="shape w-[130px] h-3 rounded"></i></div>
         <div
             class="grid gap-3.5 px-3 py-2"
-            style="grid-template-columns: repeat({EMOJI_COLUMNS}, 1fr)"
+            style="grid-template-columns: repeat(auto-fill, minmax(30px, 1fr))"
         >
-            {#each range(EMOJI_COLUMNS * EMOJI_ROWS) as i (i)}
+            {#each range(EMOJI_COUNT) as i (i)}
                 <i class="shape aspect-square rounded-full"></i>
             {/each}
         </div>

@@ -233,7 +233,7 @@
     );
 
     const rowClass =
-        "w-full flex items-center gap-3 px-3 py-2.5 text-start text-sm text-zam-textPrimary hover:bg-zam-messageHover transition-colors rounded-[inherit]";
+        "w-full flex items-center gap-3 px-3 py-2.5 text-start text-sm text-zam-textPrimary hover:bg-hover transition-colors rounded-[inherit]";
     const groupClass =
         "mx-2 mt-2 rounded-lg bg-zam-backgroundTertiary/60 divide-y divide-zam-divider";
     const flyoutClass =
@@ -245,7 +245,7 @@
         <button
             type="button"
             onclick={() => setPresence(option.value)}
-            class="w-full flex items-center gap-3 p-2 rounded text-start hover:bg-zam-messageHover transition-colors"
+            class="w-full flex items-center gap-3 p-2 rounded text-start hover:bg-hover transition-colors"
         >
             <span
                 class="w-3 h-3 rounded-full flex-shrink-0 {presenceDotClass(
@@ -268,7 +268,7 @@
     <button
         type="button"
         onclick={toggleDoNotDisturb}
-        class="w-full flex items-center gap-3 p-2 rounded text-start hover:bg-zam-messageHover transition-colors"
+        class="w-full flex items-center gap-3 p-2 rounded text-start hover:bg-hover transition-colors"
     >
         <span class="w-3 h-3 rounded-full flex-shrink-0 bg-zam-dnd"></span>
         <span class="flex-1 min-w-0">
@@ -292,7 +292,7 @@
     {#each accountsState.registry.accounts as account (account.userId)}
         {@const isActive = account.userId === auth.userId}
         <div
-            class="group/account flex items-center gap-2 rounded hover:bg-zam-messageHover transition-colors"
+            class="group/account flex items-center gap-2 rounded hover:bg-hover transition-colors"
         >
             <button
                 onclick={() => switchTo(account.userId)}
@@ -343,7 +343,7 @@
 
     <button
         onclick={addAccount}
-        class="w-full flex items-center gap-2.5 p-2 rounded hover:bg-zam-messageHover text-start transition-colors"
+        class="w-full flex items-center gap-2.5 p-2 rounded hover:bg-hover text-start transition-colors"
     >
         <span
             class="w-8 h-8 rounded-full bg-zam-backgroundTertiary flex items-center justify-center text-zam-accent text-lg font-bold flex-shrink-0"
@@ -410,7 +410,7 @@
                         type="button"
                         onclick={() =>
                             open(view === "status" ? "main" : "status")}
-                        class="mt-1 max-w-[11rem] flex items-center gap-2 rounded-2xl bg-zam-backgroundTertiary/80 hover:bg-zam-messageHover px-3 py-2 text-start text-sm text-zam-textSecondary transition-colors"
+                        class="mt-1 max-w-[11rem] flex items-center gap-2 rounded-2xl bg-zam-backgroundTertiary/80 hover:bg-hover px-3 py-2 text-start text-sm text-zam-textSecondary transition-colors"
                         title={t("accountSwitcher.setYourStatus")}
                     >
                         {#if status}

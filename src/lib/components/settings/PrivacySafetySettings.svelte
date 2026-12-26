@@ -1,4 +1,5 @@
 <script lang="ts">
+    import ChoiceList from "$lib/components/settings/ChoiceList.svelte";
     import IgnoredUsersSettings from "$lib/components/settings/IgnoredUsersSettings.svelte";
     import SettingRow from "$lib/components/settings/SettingRow.svelte";
     import { t } from "$lib/i18n";
@@ -43,22 +44,22 @@
     const editHistoryOptions: Array<{
         value: EditHistoryMode;
         label: string;
-        title: string;
+        hint: string;
     }> = [
         {
             value: "full",
             label: t("privacySafetySettings.editHistoryFull"),
-            title: t("privacySafetySettings.editHistoryFullHint"),
+            hint: t("privacySafetySettings.editHistoryFullHint"),
         },
         {
             value: "latest",
             label: t("privacySafetySettings.editHistoryLatest"),
-            title: t("privacySafetySettings.editHistoryLatestHint"),
+            hint: t("privacySafetySettings.editHistoryLatestHint"),
         },
         {
             value: "hidden",
             label: t("privacySafetySettings.editHistoryHidden"),
-            title: t("privacySafetySettings.editHistoryHiddenHint"),
+            hint: t("privacySafetySettings.editHistoryHiddenHint"),
         },
     ];
 
@@ -148,9 +149,7 @@
 
 <div class="space-y-6">
     <section data-setting-anchor="notif-privacy">
-        <p
-            class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide mb-2"
-        >
+        <p class="section-heading mb-2">
             {t("privacySafetySettings.privacy")}
         </p>
         <SettingRow
@@ -195,39 +194,6 @@
                 label={t("privacySafetySettings.sendTypingIndicators")}
             />
         </SettingRow>
-        <div class="setting-row block">
-            <span
-                id="edit-history-label"
-                class="block text-sm text-zam-textPrimary"
-                >{t("privacySafetySettings.editHistory")}</span
-            >
-            <div
-                class="mt-2 space-y-1.5"
-                role="radiogroup"
-                aria-labelledby="edit-history-label"
-            >
-                {#each editHistoryOptions as option (option.value)}
-                    <label class="flex items-start gap-2.5 cursor-pointer">
-                        <input
-                            type="radio"
-                            name="edit-history-mode"
-                            class="mt-1 accent-zam-accent"
-                            checked={settingsState.editHistoryMode ===
-                                option.value}
-                            onchange={() => setEditHistoryMode(option.value)}
-                        />
-                        <span class="flex-1 min-w-0">
-                            <span class="block text-sm text-zam-textPrimary"
-                                >{option.label}</span
-                            >
-                            <span class="block text-xs text-zam-textMuted"
-                                >{option.title}</span
-                            >
-                        </span>
-                    </label>
-                {/each}
-            </div>
-        </div>
         <SettingRow
             title={t("privacySafetySettings.indexEncryptedRooms")}
             hint={t("privacySafetySettings.indexEncryptedRoomsHint")}
@@ -304,6 +270,18 @@
         </SettingRow>
     </section>
 
+    <section data-setting-anchor="edit-history">
+        <p class="section-heading mb-2">
+            {t("privacySafetySettings.editHistory")}
+        </p>
+        <ChoiceList
+            label={t("privacySafetySettings.editHistory")}
+            value={settingsState.editHistoryMode}
+            choices={editHistoryOptions}
+            onChange={setEditHistoryMode}
+        />
+    </section>
+
     <section data-setting-anchor="block-invites">
         <SettingRow
             title={t("inviteBlocking.blockAllInvites")}
@@ -319,23 +297,17 @@
         </SettingRow>
     </section>
 
-    <h3
-        class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide"
-    >
+    <h3 class="section-heading">
         {t("ignoredUsers.title")}
     </h3>
     <IgnoredUsersSettings />
 
-    <h3
-        class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide"
-    >
+    <h3 class="section-heading">
         {t("privacySafetySettings.blockedUsers")}
     </h3>
     <BlockedUsersSettings />
 
-    <h3
-        class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide"
-    >
+    <h3 class="section-heading">
         {t("privacySafetySettings.hiddenStickerSenders")}
     </h3>
     <HiddenStickerSendersSettings />

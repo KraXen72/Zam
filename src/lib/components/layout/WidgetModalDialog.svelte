@@ -199,13 +199,13 @@
             case "m.primary":
                 return "bg-zam-accent text-white hover:bg-zam-accentHover";
             case "m.warning":
-                return "bg-zam-warning text-black hover:opacity-90";
+                return "bg-zam-warning text-black hover:bg-hover";
             case "m.danger":
                 return "bg-zam-danger text-white hover:bg-zam-dangerHover";
             case "m.link":
                 return "px-2 text-zam-accent hover:underline";
             default:
-                return "bg-zam-backgroundTertiary text-zam-textPrimary hover:opacity-90";
+                return "bg-zam-backgroundTertiary text-zam-textPrimary hover:bg-hover";
         }
     }
 

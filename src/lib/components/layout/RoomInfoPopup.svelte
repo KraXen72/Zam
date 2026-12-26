@@ -37,7 +37,7 @@
                 type="button"
                 onclick={onClose}
                 aria-label={t("common.close")}
-                class="absolute top-3 end-3 p-1.5 rounded text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover transition-colors"
+                class="icon-button absolute top-3 end-3 p-1.5"
             >
                 <X size={18} />
             </button>

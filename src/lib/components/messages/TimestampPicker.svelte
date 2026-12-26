@@ -96,7 +96,7 @@
             <button
                 type="button"
                 onclick={onClose}
-                class="px-3 py-1 rounded text-sm text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover"
+                class="px-3 py-1 rounded text-sm text-zam-textMuted hover:text-zam-textPrimary hover:bg-hover"
             >
                 {t("timestampPicker.cancel")}
             </button>

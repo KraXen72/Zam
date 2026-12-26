@@ -148,9 +148,7 @@
 </script>
 
 <section class="space-y-2 pt-2 border-t border-zam-backgroundTertiary">
-    <h3
-        class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide"
-    >
+    <h3 class="section-heading">
         {t("telegramImport.title")}
     </h3>
     <label class="block text-xs text-zam-textMuted" for="telegram-import-link"
@@ -174,8 +172,7 @@
             tokenOpen = event.currentTarget.open;
         }}
     >
-        <summary
-            class="cursor-pointer text-xs text-zam-textMuted hover:text-zam-textPrimary"
+        <summary class=" text-xs text-zam-textMuted hover:text-zam-textPrimary"
             ><DisclosureArrow />{t("telegramImport.useOwnToken")}</summary
         >
         <div class="space-y-2 pt-2">
@@ -216,7 +213,7 @@
             <button
                 type="button"
                 onclick={cancel}
-                class="px-3 py-2 rounded text-sm text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover"
+                class="px-3 py-2 rounded text-sm text-zam-textMuted hover:text-zam-textPrimary hover:bg-hover"
             >
                 {t("common.cancel")}
             </button>

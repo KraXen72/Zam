@@ -186,7 +186,7 @@
                     {#each entry.buttons as button (button.label + button.url)}
                         <button
                             type="button"
-                            class="rounded bg-zam-backgroundSecondary px-2 py-0.5 text-zam-textPrimary hover:bg-zam-backgroundSecondaryAlt"
+                            class="rounded bg-zam-backgroundSecondary px-2 py-0.5 text-zam-textPrimary hover:bg-hover"
                             onclick={() => onButton(entry, button)}
                         >
                             {button.label}

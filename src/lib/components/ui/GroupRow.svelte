@@ -31,7 +31,7 @@
     bind:this={element}
     type="button"
     {onclick}
-    class="w-full min-h-11 flex items-center gap-3 px-3 py-1.5 text-start text-sm text-zam-textPrimary active:brightness-125"
+    class="w-full min-h-11 flex items-center gap-3 px-3 py-1.5 text-start text-sm text-zam-textPrimary hover:bg-hover"
 >
     {#if children}
         {@render children()}

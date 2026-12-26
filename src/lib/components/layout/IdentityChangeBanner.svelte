@@ -54,7 +54,7 @@
                 <button
                     onclick={() => dismiss(alert.userId)}
                     aria-label={t("identityChange.dismiss")}
-                    class="flex-shrink-0 text-zam-textMuted hover:text-zam-textPrimary"
+                    class="icon-button flex-shrink-0 p-1 -m-1"
                 >
                     <X size={14} />
                 </button>

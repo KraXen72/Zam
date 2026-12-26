@@ -147,7 +147,7 @@
         {@const space = settingsSpace}
         <button
             onclick={() => onOpenSettings(space)}
-            class="p-2 rounded text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover transition-colors shrink-0"
+            class="icon-button p-2 shrink-0"
             title={t("roomList.spaceSettings")}
             aria-label={t("roomList.spaceSettings")}
         >
@@ -163,7 +163,7 @@
         >
             <button
                 onclick={onMenuOpen}
-                class="p-1.5 rounded text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover transition-colors"
+                class="icon-button p-1.5"
                 aria-label={t("common.openRoomList")}
             >
                 <Menu size={20} />
@@ -206,7 +206,7 @@
                             <li class="flex items-center gap-1">
                                 <button
                                     onclick={() => setActiveRoom(room.roomId)}
-                                    class="flex-1 min-w-0 flex items-center gap-3 p-3 rounded-lg bg-zam-backgroundSecondary hover:bg-zam-messageHover text-left transition-colors"
+                                    class="flex-1 min-w-0 flex items-center gap-3 p-3 rounded-lg bg-zam-backgroundSecondary hover:bg-hover text-left transition-colors"
                                 >
                                     {#if roomAvatarOf(room)}
                                         <div
@@ -233,7 +233,7 @@
                                 </button>
                                 <button
                                     onclick={() => onOpenSettings(room)}
-                                    class="p-2 rounded text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover transition-colors shrink-0"
+                                    class="icon-button p-2 shrink-0"
                                     title={t("roomList.roomSettings")}
                                     aria-label={t("roomList.roomSettings")}
                                 >
@@ -373,7 +373,7 @@
                             {#if manageable}
                                 <button
                                     onclick={() => onOpenSettings(manageable)}
-                                    class="p-2 rounded text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover transition-colors shrink-0"
+                                    class="icon-button p-2 shrink-0"
                                     title={t("roomList.spaceSettings")}
                                     aria-label={t("roomList.spaceSettings")}
                                 >

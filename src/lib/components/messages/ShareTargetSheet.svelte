@@ -187,7 +187,7 @@
                 type="button"
                 onclick={() => (selectedRoomId = room.roomId)}
                 aria-pressed={selectedRoomId === room.roomId}
-                class="flex w-full items-center gap-3 rounded px-2 py-2 text-start transition-colors hover:bg-zam-messageHover {selectedRoomId ===
+                class="flex w-full items-center gap-3 rounded px-2 py-2 text-start transition-colors hover:bg-hover {selectedRoomId ===
                 room.roomId
                     ? 'bg-zam-messageHover ring-1 ring-zam-accent'
                     : ''}"
@@ -244,7 +244,7 @@
                     <button
                         type="button"
                         onclick={clearShare}
-                        class="rounded p-1.5 text-zam-textMuted hover:bg-zam-messageHover hover:text-zam-textPrimary"
+                        class="icon-button p-1.5"
                         aria-label={t("common.close")}
                         title={t("common.close")}
                         ><ArrowLeft
@@ -286,7 +286,7 @@
                     <button
                         type="button"
                         onclick={clearShare}
-                        class="ms-2 rounded p-1.5 text-zam-textMuted hover:bg-zam-messageHover hover:text-zam-textPrimary"
+                        class="icon-button ms-2 p-1.5"
                         aria-label={t("common.close")}
                         title={t("common.close")}><X size={20} /></button
                     >

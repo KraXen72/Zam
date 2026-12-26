@@ -531,7 +531,7 @@
     );
     const quietAction = $derived(
         asSheet
-            ? "bg-zam-raisedInSheet text-zam-danger active:brightness-125"
+            ? "bg-zam-raisedInSheet text-zam-danger hover:bg-hover"
             : "bg-zam-backgroundTertiary",
     );
     const bannerPull = $derived(asSheet ? "-mt-5" : "");
@@ -775,7 +775,7 @@
             </p>
             <button
                 onclick={copyUserId}
-                class="flex-shrink-0 p-1 rounded text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover transition-colors"
+                class="flex-shrink-0 p-1 rounded text-zam-textMuted hover:text-zam-textPrimary hover:bg-hover transition-colors"
                 title={t("userProfileCard.copyUserId")}
             >
                 {#if copied}
@@ -962,7 +962,7 @@
                             disabled={devicesLoading}
                             title={t("userProfileCard.refreshSessions")}
                             aria-label={t("userProfileCard.refreshSessions")}
-                            class="flex-shrink-0 p-1 rounded text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover transition-colors disabled:opacity-50"
+                            class="icon-button flex-shrink-0 p-1"
                         >
                             <svg
                                 class="w-3.5 h-3.5 {devicesLoading
@@ -1069,7 +1069,7 @@
                             disabled={pending !== null}
                             class="{actionSize} rounded text-sm font-semibold transition-colors disabled:opacity-50 {asSheet
                                 ? 'bg-zam-buttonSecondary text-white'
-                                : 'bg-zam-backgroundTertiary hover:bg-zam-messageHover text-zam-textPrimary'}"
+                                : 'bg-zam-backgroundTertiary hover:bg-hover text-zam-textPrimary'}"
                         >
                             {pending === "verify"
                                 ? t("common.starting")
@@ -1082,7 +1082,7 @@
                         onclick={toggleIgnore}
                         disabled={pending !== null}
                         title={t("ignoredUsers.ignoreHint")}
-                        class="{actionSize} {quietAction} rounded hover:bg-zam-messageHover text-sm font-semibold transition-colors disabled:opacity-50 {asSheet
+                        class="{actionSize} {quietAction} rounded hover:bg-hover text-sm font-semibold transition-colors disabled:opacity-50 {asSheet
                             ? ''
                             : 'text-zam-textPrimary'}"
                     >
@@ -1096,7 +1096,7 @@
                         onclick={toggleBlock}
                         disabled={pending !== null}
                         title={t("ignoredUsers.blockHint")}
-                        class="{actionSize} {quietAction} rounded hover:bg-zam-messageHover text-sm font-semibold transition-colors disabled:opacity-50 {asSheet
+                        class="{actionSize} {quietAction} rounded hover:bg-hover text-sm font-semibold transition-colors disabled:opacity-50 {asSheet
                             ? ''
                             : blocked
                               ? 'text-zam-textPrimary'
@@ -1172,7 +1172,7 @@
                     <button
                         onclick={() => runPluginAction(entry.value)}
                         data-zam-plugin={entry.pluginId}
-                        class="w-full px-3 py-1.5 rounded bg-zam-backgroundTertiary hover:bg-zam-messageHover text-zam-textPrimary text-sm font-semibold transition-colors"
+                        class="w-full px-3 py-1.5 rounded bg-zam-backgroundTertiary hover:bg-hover text-zam-textPrimary text-sm font-semibold transition-colors"
                     >
                         {String(entry.value.label)}
                     </button>

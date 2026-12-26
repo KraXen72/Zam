@@ -163,7 +163,7 @@
                 onclick={() => choose(row.key)}
                 class="w-full flex items-center gap-3 px-4 {anchor
                     ? 'py-2'
-                    : 'py-3'} text-start text-sm transition-colors hover:bg-zam-messageHover {row.active
+                    : 'py-3'} text-start text-sm transition-colors hover:bg-hover {row.active
                     ? 'text-zam-accent'
                     : 'text-zam-textPrimary'}"
             >
@@ -210,7 +210,7 @@
                 onclick={() => choosePlugin(row.key)}
                 class="w-full flex items-center gap-3 px-4 {anchor
                     ? 'py-2'
-                    : 'py-3'} text-start text-sm transition-colors hover:bg-zam-messageHover {row.active
+                    : 'py-3'} text-start text-sm transition-colors hover:bg-hover {row.active
                     ? 'text-zam-accent'
                     : 'text-zam-textPrimary'}"
             >

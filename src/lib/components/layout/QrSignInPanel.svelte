@@ -386,7 +386,7 @@
     <button
         type="button"
         onclick={close}
-        class="mt-5 w-full py-2 rounded bg-zam-backgroundTertiary hover:bg-zam-messageHover text-zam-textPrimary text-sm"
+        class="mt-5 w-full py-2 rounded bg-zam-backgroundTertiary hover:bg-hover text-zam-textPrimary text-sm"
     >
         {t("qrLogin.cancel")}
     </button>

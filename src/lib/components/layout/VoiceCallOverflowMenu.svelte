@@ -104,7 +104,7 @@
                 role={entry.toggle ? "menuitemcheckbox" : "menuitem"}
                 aria-checked={entry.toggle ? entry.active : undefined}
                 onclick={() => choose(entry.id)}
-                class="w-full flex items-center gap-3 px-4 py-2.5 text-start text-sm transition-colors hover:bg-zam-messageHover {entry.active
+                class="w-full flex items-center gap-3 px-4 py-2.5 text-start text-sm transition-colors hover:bg-hover {entry.active
                     ? entry.activeClass
                     : 'text-zam-textPrimary'}"
             >

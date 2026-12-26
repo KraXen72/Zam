@@ -128,6 +128,10 @@ export const en = {
     "aboutSettings.version": "Version",
     "aboutSettings.currentVersionV": "Current version v{APP_VERSION}",
     "aboutSettings.checkForUpdates": "Check for updates",
+    "aboutSettings.autoUpdateHint":
+        "Download and install updates automatically.",
+    "aboutSettings.autoUpdateOneTapHint":
+        "Download updates automatically. Installing still needs one tap.",
     "aboutSettings.updateAvailable": "Update available",
     "aboutSettings.reloading": "Reloading…",
     "aboutSettings.update": "Update",
@@ -943,6 +947,7 @@ export const en = {
     "debugSettings.roomListWindow": "Room list window",
     "debugSettings.of": "{requested} of {total}",
     "debugSettings.platform": "Platform",
+    "debugSettings.webOrDesktop": "Web/Desktop",
     "debugSettings.nativeCapacitor": "Native (Capacitor)",
     "debugSettings.pushEnabledInBuild": "Push enabled in build",
     "debugSettings.yes": "Yes",
@@ -2031,10 +2036,12 @@ export const en = {
     "notificationSettings.retrySavingTheOtherDeviceQuiet":
         "Retry saving the other-device quiet setting",
     "notificationSettings.retrying": "Retrying…",
-    "notificationSettings.rules": "Rules",
     "notificationSettings.notificationRules": "Notification Rules",
     "notificationSettings.loudNotifyWithSoundSilentNotify":
         "Loud = notify with sound · Silent = notify without sound · Off = no notification",
+    "notificationSettings.ruleLevelLoud": "Loud",
+    "notificationSettings.ruleLevelSilent": "Silent",
+    "notificationSettings.ruleLevelOff": "Off",
     "notificationSettings.keywordHighlights": "Keyword Highlights",
     "notificationSettings.getNotifiedWhenAMessageContains":
         "Get notified when a message contains a word or phrase. Matching is case-insensitive;",
@@ -2719,7 +2726,14 @@ export const en = {
         "Space members - anyone in {parentSpaceNames} can join",
     "roomSettings.spaceMembersAnyoneInTheParent":
         "Space members - anyone in the parent space can join",
+    "roomSettings.joinRuleInvite": "Invite only - members must be invited",
+    "roomSettings.joinRuleKnock": "Knock - users can request to join",
+    "roomSettings.joinRulePublic": "Public - anyone can join",
     "roomSettings.messageHistory": "Message History",
+    "roomSettings.historyWorldReadable": "Anyone (including guests)",
+    "roomSettings.historyShared": "Anyone once joined",
+    "roomSettings.historyInvited": "Members since invited",
+    "roomSettings.historyJoined": "Members since joining",
     "roomSettings.guestAccess": "Guest Access",
     "roomSettings.allowGuestsToJoinWithoutAn":
         "Allow guests to join without an account",
@@ -3029,6 +3043,22 @@ export const en = {
     "securitySettings.loadingEncryptionStatus": "Loading encryption status…",
     "securitySettings.encryptionStatusUnknownOnThisSession":
         "Encryption status unknown on this session.",
+    "securitySettings.endToEndEncryption": "End-to-end encryption",
+    "securitySettings.crossSigning": "Cross-signing",
+    "securitySettings.recoverySecureBackup": "Recovery (secure backup)",
+    "securitySettings.keysInSecretStorage": "Keys in secure storage",
+    "securitySettings.passphraseUnlock": "Unlock with passphrase",
+    "securitySettings.thisSession": "This session",
+    "securitySettings.backupKeyOnThisSession": "Backup key on this session",
+    "securitySettings.statusUnknown": "Unknown",
+    "securitySettings.statusReady": "Ready",
+    "securitySettings.statusSetUp": "Set up",
+    "securitySettings.statusStored": "Stored",
+    "securitySettings.statusNotStored": "Not stored",
+    "securitySettings.statusAvailable": "Available",
+    "securitySettings.statusKeyOnly": "Key only",
+    "securitySettings.statusMatches": "Matches",
+    "securitySettings.statusNotLoaded": "Not loaded",
     "securitySettings.recoveryKeyId": "Recovery key ID:",
     "securitySettings.setUpRecovery": "Set up recovery",
     "securitySettings.approveOnAccountPageHint":
@@ -3159,6 +3189,7 @@ export const en = {
     "sessionSettings.accountPassword": "Account password",
     "sessionSettings.signingOut": "Signing out…",
     "sessionSettings.encryption": "Encryption",
+    "sessionSettings.lastSeen": "Last seen {time}",
     "sessionSettings.active": "Active",
     "sessionSettings.unavailable": "Unavailable",
     "sessionSettings.thisDeviceSKey": "This device's key",
@@ -3616,6 +3647,7 @@ export const en = {
     "videoTile.stopWatching": "Stop watching",
 
     // src/lib/components/settings/VoiceAudioSettings.svelte
+    "voiceAudioSettings.device": "Device",
     "voiceAudioSettings.inputDevice": "Input device",
     "voiceAudioSettings.savedMicrophoneNotFoundUsingThe":
         "Saved microphone not found - using the default until it returns.",
@@ -4690,8 +4722,6 @@ export const en = {
     "messageActionsMenu.copyText": "Copy message text",
     "messageActionsMenu.textCopied": "Message text copied",
     "messageActionsMenu.couldnTCopyText": "Couldn't copy the message text",
-    "messageActionsMenu.selectHint":
-        "Press and hold the text to select part of it",
     "messageActionsMenu.selectMessages": "Select messages",
 
     // src/lib/components/messages/MessageSelectionBar.svelte

@@ -3612,6 +3612,28 @@
         };
     });
 
+    // Images that scale with the chat have fractional heights, but scroll
+    // positions are whole screen pixels. While the chat's width was dragged, the
+    // lines below such an image wobbled by a pixel as the remainder changed. An
+    // empty element above the timeline rounds up the height of everything above
+    // the row that scroll anchoring holds in place.
+    let pixelFillEl: HTMLDivElement | undefined = $state();
+
+    function fillToWholePixel() {
+        const anchor = nativeAnchorRow ?? bottomAnchorEl;
+        if (!pixelFillEl || !anchor?.isConnected) return;
+        const heightAbove =
+            anchor.getBoundingClientRect().top -
+            pixelFillEl.getBoundingClientRect().bottom;
+        const screenPixels = heightAbove * window.devicePixelRatio;
+        // layout rounds to 1/64 px, so allow for that much error
+        const missing = Math.max(
+            0,
+            Math.ceil(screenPixels - 0.05) - screenPixels,
+        );
+        pixelFillEl.style.height = `${missing / window.devicePixelRatio}px`;
+    }
+
     // Stay at the bottom while content grows under a user who is there. Native
     // `overflow-anchor` (the bottom anchor row) is meant to do this, but Chrome
     // never anchors a scroller sitting at offset 0: on entering a room the
@@ -3626,14 +3648,18 @@
         roomId; // re-establish per room
         if (!root || typeof ResizeObserver === "undefined") return;
         const stick = () => {
+            fillToWholePixel();
             if (!isAtBottom || isContextView || jumpingToEventId !== null) {
                 return;
             }
             const gap = root.scrollHeight - root.scrollTop - root.clientHeight;
-            if (gap > 1) root.scrollTop = root.scrollHeight;
+            if (gap >= 1) root.scrollTop = root.scrollHeight;
         };
         const ro = new ResizeObserver(stick);
-        for (const child of root.children) ro.observe(child);
+        for (const child of root.children) {
+            // resizing an observed element from its own observer would loop
+            if (child !== pixelFillEl) ro.observe(child);
+        }
         // Rows mount and unmount as the timeline changes: follow them.
         const mo = new MutationObserver((records) => {
             for (const r of records) {
@@ -3729,7 +3755,7 @@
             {#if isMobile}
                 <button
                     onclick={onMenuOpen}
-                    class="relative {headerButton} text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover transition-colors flex-shrink-0"
+                    class="icon-button relative {headerButton} flex-shrink-0"
                     title={t("common.openRoomList")}
                 >
                     <svg
@@ -3810,7 +3836,7 @@
                     tabindex="-1"
                     aria-label={roomName}
                     onclick={openRoomInfo}
-                    class="flex-shrink-0 text-zam-textMuted hover:text-zam-textPrimary"
+                    class="icon-button flex-shrink-0 p-1 -m-1"
                 >
                     {#if settingsState.roomListStyle === "classic"}
                         <Avatar
@@ -3893,7 +3919,7 @@
                 <button
                     onclick={() => joinCall(room.roomId)}
                     disabled={voiceCallState.joinPendingRoomId !== null}
-                    class="{headerButton} transition-colors flex-shrink-0 text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover disabled:opacity-50 {joining
+                    class="icon-button {headerButton} flex-shrink-0 {joining
                         ? 'animate-pulse'
                         : ''}"
                     title={joining
@@ -3910,7 +3936,7 @@
             {#if callCount > 0 || isVideoRoomView}
                 <button
                     onclick={() => showCallView(room.roomId)}
-                    class="{headerButton} transition-colors flex-shrink-0 text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover"
+                    class="icon-button {headerButton} flex-shrink-0"
                     title={t("messageArea.showCall")}
                     aria-label={t("messageArea.showCall")}
                 >
@@ -3923,7 +3949,7 @@
                     onclick={() => toggleSidebar("search")}
                     class="{headerButton} transition-colors flex-shrink-0 {showSearchPanel
                         ? 'text-zam-accent bg-zam-messageHover'
-                        : 'text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover'}"
+                        : 'text-zam-textMuted hover:text-zam-textPrimary hover:bg-hover'}"
                     title={t("messageArea.searchMessages")}
                 >
                     <Search size={20} />
@@ -3939,7 +3965,7 @@
                         onclick={() => toggleSidebar("threads")}
                         class="relative p-1.5 rounded transition-colors {showThreadsPanel
                             ? 'text-zam-accent bg-zam-messageHover'
-                            : 'text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover'}"
+                            : 'text-zam-textMuted hover:text-zam-textPrimary hover:bg-hover'}"
                         title={t("messageArea.threads")}
                         aria-label={t("messageArea.toggleThreadsList")}
                     >
@@ -3966,7 +3992,7 @@
                         onclick={() => toggleSidebar("pinned")}
                         class="p-1.5 rounded transition-colors {showPinnedPanel
                             ? 'text-zam-accent bg-zam-messageHover'
-                            : 'text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover'}"
+                            : 'text-zam-textMuted hover:text-zam-textPrimary hover:bg-hover'}"
                         title={pinnedCount > 0
                             ? t("messageArea.pinnedMessagesCount", {
                                   count: pinnedCount,
@@ -3982,7 +4008,7 @@
                         onclick={() => toggleSidebar("notifications")}
                         class="p-1.5 rounded transition-colors {showNotificationsPanel
                             ? 'text-zam-accent bg-zam-messageHover'
-                            : 'text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover'}"
+                            : 'text-zam-textMuted hover:text-zam-textPrimary hover:bg-hover'}"
                         title={t("messageArea.notificationsInbox")}
                     >
                         <Bell size={20} />
@@ -3994,7 +4020,7 @@
                         onclick={() => toggleSidebar("media")}
                         class="p-1.5 rounded transition-colors {showMediaPanel
                             ? 'text-zam-accent bg-zam-messageHover'
-                            : 'text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover'}"
+                            : 'text-zam-textMuted hover:text-zam-textPrimary hover:bg-hover'}"
                         title={t("messageArea.mediaAndFiles")}
                         aria-label={t("messageArea.mediaAndFiles")}
                     >
@@ -4007,7 +4033,7 @@
                         onclick={() => toggleSidebar("members")}
                         class="p-1.5 rounded transition-colors {showMemberList
                             ? 'text-zam-accent bg-zam-messageHover'
-                            : 'text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover'}"
+                            : 'text-zam-textMuted hover:text-zam-textPrimary hover:bg-hover'}"
                         title={t("messageArea.toggleMemberList")}
                     >
                         <Users size={20} />
@@ -4019,7 +4045,7 @@
                         onclick={() => toggleSidebar("widgets")}
                         class="relative p-1.5 rounded transition-colors {showWidgetsPanel
                             ? 'text-zam-accent bg-zam-messageHover'
-                            : 'text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover'}"
+                            : 'text-zam-textMuted hover:text-zam-textPrimary hover:bg-hover'}"
                         title={widgetsButtonLabel}
                         aria-label={widgetsButtonLabel}
                     >
@@ -4038,7 +4064,7 @@
                         class="p-1.5 rounded transition-colors {activePluginPanelKey ===
                         btn.key
                             ? 'text-zam-accent bg-zam-messageHover'
-                            : 'text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover'}"
+                            : 'text-zam-textMuted hover:text-zam-textPrimary hover:bg-hover'}"
                         title={btn.label}
                         aria-label={btn.label}
                     >
@@ -4062,7 +4088,7 @@
                     onclick={toggleOverflowMenu}
                     class="relative {headerButton} transition-colors flex-shrink-0 {overflowActive
                         ? 'text-zam-accent bg-zam-messageHover'
-                        : 'text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover'}"
+                        : 'text-zam-textMuted hover:text-zam-textPrimary hover:bg-hover'}"
                     title={t("messageArea.more")}
                     aria-label={moreButtonLabel}
                     aria-haspopup="menu"
@@ -4120,7 +4146,7 @@
         >
             <!-- Pushes a short timeline down so it hugs the composer, like
                  flex-col-reverse used to. -->
-            <div class="mt-auto flex-shrink-0"></div>
+            <div bind:this={pixelFillEl} class="mt-auto flex-shrink-0"></div>
 
             <!-- Backfill sentinel at the visual top (= oldest-loaded edge).
                  The IntersectionObserver watches it to load older history —
@@ -4365,7 +4391,7 @@
                         isContextView
                             ? void rejoinLive()
                             : scrollToBottom(false)}
-                    class="pointer-events-auto bg-zam-backgroundSecondary hover:bg-zam-messageHover text-zam-textPrimary px-3 py-1.5 rounded-full shadow-lg text-sm font-medium border border-zam-divider transition-colors flex items-center gap-1.5"
+                    class="pointer-events-auto bg-zam-backgroundSecondary hover:bg-hover text-zam-textPrimary px-3 py-1.5 rounded-full shadow-lg text-sm font-medium border border-zam-divider transition-colors flex items-center gap-1.5"
                 >
                     <svg
                         class="w-4 h-4"
@@ -4669,7 +4695,7 @@
                         >
                         <button
                             onclick={closeSidebar}
-                            class="p-1.5 rounded text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover"
+                            class="icon-button p-1.5"
                             aria-label={t("messageArea.closePanel")}
                         >
                             <X size={20} />
@@ -4695,7 +4721,7 @@
                         >
                         <button
                             onclick={closeSidebar}
-                            class="p-1.5 rounded text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover"
+                            class="icon-button p-1.5"
                             aria-label={t("messageArea.closePanel")}
                         >
                             <X size={20} />
@@ -4718,7 +4744,7 @@
             {#if isMobile}
                 <div
                     transition:pageSlide|global
-                    class="absolute inset-0 z-40 pt-safe bg-zam-background"
+                    class="absolute inset-0 z-40 pt-safe bg-zam-background page-above"
                 >
                     <ThreadPanel
                         bind:this={threadPanelEl}

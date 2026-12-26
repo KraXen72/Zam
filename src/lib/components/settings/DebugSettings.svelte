@@ -414,7 +414,7 @@
             t("debugSettings.platform"),
             pushDebug.native
                 ? t("debugSettings.nativeCapacitor")
-                : "Web/Desktop",
+                : t("debugSettings.webOrDesktop"),
         ],
         [
             t("debugSettings.pushEnabledInBuild"),
@@ -529,9 +529,7 @@
 
 <div class="space-y-6">
     <section>
-        <p
-            class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide mb-2"
-        >
+        <p class="section-heading mb-2">
             {t("debugSettings.clientLogs")}
         </p>
         <div class="setting-row flex-wrap">
@@ -542,7 +540,7 @@
                 <button
                     onclick={copyLogs}
                     disabled={logsBusy}
-                    class="px-2.5 py-1 rounded text-xs font-semibold bg-zam-backgroundSecondary hover:bg-zam-messageHover text-zam-textPrimary disabled:opacity-50"
+                    class="px-2.5 py-1 rounded text-xs font-semibold bg-zam-backgroundSecondary hover:bg-hover text-zam-textPrimary disabled:opacity-50"
                     >{logsCopied
                         ? t("debugSettings.copied")
                         : t("debugSettings.copyLogs")}</button
@@ -550,7 +548,7 @@
                 <button
                     onclick={saveLogs}
                     disabled={logsBusy}
-                    class="px-2.5 py-1 rounded text-xs font-semibold bg-zam-backgroundSecondary hover:bg-zam-messageHover text-zam-textPrimary disabled:opacity-50"
+                    class="px-2.5 py-1 rounded text-xs font-semibold bg-zam-backgroundSecondary hover:bg-hover text-zam-textPrimary disabled:opacity-50"
                     >{t("debugSettings.saveLogs")}</button
                 >
             </div>
@@ -570,9 +568,7 @@
     </section>
 
     <section>
-        <p
-            class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide mb-2"
-        >
+        <p class="section-heading mb-2">
             {t("debugSettings.startupTiming")}
         </p>
         <div class="setting-row flex-wrap">
@@ -581,7 +577,7 @@
             </p>
             <button
                 onclick={copyBootTiming}
-                class="px-2.5 py-1 rounded text-xs font-semibold bg-zam-backgroundSecondary hover:bg-zam-messageHover text-zam-textPrimary"
+                class="px-2.5 py-1 rounded text-xs font-semibold bg-zam-backgroundSecondary hover:bg-hover text-zam-textPrimary"
                 >{bootCopied
                     ? t("debugSettings.copied")
                     : t("debugSettings.copyTiming")}</button
@@ -609,9 +605,7 @@
     </section>
 
     <section>
-        <p
-            class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide mb-2"
-        >
+        <p class="section-heading mb-2">
             {t("debugSettings.developer")}
         </p>
         <SettingRow
@@ -748,9 +742,7 @@
     </section>
 
     <section>
-        <p
-            class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide mb-2"
-        >
+        <p class="section-heading mb-2">
             {t("debugSettings.voiceProcessing")}
         </p>
         <SettingRow
@@ -810,9 +802,7 @@
     </section>
 
     <section>
-        <p
-            class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide mb-2"
-        >
+        <p class="section-heading mb-2">
             {t("debugSettings.syncStatus")}
         </p>
         <SettingRow
@@ -840,19 +830,17 @@
             </div>
         {/each}
         <div class="mt-3 flex items-center gap-2">
-            <p
-                class="flex-1 text-xs font-semibold text-zam-textMuted uppercase tracking-wide"
-            >
+            <p class="section-heading flex-1">
                 {t("debugSettings.syncLog")}
             </p>
             <button
                 onclick={() => (syncLog = getSyncLog())}
-                class="px-2.5 py-1 rounded text-xs font-semibold bg-zam-backgroundSecondary hover:bg-zam-messageHover text-zam-textPrimary"
+                class="px-2.5 py-1 rounded text-xs font-semibold bg-zam-backgroundSecondary hover:bg-hover text-zam-textPrimary"
                 >{t("debugSettings.refresh")}</button
             >
             <button
                 onclick={copySyncLog}
-                class="px-2.5 py-1 rounded text-xs font-semibold bg-zam-backgroundSecondary hover:bg-zam-messageHover text-zam-textPrimary"
+                class="px-2.5 py-1 rounded text-xs font-semibold bg-zam-backgroundSecondary hover:bg-hover text-zam-textPrimary"
                 >{syncLogCopied
                     ? t("debugSettings.copied")
                     : t("common.copy")}</button
@@ -872,9 +860,7 @@
 
     <section>
         <div class="mb-2 flex items-center gap-2">
-            <p
-                class="flex-1 text-xs font-semibold text-zam-textMuted uppercase tracking-wide"
-            >
+            <p class="section-heading flex-1">
                 {t("debugSettings.indexSync")}
             </p>
             <button
@@ -883,7 +869,7 @@
                     indexSync = getIndexSyncStatus();
                 }}
                 disabled={!indexSync.attached}
-                class="px-2.5 py-1 rounded text-xs font-semibold bg-zam-backgroundSecondary hover:bg-zam-messageHover text-zam-textPrimary disabled:opacity-50"
+                class="px-2.5 py-1 rounded text-xs font-semibold bg-zam-backgroundSecondary hover:bg-hover text-zam-textPrimary disabled:opacity-50"
                 >{t("debugSettings.indexSyncNow")}</button
             >
         </div>
@@ -914,22 +900,20 @@
 
     <section>
         <div class="mb-2 flex items-center gap-2">
-            <p
-                class="flex-1 text-xs font-semibold text-zam-textMuted uppercase tracking-wide"
-            >
+            <p class="section-heading flex-1">
                 {t("debugSettings.searchIndex")}
             </p>
             {#if buildState.status === "running"}
                 <button
                     onclick={cancelFullIndexBuild}
-                    class="px-2.5 py-1 rounded text-xs font-semibold bg-zam-backgroundSecondary hover:bg-zam-messageHover text-zam-textPrimary"
+                    class="px-2.5 py-1 rounded text-xs font-semibold bg-zam-backgroundSecondary hover:bg-hover text-zam-textPrimary"
                     >{t("debugSettings.searchIndexCancel")}</button
                 >
             {:else}
                 <button
                     onclick={startFullIndexBuild}
                     disabled={!buildAllowed}
-                    class="px-2.5 py-1 rounded text-xs font-semibold bg-zam-backgroundSecondary hover:bg-zam-messageHover text-zam-textPrimary disabled:opacity-50"
+                    class="px-2.5 py-1 rounded text-xs font-semibold bg-zam-backgroundSecondary hover:bg-hover text-zam-textPrimary disabled:opacity-50"
                     >{t("debugSettings.searchIndexBuild")}</button
                 >
             {/if}
@@ -1012,15 +996,13 @@
         {#if prefetchOn}
             <div class="mt-4 border-t border-zam-divider pt-3">
                 <div class="mb-1 flex items-center gap-2">
-                    <p
-                        class="flex-1 text-xs font-semibold text-zam-textMuted uppercase tracking-wide"
-                    >
+                    <p class="section-heading flex-1">
                         {t("debugSettings.prefetchTitle")}
                     </p>
                     <button
                         onclick={refreshPrefetch}
                         disabled={prefetchBusy}
-                        class="px-2.5 py-1 rounded text-xs font-semibold bg-zam-backgroundSecondary hover:bg-zam-messageHover text-zam-textPrimary disabled:opacity-50"
+                        class="px-2.5 py-1 rounded text-xs font-semibold bg-zam-backgroundSecondary hover:bg-hover text-zam-textPrimary disabled:opacity-50"
                         >{t("debugSettings.prefetchRefresh")}</button
                     >
                 </div>
@@ -1057,9 +1039,7 @@
     <!-- Plugin debug tools (zam.ui.addDebugSection). -->
     {#each (void pluginRegistry.tick, pluginRegistry.debugSections) as entry (entry.entryId)}
         <section>
-            <p
-                class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide mb-2"
-            >
+            <p class="section-heading mb-2">
                 {String(entry.value.title)}
             </p>
             <div
@@ -1070,9 +1050,7 @@
     {/each}
 
     <section>
-        <p
-            class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide mb-2"
-        >
+        <p class="section-heading mb-2">
             {t("debugSettings.pushStatus")}
         </p>
         {#each rows as [label, value]}
@@ -1102,9 +1080,7 @@
 
     {#if pushers !== null || pushersError}
         <section class="space-y-2">
-            <p
-                class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide"
-            >
+            <p class="section-heading">
                 {t("debugSettings.homeserverPushers")}
             </p>
             {#if pushersError}
@@ -1193,9 +1169,7 @@
 
     {#if gateway}
         <section>
-            <p
-                class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide mb-2"
-            >
+            <p class="section-heading mb-2">
                 {t("debugSettings.gatewaySygnalFirebase")}
             </p>
             <p
@@ -1259,9 +1233,7 @@
 
     {#if rules}
         <section>
-            <p
-                class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide mb-2"
-            >
+            <p class="section-heading mb-2">
                 {t("debugSettings.notificationRulesServer")}
             </p>
             <div class="flex justify-between gap-3 text-xs font-mono">

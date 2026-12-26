@@ -344,14 +344,12 @@
     const inputClass =
         "w-full bg-zam-raised text-zam-textPrimary text-sm rounded px-3 py-2 outline-none";
     const smallButtonClass =
-        "px-2 py-1 rounded text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover disabled:opacity-30 transition-colors";
+        "px-2 py-1 rounded text-zam-textMuted hover:text-zam-textPrimary hover:bg-hover disabled:opacity-30 transition-colors";
 </script>
 
 {#if extProfile}
     <section class="space-y-4">
-        <p
-            class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide"
-        >
+        <p class="section-heading">
             {t("profileFieldsEditor.moreAboutYou")}
         </p>
 
@@ -584,7 +582,7 @@
                                 aria-label={t(
                                     "profileFieldsEditor.usernameColourOnDarkThemes",
                                 )}
-                                class="w-10 h-8 rounded cursor-pointer"
+                                class="w-10 h-8 rounded"
                             />
                             <span
                                 class="px-2 py-1 rounded text-sm font-medium"
@@ -602,7 +600,7 @@
                                 aria-label={t(
                                     "profileFieldsEditor.usernameColourOnLightThemes",
                                 )}
-                                class="w-10 h-8 rounded cursor-pointer"
+                                class="w-10 h-8 rounded"
                             />
                             <span
                                 class="px-2 py-1 rounded text-sm font-medium"

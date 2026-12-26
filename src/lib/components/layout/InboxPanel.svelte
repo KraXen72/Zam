@@ -82,7 +82,7 @@
     const declineClass = $derived(
         isMobile
             ? "button button-secondary h-8"
-            : "h-8 px-3 rounded text-sm font-semibold text-zam-textMuted hover:text-white hover:bg-zam-danger border border-zam-divider hover:border-zam-danger transition-colors disabled:opacity-50 flex items-center gap-1.5",
+            : "h-8 px-3 rounded text-sm font-semibold text-zam-textMuted hover:bg-hover border border-zam-divider hover:border-zam-danger transition-colors disabled:opacity-50 flex items-center gap-1.5",
     );
 </script>
 
@@ -93,7 +93,7 @@
         {#if isMobile}
             <button
                 onclick={onMenuOpen}
-                class="p-1.5 -ms-1 rounded text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover transition-colors flex-shrink-0"
+                class="icon-button p-1.5 -ms-1 flex-shrink-0"
                 title={t("common.openRoomList")}
             >
                 <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">

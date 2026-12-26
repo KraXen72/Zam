@@ -272,7 +272,7 @@
             {/if}
             {#if canAccept}
                 <button
-                    class="mt-2 px-3 py-1.5 rounded bg-zam-accent hover:bg-zam-accentHover text-white text-xs font-semibold transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                    class="mt-2 px-3 py-1.5 rounded bg-zam-accent hover:bg-zam-accentHover text-white text-xs font-semibold transition-colors disabled:opacity-50"
                     disabled={!verified}
                     onclick={accept}
                 >

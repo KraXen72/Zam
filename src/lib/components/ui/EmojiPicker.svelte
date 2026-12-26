@@ -1,19 +1,6 @@
-<script module lang="ts">
-    import { SvelteSet } from "svelte/reactivity";
-
-    // Custom thumbnails whose full image has loaded (or failed). Until a URL
-    // is in here its 16px placeholder stays behind it. Kept across mounts: the
-    // picker is rebuilt on every open, and a thumbnail the page already has
-    // comes from the memory cache, but its load event still lands a few frames
-    // after the first paint, so a per-mount set flashed every placeholder on
-    // each reopen.
-    const loadedThumbs = new SvelteSet<string>();
-    const LOADED_THUMBS_MAX = 5000;
-</script>
-
 <script lang="ts">
     import { t } from "$lib/i18n";
-    import { tick, untrack } from "svelte";
+    import { untrack } from "svelte";
     import type { Room } from "matrix-js-sdk";
     import {
         loadEmojiData,
@@ -31,23 +18,16 @@
     import PickerPlaceholder from "$lib/components/ui/PickerPlaceholder.svelte";
     import type { PickerSearchBinding } from "$lib/utils/pickerSearch";
     import { COMPOSER_PICKER_SIZE } from "$lib/utils/pickerSize";
-    import { scrollBehavior } from "$lib/utils/motionPreference";
-    import { nextActiveIndex, optionId } from "$lib/utils/listboxNavigation";
-    import { anchoredActiveIndex } from "$lib/utils/listboxAnchor";
+    import { optionId } from "$lib/utils/listboxNavigation";
     import {
         emojiOptionKeys,
         RECENT_SECTION_ID,
     } from "$lib/utils/pickerOptionKeys";
-    import {
-        buildGridLayout,
-        visibleRowRange,
-        rowAt,
-        scrollTopToReveal,
-        indexRange,
-        type GridSection,
-    } from "$lib/utils/virtualGrid";
+    import { createPickerGrid } from "$lib/utils/pickerGrid.svelte";
+    import { indexRange, type GridSection } from "$lib/utils/virtualGrid";
     import { isImageHealing } from "$lib/stores/mediaAuth.svelte";
     import { mxcToHttp, pickerThumbUrl } from "$lib/matrix/media";
+    import { settleThumb, thumbLoaded } from "$lib/utils/loadedThumbs.svelte";
     import { EMOJI_THUMB_SIZE } from "$lib/utils/pickerThumbCache";
     import {
         recentEmojiState,
@@ -138,15 +118,7 @@
         }
     });
 
-    let activeTab = $state("");
-    let scrollEl: HTMLDivElement | undefined = $state();
-    let tabBarEl: HTMLDivElement | undefined = $state();
     let searchEl: HTMLInputElement | undefined = $state();
-    let selectedIndex = $state(-1);
-    // The identity of the option `selectedIndex` was placed on. See
-    // `moveCursor` below and utils/listboxAnchor.ts for why an index alone is
-    // not enough.
-    let selectedKey = $state<string | null>(null);
 
     // Unique per mounted instance: the composer can hold a popover picker while
     // the touch drawer holds another, and duplicate DOM ids would silently aim
@@ -154,48 +126,8 @@
     // elements.
     const listId = $props.id();
 
-    // Responsive columns: fit as many ~40px cells as the width allows, so
-    // widening the panel shows MORE emojis instead of spreading 6 apart.
-    const CELL = 40;
-    let cols = $state(6);
-    // The grid is virtualized (only rows near the viewport exist in the DOM):
-    // the standard set alone is ~1900 emoji, plus every custom pack, and
-    // building a button for each made the picker take seconds to open. Every
-    // row's position is computed from these measurements instead.
-    let gridWidth = $state(0);
-    let viewHeight = $state(0);
-    let scrollTop = $state(0);
-    $effect(() => {
-        if (!scrollEl) return;
-        const measure = () => {
-            const w = scrollEl!.clientWidth - 16; // minus the px-2 padding
-            if (w > 0) {
-                gridWidth = w;
-                cols = Math.max(6, Math.floor(w / CELL));
-            }
-            viewHeight = scrollEl!.clientHeight;
-        };
-        measure();
-        const ro = new ResizeObserver(measure);
-        ro.observe(scrollEl);
-        return () => ro.disconnect();
-    });
-
     $effect(() => {
         if (!interfaceState.isTouchscreen) searchEl?.focus();
-    });
-
-    // Scroll the tab bar so the active tab button is visible
-    $effect(() => {
-        if (!activeTab || !tabBarEl) return;
-        const btn = tabBarEl.querySelector<HTMLElement>(
-            `[data-tabid="${activeTab}"]`,
-        );
-        btn?.scrollIntoView({
-            behavior: scrollBehavior(),
-            inline: "nearest",
-            block: "nearest",
-        });
     });
 
     // Grid emoji come from the Twemoji sprite sheets (utils/emojiSprites.ts):
@@ -225,12 +157,17 @@
         untrack(() => ensurePackSheets("emoji", packs));
     });
 
+    // Custom emoji this picker already shows as an <img>. They stay that way
+    // until it closes: changing to a sprite when the sheet arrives would make
+    // them blink. Read only when the sheets change, so not reactive.
+    const drawnImages = new Set<string>();
+
     /** The pack sprite for a custom emoji. Reading the tick here is what makes
      *  the grid re-draw when a sheet loads; it runs during render, not in an
      *  effect. */
     function emojiSprite(mxc: string) {
         void packSheetsState.tick;
-        return spriteFor("emoji", mxc);
+        return drawnImages.has(mxc) ? null : spriteFor("emoji", mxc);
     }
 
     const ownAvatarUrl = $derived(getOwnAvatarUrl());
@@ -280,10 +217,6 @@
         })),
     ]);
 
-    $effect(() => {
-        if (!activeTab && tabs.length > 0) activeTab = tabs[0].id;
-    });
-
     // Search results: custom first, then standard
     const searchCustom = $derived(
         search
@@ -303,16 +236,6 @@
             ? allEmojis.filter((e) => e.name.includes(search.toLowerCase()))
             : [],
     );
-
-    // Reset selection, and go back to the top, when search changes
-    $effect(() => {
-        search; // track
-        moveCursor(-1);
-        untrack(() => {
-            if (scrollEl) scrollEl.scrollTop = 0;
-            scrollTop = 0;
-        });
-    });
 
     // Flat ordered list of all items for keyboard navigation
     type FlatItem =
@@ -417,32 +340,6 @@
         return offsets;
     });
 
-    // The cursor, but only while the option it was placed on is still sitting
-    // at that index.
-    //
-    // A clamp alone rescues a cursor that has fallen OUT of range, which is all
-    // a list needs if it only ever shrinks. It cannot see the same list
-    // rewritten *within* range: if a sync INSERTS an emoji at the front of a
-    // pack, index 40 is still a real option, so aria-activedescendant goes on
-    // naming `…-option-40` -- an unchanged reference, so nothing is
-    // re-announced -- while aria-selected has quietly slid to a different
-    // emoji and Enter inserts it. Anchoring on the emoji's identity makes that
-    // read as "nothing active" instead, which bounces the cursor to the top of
-    // the list on the next arrow key and never inserts a stranger.
-    //
-    // This only holds while EVERY write to `selectedIndex` goes through
-    // `moveCursor`, which records the identity next to the index. A missed
-    // assignment site leaves a stale key beside a fresh index, which reads as
-    // "nothing active": Left, Right, Home, End and Enter all no-op, and the
-    // next ArrowDown re-enters at 0, yanking whoever was mid-navigation back
-    // to the top of the list. The next `moveCursor` re-keys, so it does heal
-    // -- but it heals silently, and no other test in the suite can see it,
-    // which is why `pickerCursorFunnel.test.ts` reads this file and fails if
-    // a second assignment appears.
-    const activeIndex = $derived(
-        anchoredActiveIndex(selectedIndex, selectedKey, activeKeys),
-    );
-
     // True exactly when the box below is really rendering options. The three
     // claims that a popup exists -- the container's `listbox` role and the
     // combobox's aria-expanded / aria-controls -- all read this one value, so
@@ -451,18 +348,6 @@
     // content instead of a non-`option` child of a listbox that browse mode
     // routinely drops.
     const hasOptions = $derived(flatItems.length > 0);
-
-    // ---- Virtualized layout (utils/virtualGrid.ts) ---------------------------
-    // Rows are either a section header or one line of `cols` cells, each at a
-    // computed `top`, so the scroll box is sized to the whole list while only
-    // the rows in view are rendered.
-    const GAP = 4; // gap-1, between cells and between rows
-    const HEADER_H = 28; // text-xs line (16) + pt-2 (8) + pb-1 (4)
-    const SECTION_GAP = 8; // mb-2 under each section's grid
-    const OVERSCAN = 400; // px rendered above and below the viewport
-    const cellSize = $derived(
-        gridWidth > 0 ? (gridWidth - GAP * (cols - 1)) / cols : 0,
-    );
 
     const sections = $derived.by((): GridSection[] => {
         const at = (id: string) => sectionOffsets.get(id) ?? 0;
@@ -513,77 +398,25 @@
         ];
     });
 
-    const layout = $derived(
-        buildGridLayout(sections, flatItems.length, {
-            cols,
-            cellSize,
-            gap: GAP,
-            headerHeight: HEADER_H,
-            sectionGap: SECTION_GAP,
-        }),
-    );
-    const visibleRange = $derived(
-        visibleRowRange(layout.rows, scrollTop, viewHeight, OVERSCAN),
-    );
-    const visibleRows = $derived(
-        layout.rows.slice(visibleRange.from, visibleRange.to),
-    );
-
-    // aria-activedescendant may only name an element that is really in the DOM.
-    // A selected emoji outside the rendered window has no option element, so
-    // report nothing active until the effect below scrolls it into view -- one
-    // scroll event later -- rather than emit a dangling reference.
-    const activeOptionId = $derived.by(() => {
-        if (activeIndex < 0 || activeIndex >= layout.itemRow.length)
-            return undefined;
-        const r = layout.itemRow[activeIndex];
-        if (r < visibleRange.from || r >= visibleRange.to) return undefined;
-        return optionId(listId, activeIndex);
+    // Fits as many ~40px cells as the width allows.
+    const grid = createPickerGrid({
+        listId,
+        // An image in the cell is 8px smaller. Below 32px browsers draw the
+        // sheets' 128px cells from a quarter-size copy, which looks smudged.
+        minimumCellSize: 40,
+        minimumColumns: 6,
+        search: () => search,
+        clearSearch: () => (search = ""),
+        firstTabId: () => tabs[0]?.id,
+        sections: () => sections,
+        optionKeys: () => activeKeys,
+        select: selectItem,
     });
 
-    // Scroll the selected item into view and follow it with the active tab.
-    // Only `activeIndex` is tracked: reading `activeTab` or the scroll position
-    // here would re-run this on every scroll and yank the view back.
-    $effect(() => {
-        const idx = activeIndex;
-        untrack(() => {
-            if (idx < 0 || idx >= flatItems.length) return;
-            const item = flatItems[idx];
-            if (!search && activeTab !== item.sectionId)
-                activeTab = item.sectionId;
-            const row = layout.rows[layout.itemRow[idx]];
-            if (!scrollEl || !row) return;
-            const next = scrollTopToReveal(
-                row,
-                scrollEl.scrollTop,
-                scrollEl.clientHeight,
-            );
-            if (next !== null) scrollEl.scrollTop = next;
-        });
-    });
-
-    async function scrollToSection(id: string) {
-        // The sections come back once the search is gone.
-        if (search) {
-            search = "";
-            await tick();
-        }
-        activeTab = id;
-        if (!scrollEl) return;
-        const row = layout.rows.find((r) => r.sectionId === id);
-        if (row)
-            scrollEl.scrollTo({
-                top: row.top,
-                behavior: scrollBehavior(),
-            });
-    }
-
-    function onScroll() {
-        if (!scrollEl) return;
-        scrollTop = scrollEl.scrollTop;
-        if (search) return;
-        const row = layout.rows[rowAt(layout.rows, scrollTop + 8)];
-        if (row && row.sectionId !== activeTab) activeTab = row.sectionId;
+    function selectItem(index: number, shift: boolean) {
+        const item = flatItems[index];
+        if (item.kind === "custom") pickCustom(item.data, shift);
+        else pick(item.data.emoji, shift);
     }
 
     function pick(emoji: string, shift = false) {
@@ -591,12 +424,6 @@
         recordRecentEmoji({ kind: "unicode", emoji });
         onSelect(emoji, { keepOpen });
         if (!keepOpen) onClose();
-    }
-
-    function settleThumb(url: string) {
-        if (loadedThumbs.has(url)) return;
-        if (loadedThumbs.size >= LOADED_THUMBS_MAX) loadedThumbs.clear();
-        loadedThumbs.add(url);
     }
 
     function pickCustom(emoji: CustomEmoji, shift = false) {
@@ -622,68 +449,6 @@
         // Ctrl+E/S/G picker switching is handled globally in +page.svelte.
     }
 
-    /** The ONLY place `selectedIndex` may be assigned. See `activeIndex`.
-     *
-     *  Reads the `activeKeys` `$derived`, so this belongs in event handlers: a
-     *  `next >= 0` call from inside a tracked `$effect` would silently give
-     *  that effect `activeKeys -> flatItems -> search` as dependencies. (The
-     *  search-reset effect gets away with it only because `-1` short-circuits
-     *  the read.) Wrap in `untrack` if an effect ever genuinely needs this. */
-    function moveCursor(next: number) {
-        selectedIndex = next;
-        selectedKey = next >= 0 ? (activeKeys[next] ?? null) : null;
-    }
-
-    function onSearchKeydown(e: KeyboardEvent) {
-        if (e.key === "ArrowDown") {
-            e.preventDefault();
-            if (activeIndex === -1) {
-                if (flatItems.length > 0) moveCursor(0);
-            } else {
-                moveCursor(Math.min(activeIndex + cols, flatItems.length - 1));
-            }
-        } else if (e.key === "ArrowUp") {
-            e.preventDefault();
-            if (activeIndex < cols) {
-                moveCursor(-1);
-            } else {
-                moveCursor(activeIndex - cols);
-            }
-        } else if (e.key === "ArrowRight" && activeIndex >= 0) {
-            // A step of one along the flat list is exactly a listbox's
-            // ArrowDown, so the horizontal keys borrow that arithmetic --
-            // with `loop: false`, because walking off the last emoji has
-            // always stopped there rather than wrapping to the first.
-            e.preventDefault();
-            moveCursor(
-                nextActiveIndex(activeIndex, flatItems.length, "ArrowDown", {
-                    loop: false,
-                }),
-            );
-        } else if (e.key === "ArrowLeft" && activeIndex >= 0) {
-            e.preventDefault();
-            moveCursor(
-                nextActiveIndex(activeIndex, flatItems.length, "ArrowUp", {
-                    loop: false,
-                }),
-            );
-        } else if ((e.key === "Home" || e.key === "End") && activeIndex >= 0) {
-            // Only once the user is actually navigating the grid: this is an
-            // editable text field, so with nothing selected Home/End still
-            // belong to the caret and hijacking them would strand it mid-word.
-            e.preventDefault();
-            moveCursor(nextActiveIndex(activeIndex, flatItems.length, e.key));
-        } else if (e.key === "Enter" && activeIndex >= 0) {
-            // `activeIndex`, like every branch above: a raw `selectedIndex`
-            // left past the end by a shrinking pack indexes `undefined` here
-            // and throws on `.kind`, aborting the handler mid-keystroke.
-            e.preventDefault();
-            const item = flatItems[activeIndex];
-            if (item.kind === "custom") pickCustom(item.data, e.shiftKey);
-            else pick(item.data.emoji, e.shiftKey);
-        }
-    }
-
     // Direct passive listener instead of Svelte's delegated `onwheel`: Svelte
     // redefines `currentTarget` on the WheelEvent instance, which caches a V8
     // AccessorPair holding this picker subtree after it unmounts.
@@ -703,8 +468,8 @@
             label: t("emojiPicker.searchEmoji2"),
             hasOptions,
             listboxId: `${listId}-listbox`,
-            activeOptionId,
-            onkeydown: onSearchKeydown,
+            activeOptionId: grid.activeOptionId,
+            onkeydown: grid.onSearchKeydown,
         };
     });
 </script>
@@ -728,7 +493,7 @@
         <button
             type="button"
             use:resizeHandle={COMPOSER_PICKER_SIZE}
-            class="absolute top-0 start-0 z-20 w-4 h-4 cursor-nwse-resize mirror:cursor-nesw-resize text-zam-textMuted opacity-40 hover:opacity-100 focus-visible:opacity-100 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-zam-accent"
+            class="icon-button absolute top-0 start-0 z-20 w-4 h-4 cursor-nwse-resize mirror:cursor-nesw-resize opacity-40 hover:opacity-100 focus-visible:opacity-100 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-zam-accent"
             title={t("common.dragOrUseArrowKeysTo")}
             aria-label={t("common.resizePicker")}
         >
@@ -750,13 +515,13 @@
                 enterkeyhint="search"
                 bind:value={search}
                 placeholder={t("emojiPicker.searchEmoji")}
-                onkeydown={onSearchKeydown}
+                onkeydown={grid.onSearchKeydown}
                 role="combobox"
                 aria-label={t("emojiPicker.searchEmoji2")}
                 aria-expanded={hasOptions}
                 aria-controls={hasOptions ? `${listId}-listbox` : undefined}
                 aria-autocomplete="list"
-                aria-activedescendant={activeOptionId}
+                aria-activedescendant={grid.activeOptionId}
                 class="search-input w-full bg-zam-raised text-zam-textPrimary placeholder-zam-textMuted text-sm rounded px-3 py-1.5 outline-none border border-transparent"
             />
         </div>
@@ -765,9 +530,8 @@
     <!-- Category tabs: scroll to a section on click. The row is there while the
          emoji load and while searching too, so the grid never moves. -->
     <div
-        bind:this={tabBarEl}
-        class="flex items-center gap-0.5 h-9 px-2 pb-1 flex-shrink-0 overflow-x-auto"
-        style="scrollbar-width: none;"
+        bind:this={grid.tabBarElement}
+        class="flex items-center gap-0.5 h-9 px-2 pb-1 flex-shrink-0 overflow-x-auto overflow-y-hidden scrollbar-hide"
     >
         {#if !emojiData}
             {#each { length: 9 } as _, i (i)}
@@ -779,11 +543,11 @@
         {#each emojiData ? tabs : [] as tab (tab.id)}
             <button
                 data-tabid={tab.id}
-                onclick={() => scrollToSection(tab.id)}
+                onclick={() => grid.scrollToSection(tab.id)}
                 title={tab.isCustom ? tab.label : tab.label}
                 class="flex-shrink-0 p-1.5 rounded transition-colors"
-                class:bg-zam-messageHover={!search && activeTab === tab.id}
-                class:opacity-40={!!search || activeTab !== tab.id}
+                class:bg-zam-messageHover={!search && grid.activeTab === tab.id}
+                class:opacity-40={!!search || grid.activeTab !== tab.id}
             >
                 {#if tab.isCustom}
                     {#if tab.id === RECENT_SECTION_ID}
@@ -845,12 +609,12 @@
          combobox stops advertising an expanded popup it cannot fill. The `id`
          stays unconditional; only aria-controls is dropped alongside. -->
     <div
-        bind:this={scrollEl}
-        onscroll={onScroll}
+        bind:this={grid.scrollElement}
+        onscroll={grid.onScroll}
         id="{listId}-listbox"
         role={hasOptions ? "listbox" : undefined}
         aria-label={hasOptions ? t("common.emoji") : undefined}
-        class="relative flex-1 overflow-y-auto min-h-0 px-2 pb-2"
+        class="relative flex-1 overflow-y-auto [scrollbar-gutter:stable] min-h-0 px-2 pb-2"
     >
         {#if search && !hasOptions && emojiData}
             <p class="text-center text-zam-textMuted text-sm py-8">
@@ -860,20 +624,20 @@
         {#if !hasOptions && !emojiData}
             <PickerPlaceholder kind="emoji" gridOnly />
         {/if}
-        <div class="relative" style="height: {layout.total}px">
-            {#each visibleRows as row (row.key)}
+        <div class="relative" style="height: {grid.totalHeight}px">
+            {#each grid.visibleRows as row (row.key)}
                 {#if row.kind === "header"}
                     <p
                         data-section={row.sectionId}
                         class="absolute inset-x-0 overflow-hidden whitespace-nowrap text-ellipsis text-xs font-semibold text-zam-textMuted uppercase tracking-wide px-1 pt-2 pb-1"
-                        style="top: {row.top}px; height: {HEADER_H}px"
+                        style="top: {row.top}px; height: {row.h}px"
                     >
                         {row.label}
                     </p>
                 {:else}
                     <div
-                        class="absolute inset-x-0 grid gap-1"
-                        style="top: {row.top}px; height: {cellSize}px; grid-template-columns: repeat({cols}, minmax(0, 1fr))"
+                        class="absolute inset-x-0 grid gap-y-1 justify-between"
+                        style="top: {row.top}px; height: {grid.cellSize}px; grid-template-columns: repeat({grid.columns}, {grid.cellSize}px)"
                     >
                         {#each indexRange(row.start, row.end) as idx (idx)}
                             {@const item = flatItems[idx]}
@@ -890,15 +654,15 @@
                                 title={label}
                                 id={optionId(listId, idx)}
                                 role="option"
-                                aria-selected={activeIndex === idx}
+                                aria-selected={grid.activeIndex === idx}
                                 aria-label={label}
                                 aria-setsize={flatItems.length}
                                 aria-posinset={idx + 1}
                                 tabindex="-1"
-                                class="p-1 rounded hover:bg-zam-messageHover transition-colors flex items-center justify-center"
-                                style="height: {cellSize}px"
-                                class:ring-2={activeIndex === idx}
-                                class:ring-zam-accent={activeIndex === idx}
+                                class="p-1 rounded hover:bg-hover transition-colors flex items-center justify-center"
+                                style="height: {grid.cellSize}px"
+                                class:ring-2={grid.activeIndex === idx}
+                                class:ring-zam-accent={grid.activeIndex === idx}
                             >
                                 {#if item.kind === "custom"}
                                     {@const thumb =
@@ -906,10 +670,6 @@
                                             item.data.mxcUrl,
                                             EMOJI_THUMB_SIZE,
                                         ) ?? item.data.url}
-                                    {@const lqip = pickerThumbUrl(
-                                        item.data.mxcUrl,
-                                        EMOJI_THUMB_SIZE,
-                                    )}
                                     {@const sprite = emojiSprite(
                                         item.data.mxcUrl,
                                     )}
@@ -924,21 +684,16 @@
                                         <span
                                             class="relative block w-full h-full"
                                         >
-                                            {#if !sprite && lqip && !loadedThumbs.has(thumb)}
-                                                <img
-                                                    src={lqip}
-                                                    alt=""
-                                                    aria-hidden="true"
-                                                    class="absolute inset-0 w-full h-full object-cover blur-md scale-110"
-                                                    decoding="async"
-                                                />
-                                            {/if}
                                             <!-- An animated sprite is a poster under the live image. -->
                                             <img
                                                 src={thumb}
                                                 alt={item.data.shortcode}
-                                                onload={() =>
-                                                    settleThumb(thumb)}
+                                                onload={() => {
+                                                    settleThumb(thumb);
+                                                    drawnImages.add(
+                                                        item.data.mxcUrl,
+                                                    );
+                                                }}
                                                 onerror={(e) => {
                                                     // Still being re-fetched with the token: keep the poster, not a broken glyph.
                                                     if (
@@ -949,11 +704,11 @@
                                                         settleThumb(thumb);
                                                 }}
                                                 class="relative w-full h-full object-contain transition-opacity duration-200"
-                                                style={loadedThumbs.has(thumb)
+                                                style={thumbLoaded(thumb)
                                                     ? undefined
                                                     : sprite?.style}
                                                 class:opacity-0={!sprite &&
-                                                    !loadedThumbs.has(thumb)}
+                                                    !thumbLoaded(thumb)}
                                                 decoding="async"
                                             />
                                         </span>

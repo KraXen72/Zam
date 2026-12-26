@@ -1,15 +1,19 @@
 <script lang="ts" module>
+    import { loadEmojiPicker } from "$lib/components/ui/loadEmojiPicker";
     import { lazyOnce } from "$lib/utils/lazyOnce";
-
-    const loadEmoji = lazyOnce(
-        () => import("$lib/components/ui/EmojiPicker.svelte"),
-    );
     const loadSticker = lazyOnce(
         () => import("$lib/components/ui/StickerPicker.svelte"),
     );
     const loadGif = lazyOnce(
         () => import("$lib/components/ui/GifPicker.svelte"),
     );
+
+    /** Load the pickers ahead of the first tap. A failed one is retried when
+     *  it is opened. */
+    export function preloadPickers() {
+        for (const load of [loadEmojiPicker, loadSticker, loadGif])
+            void load().catch(() => {});
+    }
 </script>
 
 <script lang="ts">
@@ -19,7 +23,13 @@
         type PickerKind,
     } from "$lib/components/ui/PickerPlaceholder.svelte";
     import { t } from "$lib/i18n";
-    import type { CustomEmoji, CustomSticker } from "$lib/matrix/client";
+    import {
+        getCustomStickerPacks,
+        type CustomEmoji,
+        type CustomSticker,
+    } from "$lib/matrix/client";
+    import { ensurePackSheets, sheetImagesOf } from "$lib/matrix/packSheets";
+    import { roomsState } from "$lib/stores/rooms.svelte";
     import type { PickerSearchBinding } from "$lib/utils/pickerSearch";
 
     interface Props {
@@ -80,11 +90,30 @@
         onTab(next);
     }
 
-    // The tab in view asks for its picker first; the others follow, so changing
-    // tabs does not wait for the network. A failed one is retried when opened.
+    // Get the sticker sheets while the emoji are in view. Without them the
+    // stickers load one image at a time.
+    function prepareStickers() {
+        const packs = getCustomStickerPacks(roomsState.activeSpaceId, room);
+        ensurePackSheets(
+            "sticker",
+            packs.map((pack) => sheetImagesOf(pack.stickers)),
+        );
+    }
+
+    // Rendering a picker blocks the main thread for a moment, and the slide can
+    // only start on a free one. So the panel opens with the placeholder, and the
+    // picker follows once the slide runs, two frames later.
+    let slideStarted = $state(false);
     onMount(() => {
-        for (const load of [loadEmoji, loadSticker, loadGif])
-            void load().catch(() => {});
+        preloadPickers();
+        requestAnimationFrame(() =>
+            requestAnimationFrame(() =>
+                setTimeout(() => {
+                    slideStarted = true;
+                    prepareStickers();
+                }),
+            ),
+        );
     });
 </script>
 
@@ -135,8 +164,10 @@
         />
     </div>
 
-    {#if tab === "emoji"}
-        {#await loadEmoji()}
+    {#if !slideStarted}
+        <PickerPlaceholder kind={tab} />
+    {:else if tab === "emoji"}
+        {#await loadEmojiPicker()}
             <PickerPlaceholder kind="emoji" />
         {:then { default: EmojiPicker }}
             <EmojiPicker

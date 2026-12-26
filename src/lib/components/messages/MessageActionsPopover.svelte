@@ -126,7 +126,7 @@
     <button
         role="menuitem"
         {onclick}
-        class="w-full flex items-center gap-2.5 px-3 py-1.5 text-start text-sm transition-colors hover:bg-zam-messageHover {danger
+        class="w-full flex items-center gap-2.5 px-3 py-1.5 text-start text-sm transition-colors hover:bg-hover {danger
             ? 'text-zam-danger'
             : 'text-zam-textSecondary hover:text-zam-textPrimary'}"
     >

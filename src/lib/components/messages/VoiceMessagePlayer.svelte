@@ -161,13 +161,14 @@
     <div class="flex-1 min-w-0">
         {#if waveform.length > 0}
             <div
+                data-tap-target
                 role="slider"
                 tabindex="0"
                 aria-label={t("voiceMessagePlayer.seek")}
                 aria-valuemin="0"
                 aria-valuemax="100"
                 aria-valuenow={Math.round(progress * 100)}
-                class="relative h-6 w-full cursor-pointer overflow-hidden"
+                class="relative h-6 w-full overflow-hidden"
                 bind:clientWidth={waveWidth}
                 onclick={(e) => seekFromEvent(e, e.currentTarget)}
                 onkeydown={(e) => {

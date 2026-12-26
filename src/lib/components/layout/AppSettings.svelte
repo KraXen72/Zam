@@ -46,7 +46,7 @@
     import RichPresenceSettings from "$lib/components/settings/RichPresenceSettings.svelte";
     import { Capacitor } from "@capacitor/core";
     import { scrollBehavior } from "$lib/utils/motionPreference";
-    import { Search } from "lucide-svelte";
+    import { Search, X } from "lucide-svelte";
     import Avatar from "$lib/components/ui/Avatar.svelte";
     import GroupRow from "$lib/components/ui/GroupRow.svelte";
     import PhonePages from "$lib/components/ui/PhonePages.svelte";
@@ -288,7 +288,7 @@
                 <button
                     type="button"
                     onclick={() => selectResult(result)}
-                    class="w-full flex items-center justify-between gap-3 px-6 py-3 text-start hover:bg-zam-messageHover transition-colors"
+                    class="w-full flex items-center justify-between gap-3 px-6 py-3 text-start hover:bg-hover transition-colors"
                 >
                     <span class="min-w-0 truncate text-sm text-zam-textPrimary"
                         >{result.label}</span
@@ -318,7 +318,7 @@
         role="dialog"
         aria-modal="true"
         aria-labelledby="app-settings-title"
-        class="relative z-10 bg-zam-backgroundSecondary rounded-none md:rounded-xl shadow-2xl w-full max-w-2xl flex flex-col overflow-hidden h-[100dvh] md:h-[85dvh] pt-safe md:pt-0"
+        class="settings-dialog relative z-10 bg-zam-backgroundSecondary rounded-none md:rounded-xl shadow-2xl w-full max-w-4xl flex flex-col overflow-hidden h-[100dvh] md:h-[85dvh] pt-safe md:pt-0"
         use:focusTrap
         transition:pageSlide|global={{ enabled: interfaceState.isMobile }}
     >
@@ -348,17 +348,9 @@
                 <button
                     onclick={onClose}
                     aria-label={t("appSettings.closeSettings")}
-                    class="p-1.5 rounded text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover transition-colors flex-shrink-0"
+                    class="icon-button p-1.5 flex-shrink-0"
                 >
-                    <svg
-                        class="w-5 h-5"
-                        fill="currentColor"
-                        viewBox="0 0 24 24"
-                    >
-                        <path
-                            d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"
-                        />
-                    </svg>
+                    <X class="w-5 h-5" aria-hidden="true" />
                 </button>
             </div>
 
@@ -422,7 +414,7 @@
                     searchOpen ? closeSearch() : (searchOpen = true)}
                 aria-label={t("appSettings.searchSettings2")}
                 aria-expanded={searchOpen}
-                class="w-11 h-11 flex-shrink-0 grid place-items-center text-zam-textMuted"
+                class="icon-button w-11 h-11 flex-shrink-0 grid place-items-center"
             >
                 <Search size={20} />
             </button>

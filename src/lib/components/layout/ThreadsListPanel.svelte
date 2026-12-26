@@ -109,7 +109,7 @@
         </h3>
         <button
             onclick={onClose}
-            class="text-zam-textMuted hover:text-zam-textPrimary transition-colors"
+            class="icon-button p-1 -m-1"
             title={t("common.close")}
             aria-label={t("threadsListPanel.closeThreadsPanel")}
         >
@@ -133,7 +133,7 @@
                 class="flex-1 px-2 py-1 rounded text-xs font-medium transition-colors {filter ===
                 opt.value
                     ? 'bg-zam-messageHover text-zam-textPrimary'
-                    : 'text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover'}"
+                    : 'text-zam-textMuted hover:text-zam-textPrimary hover:bg-hover'}"
                 >{opt.label}</button
             >
         {/each}
@@ -155,7 +155,7 @@
                             void openBridgedThread(thread.roomId);
                             onClose();
                         }}
-                        class="w-full text-start p-2 rounded-lg hover:bg-zam-messageHover transition-colors flex items-center gap-2"
+                        class="w-full text-start p-2 rounded-lg hover:bg-hover transition-colors flex items-center gap-2"
                         title={thread.joined
                             ? t("messageItem.openThread")
                             : t("bridgedThreads.joinThread")}
@@ -236,7 +236,7 @@
                             onOpenThread(item.rootId);
                             onClose();
                         }}
-                        class="w-full text-start p-2 rounded-lg hover:bg-zam-messageHover transition-colors"
+                        class="w-full text-start p-2 rounded-lg hover:bg-hover transition-colors"
                     >
                         <div class="flex items-center gap-2 mb-1">
                             <Avatar

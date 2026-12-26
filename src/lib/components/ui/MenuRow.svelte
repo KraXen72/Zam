@@ -21,8 +21,8 @@
     {role}
     {onclick}
     class="menu-row w-full flex items-center text-start transition-colors {interfaceState.isMobile
-        ? 'min-h-11 gap-3 text-zam-textPrimary active:bg-zam-messageHover'
-        : 'gap-2 text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover'}"
+        ? 'min-h-11 gap-3 text-zam-textPrimary hover:bg-hover'
+        : 'gap-2 text-zam-textMuted hover:text-zam-textPrimary hover:bg-hover'}"
 >
     <Icon
         size={interfaceState.isMobile ? 20 : 16}

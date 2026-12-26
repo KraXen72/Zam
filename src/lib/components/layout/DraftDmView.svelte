@@ -204,7 +204,7 @@
         {#if isMobile}
             <button
                 onclick={onMenuOpen}
-                class="p-1.5 -ms-1 rounded text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover transition-colors flex-shrink-0"
+                class="icon-button p-1.5 -ms-1 flex-shrink-0"
                 title={t("common.openRoomList")}
                 aria-label={t("common.openRoomList")}
             >
@@ -229,7 +229,7 @@
         <RoomlessTools />
         <button
             onclick={closeDraftDm}
-            class="p-1.5 rounded text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover transition-colors flex-shrink-0"
+            class="icon-button p-1.5 flex-shrink-0"
             title={t("draftDm.discard")}
             aria-label={t("draftDm.discard")}
         >

@@ -1,4 +1,5 @@
 <script lang="ts">
+    import SettingRow from "$lib/components/settings/SettingRow.svelte";
     import { t } from "$lib/i18n";
     import {
         getServerCapabilities,
@@ -122,6 +123,13 @@
     });
 </script>
 
+{#snippet featureRow(feature: FeatureRow)}
+    {@const status = badge(feature.support)}
+    <SettingRow title={feature.label}>
+        <span class="chip chip-column {status.cls}">{status.text}</span>
+    </SettingRow>
+{/snippet}
+
 <div class="space-y-6">
     {#if loading}
         <p class="text-sm text-zam-textMuted">
@@ -142,74 +150,51 @@
         </p>
 
         <section>
-            <p
-                class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide mb-3"
-            >
+            <p class="section-heading mb-3">
                 {t("serverSettings.accountMessaging")}
             </p>
             {#each features as feature}
-                {@const status = badge(feature.support)}
-                <div class="setting-row justify-between text-sm">
-                    <span class="text-zam-textSecondary">{feature.label}</span>
-                    <span class="text-xs {status.cls}">{status.text}</span>
-                </div>
+                {@render featureRow(feature)}
             {/each}
         </section>
 
         <section>
-            <p
-                class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide mb-3"
-            >
+            <p class="section-heading mb-3">
                 {t("serverSettings.voiceVideoCallingMatrixrtc")}
             </p>
             {#each callingFeatures as feature}
-                {@const status = badge(feature.support)}
-                <div class="setting-row justify-between text-sm">
-                    <span class="text-zam-textSecondary">{feature.label}</span>
-                    <span class="text-xs {status.cls}">{status.text}</span>
-                </div>
+                {@render featureRow(feature)}
             {/each}
         </section>
 
         <section>
-            <p
-                class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide mb-3"
-            >
+            <p class="section-heading mb-3">
                 {t("serverSettings.server")}
             </p>
-            <div class="setting-row justify-between text-sm">
-                <span class="text-zam-textMuted"
-                    >{t("serverSettings.latestSpecVersion")}</span
-                >
-                <span class="text-zam-textPrimary text-xs font-mono"
+            <SettingRow title={t("serverSettings.latestSpecVersion")}>
+                <span class="text-sm text-zam-textMuted select-text"
                     >{specVersions.at(-1) ?? "-"}</span
                 >
-            </div>
+            </SettingRow>
             {#if roomVersion}
-                <div class="setting-row justify-between text-sm">
-                    <span class="text-zam-textMuted"
-                        >{t("serverSettings.defaultRoomVersion")}</span
-                    >
-                    <span class="text-zam-textPrimary text-xs font-mono"
+                <SettingRow title={t("serverSettings.defaultRoomVersion")}>
+                    <span class="text-sm text-zam-textMuted select-text"
                         >{roomVersion}</span
                     >
-                </div>
+                </SettingRow>
             {/if}
         </section>
 
         {#if unstableLabels.length > 0}
             <section>
-                <p
-                    class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide mb-3"
-                >
+                <p class="section-heading mb-3">
                     {t("serverSettings.advertisedFeatures", {
                         length: unstableLabels.length,
                     })}
                 </p>
                 <div class="flex flex-wrap gap-1.5">
                     {#each unstableLabels as feature}
-                        <span
-                            class="px-2 py-0.5 rounded text-xs bg-zam-raised text-zam-textSecondary border border-zam-divider"
+                        <span class="chip text-zam-textSecondary"
                             >{feature}</span
                         >
                     {/each}

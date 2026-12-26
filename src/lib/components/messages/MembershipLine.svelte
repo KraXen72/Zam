@@ -78,7 +78,7 @@
                     openProfileCard(targetId, e.currentTarget);
                 }}
                 title={targetName}
-                class="min-w-0 truncate font-semibold text-zam-textPrimary hover:underline cursor-pointer"
+                class="min-w-0 truncate font-semibold text-zam-textPrimary hover:underline"
                 >{targetName}</button
             >
             <span>{text}</span>

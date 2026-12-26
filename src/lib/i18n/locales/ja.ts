@@ -97,6 +97,10 @@ const messages: Partial<Record<MessageKey, string>> = {
     "aboutSettings.version": "バージョン",
     "aboutSettings.currentVersionV": "現在のバージョン v{APP_VERSION}",
     "aboutSettings.checkForUpdates": "アップデートを確認",
+    "aboutSettings.autoUpdateHint":
+        "アップデートを自動でダウンロードしてインストールします。",
+    "aboutSettings.autoUpdateOneTapHint":
+        "アップデートを自動でダウンロードします。インストールにはタップが1回必要です。",
     "aboutSettings.updateAvailable": "アップデートがあります",
     "aboutSettings.reloading": "再読み込み中…",
     "aboutSettings.update": "アップデート",
@@ -885,6 +889,7 @@ const messages: Partial<Record<MessageKey, string>> = {
     "debugSettings.roomListWindow": "ルーム一覧のウィンドウ",
     "debugSettings.of": "全{total}件中{requested}件",
     "debugSettings.platform": "プラットフォーム",
+    "debugSettings.webOrDesktop": "Web/デスクトップ",
     "debugSettings.nativeCapacitor": "ネイティブ（Capacitor）",
     "debugSettings.pushEnabledInBuild": "ビルドでプッシュ有効",
     "debugSettings.yes": "はい",
@@ -1825,10 +1830,12 @@ const messages: Partial<Record<MessageKey, string>> = {
     "notificationSettings.retrySavingTheOtherDeviceQuiet":
         "他端末の静穏設定の保存を再試行",
     "notificationSettings.retrying": "再試行しています…",
-    "notificationSettings.rules": "ルール",
     "notificationSettings.notificationRules": "通知ルール",
     "notificationSettings.loudNotifyWithSoundSilentNotify":
         "大 = 音ありで通知 · 静か = 音なしで通知 · オフ = 通知しない",
+    "notificationSettings.ruleLevelLoud": "大",
+    "notificationSettings.ruleLevelSilent": "静か",
+    "notificationSettings.ruleLevelOff": "オフ",
     "notificationSettings.keywordHighlights": "キーワードのハイライト",
     "notificationSettings.getNotifiedWhenAMessageContains":
         "メッセージに特定の単語やフレーズが含まれるときに通知します。照合は大文字小文字を区別しません。",
@@ -2411,7 +2418,16 @@ const messages: Partial<Record<MessageKey, string>> = {
         "スペースメンバー - {parentSpaceNames} のメンバーなら誰でも参加できます",
     "roomSettings.spaceMembersAnyoneInTheParent":
         "スペースメンバー - 親スペースのメンバーなら誰でも参加できます",
+    "roomSettings.joinRuleInvite":
+        "招待のみ - メンバーは招待される必要があります",
+    "roomSettings.joinRuleKnock":
+        "参加リクエスト - ユーザーは参加をリクエストできます",
+    "roomSettings.joinRulePublic": "公開 - 誰でも参加できます",
     "roomSettings.messageHistory": "メッセージ履歴",
+    "roomSettings.historyWorldReadable": "誰でも（ゲストを含む）",
+    "roomSettings.historyShared": "参加すれば誰でも",
+    "roomSettings.historyInvited": "メンバー（招待された時点から）",
+    "roomSettings.historyJoined": "メンバー（参加した時点から）",
     "roomSettings.guestAccess": "ゲストアクセス",
     "roomSettings.allowGuestsToJoinWithoutAn":
         "アカウントなしでゲストの参加を許可する",
@@ -2716,6 +2732,23 @@ const messages: Partial<Record<MessageKey, string>> = {
     "securitySettings.loadingEncryptionStatus": "暗号化の状態を読み込み中…",
     "securitySettings.encryptionStatusUnknownOnThisSession":
         "このセッションの暗号化状態は不明です。",
+    "securitySettings.endToEndEncryption": "エンドツーエンド暗号化",
+    "securitySettings.crossSigning": "クロス署名",
+    "securitySettings.recoverySecureBackup": "リカバリー（安全なバックアップ）",
+    "securitySettings.keysInSecretStorage": "安全なストレージ内のキー",
+    "securitySettings.passphraseUnlock": "パスフレーズでロック解除",
+    "securitySettings.thisSession": "このセッション",
+    "securitySettings.backupKeyOnThisSession":
+        "このセッションのバックアップキー",
+    "securitySettings.statusUnknown": "不明",
+    "securitySettings.statusReady": "準備完了",
+    "securitySettings.statusSetUp": "設定済み",
+    "securitySettings.statusStored": "保存済み",
+    "securitySettings.statusNotStored": "未保存",
+    "securitySettings.statusAvailable": "利用可能",
+    "securitySettings.statusKeyOnly": "キーのみ",
+    "securitySettings.statusMatches": "一致",
+    "securitySettings.statusNotLoaded": "未読み込み",
     "securitySettings.recoveryKeyId": "リカバリーキーID:",
     "securitySettings.setUpRecovery": "リカバリーを設定",
     "securitySettings.approveOnAccountPageHint":
@@ -2848,6 +2881,7 @@ const messages: Partial<Record<MessageKey, string>> = {
     "sessionSettings.accountPassword": "アカウントのパスワード",
     "sessionSettings.signingOut": "サインアウト中…",
     "sessionSettings.encryption": "暗号化",
+    "sessionSettings.lastSeen": "最終アクセス: {time}",
     "sessionSettings.active": "有効",
     "sessionSettings.unavailable": "利用不可",
     "sessionSettings.thisDeviceSKey": "このデバイスのキー",
@@ -3260,6 +3294,7 @@ const messages: Partial<Record<MessageKey, string>> = {
     "videoTile.exitFullscreen": "全画面を終了",
     "videoTile.pictureInPicture": "ピクチャーインピクチャー",
     "videoTile.exitPictureInPicture": "ピクチャーインピクチャーを終了",
+    "voiceAudioSettings.device": "デバイス",
     "voiceAudioSettings.inputDevice": "入力デバイス",
     "videoTile.stopWatching": "視聴をやめる",
     "videoTile.watchStream": "配信を見る",
@@ -4941,7 +4976,6 @@ const messages: Partial<Record<MessageKey, string>> = {
     "messageActionsMenu.textCopied": "メッセージのテキストをコピーしました",
     "messageActionsMenu.couldnTCopyText":
         "メッセージのテキストをコピーできませんでした",
-    "messageActionsMenu.selectHint": "テキストを長押しして一部を選択",
     "roomSettings.readReceipts": "既読情報",
     "roomSettings.readReceiptsRoomHelp":
         "このルームで既読にしたメッセージを他のメンバーが見られるかどうかを選択します。",

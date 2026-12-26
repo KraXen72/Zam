@@ -154,7 +154,9 @@
     const loadStickerPicker = lazyOnce(
         () => import("$lib/components/ui/StickerPicker.svelte"),
     );
-    import PickerPanel from "$lib/components/messages/PickerPanel.svelte";
+    import PickerPanel, {
+        preloadPickers,
+    } from "$lib/components/messages/PickerPanel.svelte";
     import PickerDock, {
         markPickerSwitch,
     } from "$lib/components/messages/PickerDock.svelte";
@@ -1262,6 +1264,14 @@
             : "p-1.5 rounded",
     );
     let textareaFocusedBeforePicker = false;
+
+    // Load the pickers once the room has settled, so that the first tap on the
+    // emoji button does not wait for them.
+    $effect(() => {
+        if (!interfaceState.isTouchscreen) return;
+        const timer = setTimeout(preloadPickers, 3000);
+        return () => clearTimeout(timer);
+    });
 
     // Track keyboard height on mobile so pickers stay above it
     let keyboardOffset = $state(0);
@@ -3384,7 +3394,7 @@
             <button
                 type="button"
                 onclick={() => onCancelEdit?.()}
-                class="flex-shrink-0 p-0.5 rounded text-zam-textMuted hover:text-zam-textPrimary transition-colors"
+                class="icon-button flex-shrink-0 p-0.5 touch:p-2 touch:-m-1.5"
                 title={t("messageInput.cancelEditEsc")}
                 aria-label={t("messageInput.cancelEditEsc")}
             >
@@ -3434,7 +3444,7 @@
             </button>
             <button
                 onclick={onCancelReply}
-                class="flex-shrink-0 p-0.5 rounded text-zam-textMuted hover:text-zam-textPrimary transition-colors"
+                class="icon-button flex-shrink-0 p-0.5 touch:p-2 touch:-m-1.5"
                 title={t("messageInput.cancelReplyEsc")}
             >
                 <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
@@ -3505,7 +3515,7 @@
             {/if}
             <button
                 type="button"
-                class="font-semibold underline hover:no-underline hover:text-zam-text"
+                class="font-semibold underline hover:no-underline hover:text-zam-textPrimary"
                 aria-label={t("messageInput.cancelSendingAttachments")}
                 title={t("messageInput.cancelSendingAttachments")}
                 onclick={cancelAttachmentSend}
@@ -3613,7 +3623,7 @@
                     <!-- Remove button -->
                     <button
                         onclick={() => removeFromQueue(item.id)}
-                        class="absolute -top-0 -end-1.5 w-5 h-5 rounded-full bg-zam-backgroundSecondary border border-zam-divider text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover flex items-center justify-center transition-colors"
+                        class="absolute -top-0 -end-1.5 w-5 h-5 rounded-full bg-zam-backgroundSecondary border border-zam-divider text-zam-textMuted hover:text-zam-textPrimary hover:bg-hover flex items-center justify-center transition-colors"
                         title={t("common.remove")}
                     >
                         <svg
@@ -3837,7 +3847,7 @@
                     onclick={() => (scheduleAt = null)}
                     title={t("messageInput.cancelSchedule")}
                     aria-label={t("messageInput.cancelSchedule")}
-                    class="flex-shrink-0 p-0.5 rounded text-zam-textMuted hover:text-zam-textPrimary transition-colors"
+                    class="icon-button flex-shrink-0 p-0.5"
                 >
                     <svg
                         class="w-3.5 h-3.5"
@@ -3876,7 +3886,7 @@
                         }
                     }}
                     disabled={disabled || !!activeEdit}
-                    class="relative {composerButton} text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+                    class="icon-button relative {composerButton}"
                     class:z-50={showActionsMenu}
                     title={t("common.add")}
                 >
@@ -4031,7 +4041,7 @@
                 tabindex={disabled ? -1 : 0}
                 class="composer-editor flex-1 min-w-0 self-center bg-transparent text-zam-textPrimary outline-none focus-visible:outline-none composer-text leading-relaxed {interfaceState.isMobile
                     ? 'py-[9px] !min-h-[44px]'
-                    : 'py-[3px] !min-h-[32px]'} max-h-48 overflow-y-auto disabled:cursor-not-allowed"
+                    : 'py-[3px] !min-h-[32px]'} max-h-48 overflow-y-auto"
             ></div>
 
             {#if !interfaceState.isTouchscreen}
@@ -4040,7 +4050,7 @@
                     <button
                         onclick={() => openPicker("gif")}
                         disabled={disabled || !!activeEdit}
-                        class="{composerButton} text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+                        class="icon-button {composerButton}"
                         title={t("messageInput.favouriteGifs")}
                     >
                         <ImagePlay size={20} />
@@ -4063,7 +4073,7 @@
                 <div class="flex-shrink-0">
                     <button
                         onclick={() => openPicker("sticker")}
-                        class="{composerButton} text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+                        class="icon-button {composerButton}"
                         title={t("common.stickers")}
                         disabled={disabled || !!activeEdit}
                     >
@@ -4089,7 +4099,7 @@
             <div class="flex-shrink-0">
                 <button
                     onclick={() => openPicker("emoji")}
-                    class="{composerButton} text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+                    class="icon-button {composerButton}"
                     title={t("common.emoji")}
                     {disabled}
                 >
@@ -4148,7 +4158,7 @@
                             }
                         }}
                         disabled={disabled || !!activeEdit}
-                        class="{composerButton} text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+                        class="{composerButton} text-zam-textMuted hover:text-zam-textPrimary hover:bg-hover transition-colors disabled:opacity-40"
                         title={btn.label}
                         aria-label={btn.label}
                     >
@@ -4175,9 +4185,9 @@
                     : (!text.trim() && fileQueue.length === 0) ||
                       isSending ||
                       disabled}
-                class="flex-shrink-0 {composerButton} transition-colors disabled:opacity-40 disabled:cursor-not-allowed {canSend
-                    ? 'text-zam-accent hover:text-zam-accentHover hover:bg-zam-messageHover'
-                    : 'text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover'}"
+                class="flex-shrink-0 {composerButton} transition-colors disabled:opacity-40 {canSend
+                    ? 'text-zam-accent hover:text-zam-accentHover hover:bg-hover'
+                    : 'text-zam-textMuted hover:text-zam-textPrimary hover:bg-hover'}"
                 title={scheduleAt !== null
                     ? t("messageInput.scheduleSend")
                     : t("messageInput.sendMessage")}

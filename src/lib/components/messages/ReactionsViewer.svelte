@@ -153,7 +153,7 @@
                     ? 'w-full'
                     : ''} {isSel
                     ? 'bg-zam-messageHover text-zam-textPrimary'
-                    : 'text-zam-textSecondary hover:bg-zam-messageHover'}"
+                    : 'text-zam-textSecondary hover:bg-hover'}"
             >
                 {@render keyView(group.key, "tab")}
                 <span class="font-semibold tabular-nums">{group.count}</span>
@@ -212,7 +212,7 @@
                             aria-label={t("reactionsViewer.removeYours")}
                             title={t("reactionsViewer.removeYours")}
                             onclick={() => remove(id)}
-                            class="flex-shrink-0 w-8 h-8 md:w-6 md:h-6 inline-flex items-center justify-center rounded-md bg-zam-backgroundTertiary text-zam-textMuted hover:bg-zam-danger hover:text-white disabled:opacity-50"
+                            class="flex-shrink-0 w-8 h-8 md:w-6 md:h-6 inline-flex items-center justify-center rounded-md bg-zam-backgroundTertiary text-zam-textMuted hover:bg-hover disabled:opacity-50"
                         >
                             <X size={14} />
                         </button>

@@ -391,7 +391,7 @@
                                  link would send the user the long way round. -->
                             <button
                                 onclick={() => attempt++}
-                                class="px-3 py-1.5 rounded bg-zam-backgroundTertiary hover:bg-zam-messageHover text-zam-textPrimary text-xs transition-colors"
+                                class="px-3 py-1.5 rounded bg-zam-backgroundTertiary hover:bg-hover text-zam-textPrimary text-xs transition-colors"
                             >
                                 {t("verificationModal.scanAgain")}
                             </button>
@@ -424,7 +424,7 @@
                             <button
                                 onclick={openShowQr}
                                 disabled={busy || startPending}
-                                class="flex items-center gap-3 px-3 py-2 rounded bg-zam-backgroundTertiary hover:bg-zam-messageHover text-zam-textPrimary text-sm text-start transition-colors disabled:opacity-50"
+                                class="flex items-center gap-3 px-3 py-2 rounded bg-zam-backgroundTertiary hover:bg-hover text-zam-textPrimary text-sm text-start transition-colors disabled:opacity-50"
                             >
                                 <QrCode
                                     size={18}
@@ -437,7 +437,7 @@
                             <button
                                 onclick={openScanQr}
                                 disabled={busy || startPending}
-                                class="flex items-center gap-3 px-3 py-2 rounded bg-zam-backgroundTertiary hover:bg-zam-messageHover text-zam-textPrimary text-sm text-start transition-colors disabled:opacity-50"
+                                class="flex items-center gap-3 px-3 py-2 rounded bg-zam-backgroundTertiary hover:bg-hover text-zam-textPrimary text-sm text-start transition-colors disabled:opacity-50"
                             >
                                 <Camera
                                     size={18}

@@ -125,7 +125,7 @@
             type="button"
             onclick={onBack}
             aria-label={t("pluginSettingsForm.backToPlugins")}
-            class="-ms-2 p-1.5 rounded text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover transition-colors flex-shrink-0"
+            class="icon-button -ms-2 p-1.5 flex-shrink-0"
         >
             <ArrowLeft class="mirror:-scale-x-100" size={20} />
         </button>
@@ -239,11 +239,9 @@
                                 {field.description}
                             </p>
                         {/if}
-                        <div class="space-y-2">
+                        <div>
                             {#each rowsOf(field.key) as row, i (i)}
-                                <div
-                                    class="flex items-start gap-2 p-2 rounded bg-zam-raised"
-                                >
+                                <div class="setting-row items-start gap-2 py-2">
                                     <div class="flex-1 min-w-0 space-y-2">
                                         {#each field.fields as sub (sub.key)}
                                             {#if sub.type === "toggle"}
@@ -365,7 +363,7 @@
                                             aria-label={t(
                                                 "pluginSettingsForm.moveUp",
                                             )}
-                                            class="p-1 rounded text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover transition-colors disabled:opacity-40 disabled:hover:bg-transparent"
+                                            class="icon-button p-1"
                                         >
                                             <ChevronUp size={14} />
                                         </button>
@@ -378,7 +376,7 @@
                                             aria-label={t(
                                                 "pluginSettingsForm.moveDown",
                                             )}
-                                            class="p-1 rounded text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover transition-colors disabled:opacity-40 disabled:hover:bg-transparent"
+                                            class="icon-button p-1"
                                         >
                                             <ChevronDown size={14} />
                                         </button>
@@ -388,7 +386,7 @@
                                             aria-label={t(
                                                 "pluginSettingsForm.removeRow",
                                             )}
-                                            class="p-1 rounded text-zam-textMuted hover:text-zam-danger hover:bg-zam-messageHover transition-colors"
+                                            class="icon-button p-1"
                                         >
                                             <Trash2 size={14} />
                                         </button>

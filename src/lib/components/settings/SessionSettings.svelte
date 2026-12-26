@@ -249,7 +249,9 @@
 {#snippet deviceRow(device: DeviceInfo, isCurrent: boolean)}
     {@const details = [
         describeUserAgent(device.lastSeenUserAgent),
-        `Last seen ${formatLastSeen(device.lastSeenTs, fetchedAt)}`,
+        t("sessionSettings.lastSeen", {
+            time: formatLastSeen(device.lastSeenTs, fetchedAt),
+        }),
         device.lastSeenIp,
     ]
         .filter(Boolean)
@@ -261,7 +263,7 @@
                   ownDevice: true,
               })
         : null}
-    <div class="rounded bg-zam-raised px-4 py-3 space-y-3">
+    <div class="setting-row setting-row-tall space-y-3">
         <div class="flex items-start justify-between gap-3">
             <div class="min-w-0 flex-1">
                 {#if renamingId === device.deviceId}
@@ -294,28 +296,25 @@
                         class="text-sm font-medium text-zam-textPrimary truncate"
                     >
                         {device.displayName || device.deviceId}
-                        {#if isCurrent}<span
-                                class="ms-1.5 px-1.5 py-0.5 rounded text-[10px] font-semibold uppercase bg-zam-accent/20 text-zam-accent"
+                        {#if isCurrent}<span class="ms-1.5 chip text-zam-accent"
                                 >{t("sessionSettings.current")}</span
                             >{/if}
                         {#if isCurrent && cryptoActive}
                             <span
-                                class="ms-1.5 px-1.5 py-0.5 rounded text-[10px] font-semibold uppercase {badge?.tone ===
-                                'verified'
-                                    ? 'bg-zam-online/20 text-zam-online'
+                                class="ms-1.5 chip {badge?.tone === 'verified'
+                                    ? 'text-zam-online'
                                     : badge?.tone === 'warning'
-                                      ? 'bg-zam-warning/20 text-zam-warning'
-                                      : 'bg-zam-messageHover text-zam-textMuted'}"
+                                      ? 'text-zam-warning'
+                                      : 'text-zam-textMuted'}"
                                 >{badge?.label ?? t("common.checking")}</span
                             >
                         {:else if !isCurrent && badge}
                             <span
-                                class="ms-1.5 px-1.5 py-0.5 rounded text-[10px] font-semibold uppercase {badge.tone ===
-                                'verified'
-                                    ? 'bg-zam-online/20 text-zam-online'
+                                class="ms-1.5 chip {badge.tone === 'verified'
+                                    ? 'text-zam-online'
                                     : badge.tone === 'warning'
-                                      ? 'bg-zam-warning/20 text-zam-warning'
-                                      : 'bg-zam-messageHover text-zam-textMuted'}"
+                                      ? 'text-zam-warning'
+                                      : 'text-zam-textMuted'}"
                                 >{badge.label}</span
                             >
                         {/if}
@@ -414,16 +413,15 @@
 {/snippet}
 
 <div class="space-y-6">
-    <section class="rounded bg-zam-raised px-4 py-3 space-y-1.5">
+    <section class="space-y-1.5">
         <div class="flex items-center gap-2">
-            <span
-                class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide"
+            <span class="section-heading"
                 >{t("sessionSettings.encryption")}</span
             >
             <span
-                class="px-1.5 py-0.5 rounded text-[10px] font-semibold uppercase {cryptoActive
-                    ? 'bg-zam-accent/20 text-zam-accent'
-                    : 'bg-zam-messageHover text-zam-textMuted'}"
+                class="chip {cryptoActive
+                    ? 'text-zam-online'
+                    : 'text-zam-textMuted'}"
                 >{cryptoActive
                     ? t("sessionSettings.active")
                     : t("sessionSettings.unavailable")}</span
@@ -506,9 +504,7 @@
         </p>
     {/if}
     <section>
-        <p
-            class="text-xs font-semibold text-zam-textMuted uppercase tracking-wide mb-3"
-        >
+        <p class="section-heading mb-3">
             {t("sessionSettings.otherSessions", {
                 value: loaded ? `(${others.length})` : "",
             })}
@@ -518,7 +514,7 @@
                 {t("sessionSettings.noOtherSessionsYouReOnly")}
             </p>
         {:else}
-            <div class="space-y-2">
+            <div>
                 {#each others as device (device.deviceId)}
                     {@render deviceRow(device, false)}
                 {/each}

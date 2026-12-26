@@ -1,5 +1,5 @@
 <script lang="ts">
-    import { Circle, CircleAlert, CircleCheck } from "lucide-svelte";
+    import { CircleAlert } from "lucide-svelte";
     import ToggleSwitch from "$lib/components/ui/ToggleSwitch.svelte";
     import { t } from "$lib/i18n";
     import KeyRestoreProgress from "$lib/components/settings/KeyRestoreProgress.svelte";
@@ -664,7 +664,7 @@
                     spellcheck="false"
                     onkeydown={(e) =>
                         e.key === "Enter" && unlockReady && runUnlock()}
-                    class="field bg-zam-backgroundSecondary w-full font-mono"
+                    class="field w-full font-mono"
                 />
             {:else}
                 <input
@@ -675,7 +675,7 @@
                     autocomplete="current-password"
                     onkeydown={(e) =>
                         e.key === "Enter" && unlockReady && runUnlock()}
-                    class="field bg-zam-backgroundSecondary w-full"
+                    class="field w-full"
                 />
             {/if}
             <div class="flex gap-2">
@@ -695,9 +695,7 @@
             <p class="text-sm text-zam-textPrimary">
                 {t("keyBackup.preparing")}
             </p>
-            <div
-                class="h-1.5 w-full rounded bg-zam-backgroundDark overflow-hidden"
-            >
+            <div class="h-1.5 w-full rounded bg-zam-raised overflow-hidden">
                 <div
                     class="h-full bg-zam-accent transition-all"
                     style="width: 15%"
@@ -708,17 +706,23 @@
 {/snippet}
 
 {#snippet statusLine(label: string, state: StatusTone, text: string)}
-    <div class="flex items-center gap-2 h-[30px] text-sm">
-        {#if state === "attention"}
-            <CircleAlert size={16} class="flex-shrink-0 text-zam-warning" />
-        {:else if state === "active"}
-            <CircleCheck size={16} class="flex-shrink-0 text-zam-online" />
-        {:else}
-            <Circle size={16} class="flex-shrink-0 text-zam-textMuted" />
-        {/if}
+    <div class="flex items-center gap-2 text-sm">
         <span class="flex-1 min-w-0 truncate text-zam-textPrimary">{label}</span
         >
-        <span class="flex-shrink-0 text-xs text-zam-textMuted">{text}</span>
+        <span
+            class="chip chip-column {state === 'attention'
+                ? 'text-zam-warning'
+                : state === 'active'
+                  ? 'text-zam-online'
+                  : 'text-zam-textMuted'}"
+        >
+            {#if state === "attention"}
+                <CircleAlert size={12} />
+            {:else if state === "active"}
+                <Check size={12} strokeWidth={3} />
+            {/if}
+            {text}
+        </span>
     </div>
 {/snippet}
 
@@ -744,52 +748,54 @@
     <!-- Status rows. Rendered only from a reading that actually landed: a
          failed read shows the notice below instead, because the all-false
          placeholder underneath it is indistinguishable from a fresh account. -->
-    <section class="rounded bg-zam-raised px-4 py-2">
+    <section>
         {#if status && showRows}
             {#if panel.stale}
                 {@render staleMarker()}
             {/if}
-            {@render statusLine(
-                t("securitySettings.verification"),
-                verificationTone,
-                verificationStatusState.view?.label ?? t("common.checking"),
-            )}
-            {@render statusRow(
-                "End-to-end encryption",
-                statusRead === "ok",
-                "Active",
-                "Unknown",
-            )}
-            {@render statusRow(
-                "Cross-signing",
-                status.crossSigningReady,
-                "Ready",
-                "Not set up",
-            )}
-            {@render statusRow(
-                "Recovery (secure backup)",
-                status.secretStorageReady,
-                "Set up",
-                "Not set up",
-            )}
-            {@render statusRow(
-                "Keys in secure storage",
-                status.privateKeysInSecretStorage,
-                "Stored",
-                "Not stored",
-            )}
-            {@render statusRow(
-                "Unlock with passphrase",
-                status.passphraseRecovery,
-                "Available",
-                "Key only",
-            )}
-            {@render statusRow(
-                "This session",
-                status.thisDeviceVerified,
-                "Verified",
-                "Unverified",
-            )}
+            <div class="row-group [&>*]:min-h-11 [&>*]:px-3 md:[&>*]:px-3.5">
+                {@render statusLine(
+                    t("securitySettings.verification"),
+                    verificationTone,
+                    verificationStatusState.view?.label ?? t("common.checking"),
+                )}
+                {@render statusRow(
+                    t("securitySettings.endToEndEncryption"),
+                    statusRead === "ok",
+                    t("sessionSettings.active"),
+                    t("securitySettings.statusUnknown"),
+                )}
+                {@render statusRow(
+                    t("securitySettings.crossSigning"),
+                    status.crossSigningReady,
+                    t("securitySettings.statusReady"),
+                    t("verificationStatus.notSetUp"),
+                )}
+                {@render statusRow(
+                    t("securitySettings.recoverySecureBackup"),
+                    status.secretStorageReady,
+                    t("securitySettings.statusSetUp"),
+                    t("verificationStatus.notSetUp"),
+                )}
+                {@render statusRow(
+                    t("securitySettings.keysInSecretStorage"),
+                    status.privateKeysInSecretStorage,
+                    t("securitySettings.statusStored"),
+                    t("securitySettings.statusNotStored"),
+                )}
+                {@render statusRow(
+                    t("securitySettings.passphraseUnlock"),
+                    status.passphraseRecovery,
+                    t("securitySettings.statusAvailable"),
+                    t("securitySettings.statusKeyOnly"),
+                )}
+                {@render statusRow(
+                    t("securitySettings.thisSession"),
+                    status.thisDeviceVerified,
+                    t("verificationStatus.verified"),
+                    t("verificationStatus.unverified"),
+                )}
+            </div>
         {:else if panel.state === "loading"}
             <p class="text-xs text-zam-textMuted py-1.5">
                 {t("securitySettings.loadingEncryptionStatus")}
@@ -802,7 +808,7 @@
             </p>
         {/if}
         {#if status && showRows}
-            <p class="text-[11px] text-zam-textMuted pt-1 pb-1.5">
+            <p class="mt-2 text-xs text-zam-textMuted">
                 {t("securitySettings.recoveryKeyId")}
                 <span class="font-mono"
                     >{secretStorageKeyLabel(status.defaultKeyId)}</span
@@ -818,7 +824,7 @@
     <!-- MSC3814 dehydrated device. Turning it on needs the recovery key (the
          dehydration key lives in secret storage), so it reuses the unlock form. -->
     {#if showOffline || (unlockPurpose === "offline" && unlockStep !== "idle")}
-        <section class="rounded bg-zam-raised px-4 py-3 space-y-2">
+        <section class="space-y-2">
             {@render statusRow(
                 t("securitySettings.offlineMessages"),
                 offline === "on",
@@ -871,7 +877,7 @@
          the Set-up wizard — non-destructive, but its Cancel walks away from an
          account with nothing to recover with, and the explanation is gone. -->
     {#if (canSetUp || step === "show") && !resetView.blocking}
-        <section class="rounded bg-zam-raised px-4 py-4 space-y-3">
+        <section class="space-y-3">
             {#if step === "idle" || step === "password" || step === "working"}
                 <div class="space-y-1">
                     <p class="text-sm font-medium text-zam-textPrimary">
@@ -909,7 +915,7 @@
                             disabled={step === "working"}
                             onkeydown={(e) =>
                                 e.key === "Enter" && password && runSetup()}
-                            class="field bg-zam-backgroundSecondary w-full"
+                            class="field w-full"
                         />
                     {/if}
                     <div
@@ -934,7 +940,7 @@
                             )}
                             autocomplete="new-password"
                             disabled={step === "working"}
-                            class="field bg-zam-backgroundSecondary w-full"
+                            class="field w-full"
                         />
                         {#if passphraseError}
                             <p class="text-xs text-zam-danger">
@@ -977,7 +983,7 @@
                         )}
                     </p>
                     <div
-                        class="font-mono text-sm text-zam-textPrimary bg-zam-backgroundDark rounded px-3 py-2 break-all select-all streamer-hide"
+                        class="font-mono text-sm text-zam-textPrimary bg-zam-raised rounded px-3 py-2 break-all select-all streamer-hide"
                     >
                         {formatRecoveryKey(recoveryKey)}
                     </div>
@@ -996,7 +1002,7 @@
                         </p>
                     {/if}
                     <label
-                        class="flex items-start gap-2 text-xs text-zam-textMuted cursor-pointer"
+                        class="flex items-start gap-2 text-xs text-zam-textMuted"
                     >
                         <input
                             type="checkbox"
@@ -1023,7 +1029,7 @@
             {/if}
         </section>
     {:else if step === "done" || recoveryDone || resetView.blocking}
-        <section class="rounded bg-zam-raised px-4 py-4 space-y-3">
+        <section class="space-y-3">
             <!-- The repair branch below lives in this same section, so this
                  header cannot be unconditional: "Recovery is set up" directly
                  above "the new recovery wasn't created" (and a status row
@@ -1079,7 +1085,7 @@
                             disabled={publishBusy}
                             onkeydown={(e) =>
                                 e.key === "Enter" && password && runPublish()}
-                            class="field bg-zam-backgroundSecondary w-full"
+                            class="field w-full"
                         />
                     {/if}
                     <button
@@ -1148,7 +1154,7 @@
                             disabled={resetView.busy}
                             onkeydown={(e) =>
                                 e.key === "Enter" && password && runRepair()}
-                            class="field bg-zam-backgroundSecondary w-full"
+                            class="field w-full"
                         />
                     {/if}
                     <div
@@ -1173,7 +1179,7 @@
                             )}
                             autocomplete="new-password"
                             disabled={resetView.busy}
-                            class="field bg-zam-backgroundSecondary w-full"
+                            class="field w-full"
                         />
                         {#if passphraseError}
                             <p class="text-xs text-zam-danger">
@@ -1218,7 +1224,7 @@
                             disabled={resetView.busy}
                             onkeydown={(e) =>
                                 e.key === "Enter" && password && runReset()}
-                            class="field bg-zam-backgroundSecondary w-full"
+                            class="field w-full"
                         />
                     {/if}
                     <div
@@ -1243,7 +1249,7 @@
                             )}
                             autocomplete="new-password"
                             disabled={resetView.busy}
-                            class="field bg-zam-backgroundSecondary w-full"
+                            class="field w-full"
                         />
                         {#if passphraseError}
                             <p class="text-xs text-zam-danger">
@@ -1292,7 +1298,7 @@
          means "we don't know" — and that line is what talks users into resetting
          recovery they still have (audit CRYPTO-02). The notice above covers it. -->
     {#if panel.authoritative && backup}
-        <section class="rounded bg-zam-raised px-4 py-4 space-y-3">
+        <section class="space-y-3">
             {#if badge}
                 {@render statusLine(
                     t("securitySettings.messageHistoryBackup"),
@@ -1325,10 +1331,10 @@
                  truthful for every off-state the single boolean can represent. -->
             {#if backup.exists}
                 {@render statusRow(
-                    "Backup key on this session",
+                    t("securitySettings.backupKeyOnThisSession"),
                     backup.matchesDecryptionKey,
-                    "Matches",
-                    "Not loaded",
+                    t("securitySettings.statusMatches"),
+                    t("securitySettings.statusNotLoaded"),
                 )}
             {/if}
 

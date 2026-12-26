@@ -82,7 +82,7 @@
     >
         <button
             onclick={onClose}
-            class="p-2 rounded text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover transition-colors"
+            class="icon-button p-2"
             title={t("liveLocationMapView.back")}
         >
             <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
@@ -96,7 +96,7 @@
         </span>
         <button
             onclick={() => mapEl?.recenter()}
-            class="ms-auto p-2 rounded text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover transition-colors"
+            class="icon-button ms-auto p-2"
             title={t("liveLocationMapView.recenter")}
         >
             <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
@@ -164,7 +164,7 @@
                     type="button"
                     disabled={ownStop?.phase === "stopping"}
                     onclick={() => stopShare(room.roomId)}
-                    class="ms-auto rounded bg-zam-danger px-3 py-1 text-xs font-semibold text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
+                    class="ms-auto rounded bg-zam-danger px-3 py-1 text-xs font-semibold text-white hover:bg-zam-dangerHover disabled:opacity-60"
                 >
                     {ownStop
                         ? stopButtonLabel(ownStop)

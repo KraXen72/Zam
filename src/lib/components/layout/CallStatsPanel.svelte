@@ -805,13 +805,13 @@
             <button
                 onclick={() => void copyJson()}
                 disabled={!connections?.length}
-                class="ms-auto px-2.5 py-1 rounded text-sm bg-zam-backgroundSecondary text-zam-textPrimary hover:bg-zam-messageHover disabled:opacity-50"
+                class="ms-auto px-2.5 py-1 rounded text-sm bg-zam-backgroundSecondary text-zam-textPrimary hover:bg-hover disabled:opacity-50"
             >
                 {t("callStats.copyJson")}
             </button>
             <button
                 onclick={onClose}
-                class="p-1.5 rounded text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover"
+                class="icon-button p-1.5"
                 title={t("common.closeDialog")}
                 aria-label={t("common.closeDialog")}
             >

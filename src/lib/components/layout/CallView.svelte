@@ -550,7 +550,7 @@
         {#if isMobile}
             <button
                 onclick={onMenuOpen}
-                class="p-1.5 -ms-1 rounded text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover transition-colors flex-shrink-0"
+                class="icon-button p-1.5 -ms-1 flex-shrink-0"
                 title={t("common.openRoomList")}
                 aria-label={t("common.openRoomList")}
             >
@@ -575,7 +575,7 @@
         {#if popout}
             <button
                 onclick={popout.onReturn}
-                class="p-1.5 rounded transition-colors text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover"
+                class="icon-button p-1.5"
                 title={t("callPopout.returnToMain")}
                 aria-label={t("callPopout.returnToMain")}
             >
@@ -585,7 +585,7 @@
             {#if !isMobile && inThisCall && callPopoutSupported()}
                 <button
                     onclick={() => void openCallPopout(room.roomId)}
-                    class="p-1.5 rounded transition-colors text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover"
+                    class="icon-button p-1.5"
                     title={t("callPopout.popOut")}
                     aria-label={t("callPopout.popOut")}
                 >
@@ -595,7 +595,7 @@
             {#if showHeaderWidgets}
                 <button
                     onclick={openWidgetsInChat}
-                    class="p-1.5 rounded transition-colors text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover"
+                    class="icon-button p-1.5"
                     title={t("messageArea.widgets")}
                     aria-label={t("messageArea.widgets")}
                 >
@@ -606,7 +606,7 @@
                  banner; this only closes the call screen. -->
             <button
                 onclick={showChatView}
-                class="p-1.5 rounded transition-colors text-zam-textMuted hover:text-zam-textPrimary hover:bg-zam-messageHover"
+                class="icon-button p-1.5"
                 title={t("callView.closeCallView")}
                 aria-label={t("callView.closeCallView")}
             >
@@ -698,7 +698,7 @@
                         animate:flip={tileFlip()}
                         in:scale={tileIn()}
                         out:scale={tileOut()}
-                        class="relative h-20 aspect-video flex-shrink-0 rounded-md overflow-hidden bg-black cursor-pointer border-2 {tile.key ===
+                        class="relative h-20 aspect-video flex-shrink-0 rounded-md overflow-hidden bg-black border-2 {tile.key ===
                         voiceCallState.focusedTileKey
                             ? 'border-zam-accent'
                             : 'border-transparent'}"
@@ -776,7 +776,7 @@
                         animate:flip={tileFlip()}
                         in:scale={tileIn()}
                         out:scale={tileOut()}
-                        class="relative h-20 aspect-video flex-shrink-0 rounded-md overflow-hidden bg-zam-backgroundSecondary flex items-center justify-center cursor-pointer border-2 {speaking.has(
+                        class="relative h-20 aspect-video flex-shrink-0 rounded-md overflow-hidden bg-zam-backgroundSecondary flex items-center justify-center border-2 {speaking.has(
                             p.userId,
                         ) ||
                         (cam && cam.key === voiceCallState.focusedTileKey)
@@ -1185,7 +1185,7 @@
             >
                 <button
                     onclick={toggleCallMute}
-                    class="p-3 rounded-full hover:bg-zam-messageHover {voiceCallState.micMuted
+                    class="p-3 rounded-full hover:bg-hover {voiceCallState.micMuted
                         ? 'text-zam-danger'
                         : 'text-zam-textPrimary'}"
                     title={voiceCallState.micMuted
@@ -1201,7 +1201,7 @@
                 </button>
                 <button
                     onclick={toggleCallDeafen}
-                    class="p-3 rounded-full hover:bg-zam-messageHover {voiceCallState.deafened
+                    class="p-3 rounded-full hover:bg-hover {voiceCallState.deafened
                         ? 'text-zam-danger'
                         : 'text-zam-textPrimary'}"
                     title={voiceCallState.deafened
@@ -1220,7 +1220,7 @@
                          headset), through the system call stack. -->
                     <button
                         onclick={toggleSpeaker}
-                        class="p-3 rounded-full hover:bg-zam-messageHover {voiceCallState.audioRoute ===
+                        class="p-3 rounded-full hover:bg-hover {voiceCallState.audioRoute ===
                         'speaker'
                             ? 'text-zam-accent'
                             : 'text-zam-textPrimary'}"
@@ -1244,7 +1244,7 @@
                 {#if !settingsState.cameraDisabled}
                     <button
                         onclick={() => void toggleCamera()}
-                        class="p-3 rounded-full hover:bg-zam-messageHover {voiceCallState.cameraOn
+                        class="p-3 rounded-full hover:bg-hover {voiceCallState.cameraOn
                             ? 'text-zam-accent'
                             : 'text-zam-textPrimary'}"
                         title={voiceCallState.cameraOn
@@ -1262,7 +1262,7 @@
                 {#if screenShareSupported}
                     <button
                         onclick={onShareBtnClick}
-                        class="p-3 rounded-full hover:bg-zam-messageHover {voiceCallState.screenSharing
+                        class="p-3 rounded-full hover:bg-hover {voiceCallState.screenSharing
                             ? 'text-zam-accent'
                             : 'text-zam-textPrimary'}"
                         title={voiceCallState.screenSharing
@@ -1284,7 +1284,7 @@
                 {#if fileShareSupported}
                     <button
                         onclick={() => toggleFileShare()}
-                        class="p-3 rounded-full hover:bg-zam-messageHover {fileShareState.active
+                        class="p-3 rounded-full hover:bg-hover {fileShareState.active
                             ? 'text-zam-accent'
                             : 'text-zam-textPrimary'}"
                         title={fileShareState.active
@@ -1300,7 +1300,7 @@
                 {#if voiceCallState.screenSharing && voiceCallState.ownShareAudio}
                     <button
                         onclick={() => toggleShareAudioMute()}
-                        class="p-3 rounded-full hover:bg-zam-messageHover {voiceCallState.shareAudioMuted
+                        class="p-3 rounded-full hover:bg-hover {voiceCallState.shareAudioMuted
                             ? 'text-zam-textMuted'
                             : 'text-zam-textPrimary'}"
                         title={voiceCallState.shareAudioMuted
@@ -1317,20 +1317,20 @@
                 {/if}
                 <SoundboardButton
                     {room}
-                    buttonClass="p-3 rounded-full hover:bg-zam-messageHover"
+                    buttonClass="p-3 rounded-full hover:bg-hover"
                     idleClass="text-zam-textPrimary"
                 />
                 {#if !popout}
                     <CallWidgetsButton
                         {room}
-                        buttonClass="p-3 rounded-full hover:bg-zam-messageHover"
+                        buttonClass="p-3 rounded-full hover:bg-hover"
                         idleClass="text-zam-textPrimary"
                     />
                 {/if}
                 {#each callControlItems(room.roomId) as c (c.key)}
                     <button
                         onclick={(e) => c.click(e.currentTarget)}
-                        class="p-3 rounded-full hover:bg-zam-messageHover {c.active
+                        class="p-3 rounded-full hover:bg-hover {c.active
                             ? 'text-zam-accent'
                             : 'text-zam-textPrimary'}"
                         title={c.label}

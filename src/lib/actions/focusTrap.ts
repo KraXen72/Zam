@@ -67,6 +67,8 @@ export function focusTrap(node: HTMLElement, params: FocusTrapParams = {}) {
     const win = doc.defaultView ?? window;
     const previouslyFocused = doc.activeElement as HTMLElement | null;
 
+    // Focus must not scroll: a page that slides in is still off screen here, and
+    // the browser would scroll its container sideways to reveal it.
     function focusFirst() {
         const items = focusableWithin(node);
         // A dialog can nominate the control the user actually came for (its
@@ -77,10 +79,10 @@ export function focusTrap(node: HTMLElement, params: FocusTrapParams = {}) {
         const nominated = items.find((el) => el.hasAttribute("data-autofocus"));
         const first = nominated ?? items[0];
         if (first) {
-            first.focus();
+            first.focus({ preventScroll: true });
         } else {
             node.setAttribute("tabindex", "-1");
-            node.focus();
+            node.focus({ preventScroll: true });
         }
     }
 
@@ -131,7 +133,8 @@ export function focusTrap(node: HTMLElement, params: FocusTrapParams = {}) {
             const movedOn =
                 focused && focused !== doc.body && !node.contains(focused);
             if (movedOn) return;
-            if (previouslyFocused?.isConnected) previouslyFocused.focus();
+            if (previouslyFocused?.isConnected)
+                previouslyFocused.focus({ preventScroll: true });
         },
     };
 }
