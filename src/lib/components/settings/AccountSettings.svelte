@@ -103,6 +103,9 @@
     let newPassword = $state("");
     let confirmPassword = $state("");
     let logoutOthers = $state(true);
+    // Closed at first: password managers offer to fill a password field as soon
+    // as it is on the page, and on Android that covers part of it.
+    let passwordOpen = $state(false);
     let passwordBusy = $state(false);
     let passwordError = $state("");
     let passwordChanged = $state(false);
@@ -342,9 +345,7 @@
                 newPassword,
                 logoutOthers,
             );
-            currentPassword = "";
-            newPassword = "";
-            confirmPassword = "";
+            closePasswordForm();
             passwordChanged = true;
         } catch (error) {
             passwordError =
@@ -353,6 +354,19 @@
         } finally {
             passwordBusy = false;
         }
+    }
+
+    function openPasswordForm() {
+        passwordOpen = true;
+        passwordChanged = false;
+    }
+
+    function closePasswordForm() {
+        passwordOpen = false;
+        currentPassword = "";
+        newPassword = "";
+        confirmPassword = "";
+        passwordError = "";
     }
 
     function cancelDeactivation() {
@@ -382,7 +396,7 @@
 </script>
 
 <div class="space-y-6">
-    <section>
+    <section data-setting-anchor="account-profile">
         <p class="section-heading mb-3">
             {t("accountSettings.profile")}
         </p>
@@ -563,6 +577,15 @@
                     >{t("accountSettings.manageAccount")}</a
                 >
             {/if}
+        {:else if canChangePassword && !passwordOpen}
+            <button onclick={openPasswordForm} class="button button-secondary"
+                >{t("accountSettings.changePassword")}</button
+            >
+            {#if passwordChanged}
+                <p class="mt-2 text-xs text-zam-textPositive" role="status">
+                    {t("accountSettings.passwordChanged")}
+                </p>
+            {/if}
         {:else if canChangePassword}
             <div class="space-y-3 max-w-sm">
                 <input
@@ -598,20 +621,24 @@
                         label={t("accountSettings.signOutAllOtherSessions")}
                     />
                 </SettingRow>
-                <button
-                    onclick={changePassword}
-                    disabled={passwordBusy || passwordProblem !== null}
-                    class="button button-primary"
-                    >{passwordBusy
-                        ? t("accountSettings.changing")
-                        : t("accountSettings.changePassword")}</button
-                >
+                <div class="flex gap-2">
+                    <button
+                        onclick={changePassword}
+                        disabled={passwordBusy || passwordProblem !== null}
+                        class="button button-primary"
+                        >{passwordBusy
+                            ? t("accountSettings.changing")
+                            : t("accountSettings.changePassword")}</button
+                    >
+                    <button
+                        onclick={closePasswordForm}
+                        disabled={passwordBusy}
+                        class="button button-secondary"
+                        >{t("common.cancel")}</button
+                    >
+                </div>
                 {#if passwordError}<p class="text-xs text-zam-danger">
                         {passwordError}
-                    </p>{:else if passwordChanged}<p
-                        class="text-xs text-zam-textPositive"
-                    >
-                        {t("accountSettings.passwordChanged")}
                     </p>{:else if passwordProblem && (currentPassword || newPassword || confirmPassword)}<p
                         class="text-xs text-zam-textMuted"
                     >
