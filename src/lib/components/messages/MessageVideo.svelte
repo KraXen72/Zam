@@ -822,6 +822,7 @@
     <!-- Drawn at the player's own size so the rows around it don't move. -->
     <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
     <div
+        data-tap-target
         class="relative max-w-lg mt-1 rounded-lg overflow-hidden group group/vid bg-black {gifCandidate
             ? ''
             : 'w-full'}"
@@ -881,6 +882,7 @@
 {:else}
     <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
     <div
+        data-tap-target
         class="relative max-w-lg mt-1 rounded-lg overflow-hidden group group/vid bg-black {gifCandidate &&
         videoThumbnailUrl &&
         !videoThumbFailed

@@ -575,7 +575,7 @@
     // Elements that own their own tap/gesture — a row tap/hold must defer to
     // them (links, buttons, media, reaction pills, the composer, etc.).
     const INTERACTIVE_TARGET_SELECTOR =
-        "button, a, input, textarea, select, video, audio, [role='button'], [contenteditable='true'], .";
+        "button, a, input, textarea, select, video, audio, [role='button'], [contenteditable='true'], [data-tap-target]";
 
     let previousTap: TapPoint | null = null;
 
@@ -3663,6 +3663,7 @@
 -->
 <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
 <div
+    data-tap-target={selectionOn ? "" : undefined}
     bind:this={rootEl}
     class="group {interfaceState.isTouchscreen
         ? 'select-none [-webkit-touch-callout:none]'
@@ -4492,6 +4493,7 @@
                                             >
                                                 {#if imageBox}
                                                     <img
+                                                        data-tap-target
                                                         src={mediaImgRetry.src}
                                                         use:cancelOffscreenImage={mediaImgRetry.src}
                                                         alt={mediaFilename}
@@ -4512,6 +4514,7 @@
                                                     />
                                                 {:else}
                                                     <img
+                                                        data-tap-target
                                                         src={mediaImgRetry.src}
                                                         use:cancelOffscreenImage={mediaImgRetry.src}
                                                         alt={mediaFilename}

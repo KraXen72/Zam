@@ -161,6 +161,7 @@
     <div class="flex-1 min-w-0">
         {#if waveform.length > 0}
             <div
+                data-tap-target
                 role="slider"
                 tabindex="0"
                 aria-label={t("voiceMessagePlayer.seek")}

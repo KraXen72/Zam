@@ -973,6 +973,7 @@
             }}
         >
             <img
+                data-tap-target
                 src={directEmbed.imageUrl}
                 use:cancelOffscreenImage={directEmbed.imageUrl}
                 alt=""
