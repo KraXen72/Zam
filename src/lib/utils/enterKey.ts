@@ -53,6 +53,12 @@ export function followEnterKeyHint(event: KeyboardEvent): void {
 
     const hint = field.getAttribute("enterkeyhint");
     if (hint === "search") {
+        // The browser submits the form on the key press that follows, which goes
+        // nowhere once the field has lost focus.
+        if (field.form) {
+            event.preventDefault();
+            field.form.requestSubmit();
+        }
         field.blur();
         return;
     }
