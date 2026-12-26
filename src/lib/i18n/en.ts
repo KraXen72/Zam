@@ -296,6 +296,7 @@ export const en = {
     // src/lib/components/layout/AppSettings.svelte
     "appSettings.closeSettings": "Close settings",
     "appSettings.searchSettings": "Search settings…",
+    "appSettings.clearSearch": "Clear search",
     "appSettings.searchSettings2": "Search settings",
     "appSettings.noSettingsMatch": "No settings match",
     "appSettings.noSettingsMatch2": 'No settings match "{searchQuery}".',

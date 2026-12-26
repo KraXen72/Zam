@@ -284,6 +284,7 @@ const messages: Partial<Record<MessageKey, string>> = {
     // src/lib/components/layout/AppSettings.svelte
     "appSettings.closeSettings": "Cerrar los ajustes",
     "appSettings.searchSettings": "Buscar en los ajustes…",
+    "appSettings.clearSearch": "Borrar búsqueda",
     "appSettings.searchSettings2": "Buscar en los ajustes",
     "appSettings.noSettingsMatch": "Ningún ajuste coincide",
     "appSettings.noSettingsMatch2":

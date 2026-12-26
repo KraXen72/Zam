@@ -161,6 +161,7 @@
     // and flash it. Not an $effect, because it must run once per choice.
     async function selectResult(entry: SettingsSearchEntry) {
         searchQuery = "";
+        searchOpen = false;
         selectedTab = entry.tab;
         // Let the panel for the new tab render before we look for the anchor.
         await tick();
@@ -192,20 +193,28 @@
         else void selectResult(searchResults[0]);
     }
 
-    // Register the mobile sub-page with the central dismiss stack so Escape and
-    // the hardware back button pop it before closing the whole dialog.
+    // What Escape and the hardware back button close on phones before they close
+    // the whole dialog: the open category, or the search.
+    const dismissLayer = $derived.by(() => {
+        if (view.mode === "detail") return goBackToList;
+        if (view.mode === "list" && searchOpen) return closeSearch;
+        return null;
+    });
+
+    // Register that layer with the central dismiss stack.
     //
     // `openSubPage` READS `interfaceState.subPageClose` (to supersede a previous
     // owner) as well as writing it. Untracked, that read becomes a dependency of
     // this effect while the write invalidates it → the teardown clears the slot,
     // the body re-claims it, forever: `effect_update_depth_exceeded` (verified,
     // not theoretical). `untrack` keeps the slot out of the dependency set, so
-    // the tracked dependencies are exactly what `view` reads — `isMobile` and
-    // `selectedTab` — neither of which `openSubPage` writes, so there is no loop.
+    // the only tracked dependency is `dismissLayer`, which `openSubPage` does not
+    // write, so there is no loop.
     $effect(() => {
-        if (view.mode !== "detail") return;
-        untrack(() => openSubPage(goBackToList));
-        return () => clearSubPageIfOwner(goBackToList);
+        const close = dismissLayer;
+        if (!close) return;
+        untrack(() => openSubPage(close));
+        return () => clearSubPageIfOwner(close);
     });
 
     let sidebarEls: Record<string, HTMLButtonElement | null> = $state({});
@@ -229,9 +238,10 @@
         });
     });
 
-    // Phones: the search field hides behind the icon in the header.
+    // Phones: the icon in the header puts the search field over the title.
     let searchOpen = $state(false);
     let searchInput = $state<HTMLInputElement>();
+    let searchButton = $state<HTMLButtonElement>();
 
     // Focused within the tap itself: iOS opens the keyboard only then.
     function openSearch() {
@@ -239,9 +249,15 @@
         searchInput?.focus();
     }
 
+    function clearSearch() {
+        searchQuery = "";
+        searchInput?.focus();
+    }
+
     function closeSearch() {
         searchQuery = "";
         searchOpen = false;
+        void tick().then(() => searchButton?.focus());
     }
 
     // The account row at the top stands for the Account page.
@@ -263,7 +279,7 @@
     }
 </script>
 
-{#snippet searchField()}
+{#snippet searchField(className: string)}
     <input
         bind:this={searchInput}
         type="search"
@@ -272,7 +288,7 @@
         onkeydown={onSearchKeydown}
         placeholder={t("appSettings.searchSettings")}
         aria-label={t("appSettings.searchSettings2")}
-        class="field w-full"
+        class={className}
     />
 {/snippet}
 
@@ -358,7 +374,7 @@
             </div>
 
             <div class="px-6 py-3 border-b border-zam-divider flex-shrink-0">
-                {@render searchField()}
+                {@render searchField("field w-full")}
             </div>
             {#if searchActive}
                 {@render searchHits()}
@@ -402,6 +418,12 @@
     </div>
 </div>
 
+{#snippet headerSearch()}
+    {@render searchField(
+        "flex-1 min-w-0 h-11 bg-transparent text-base text-zam-textPrimary placeholder:text-zam-textMuted outline-none focus-visible:outline-none [&::-webkit-search-cancel-button]:hidden",
+    )}
+{/snippet}
+
 {#snippet phonePages()}
     <PhonePages
         titleId="app-settings-title"
@@ -409,24 +431,30 @@
         detailTitle={view.mode === "detail" ? tabLabel(view.tab) : null}
         onClose={searchOpen ? closeSearch : onClose}
         onBack={goBackToList}
+        search={searchOpen ? headerSearch : undefined}
     >
         {#snippet actions()}
-            <button
-                type="button"
-                onclick={() => (searchOpen ? closeSearch() : openSearch())}
-                aria-label={t("appSettings.searchSettings2")}
-                aria-expanded={searchOpen}
-                class="icon-button w-11 h-11 flex-shrink-0 grid place-items-center"
-            >
-                <Search size={20} />
-            </button>
+            {#if !searchOpen}
+                <button
+                    bind:this={searchButton}
+                    type="button"
+                    onclick={openSearch}
+                    aria-label={t("appSettings.searchSettings2")}
+                    class="icon-button w-11 h-11 flex-shrink-0 grid place-items-center"
+                >
+                    <Search size={20} />
+                </button>
+            {:else if searchQuery}
+                <button
+                    type="button"
+                    onclick={clearSearch}
+                    aria-label={t("appSettings.clearSearch")}
+                    class="icon-button w-11 h-11 flex-shrink-0 grid place-items-center"
+                >
+                    <X size={20} />
+                </button>
+            {/if}
         {/snippet}
-
-        {#if searchOpen}
-            <div class="px-3 pt-3 flex-shrink-0">
-                {@render searchField()}
-            </div>
-        {/if}
         {#if searchActive}
             {@render searchHits()}
         {:else}

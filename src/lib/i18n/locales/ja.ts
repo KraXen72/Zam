@@ -277,6 +277,7 @@ const messages: Partial<Record<MessageKey, string>> = {
     "appPage.redirecting": "リダイレクト中…",
     "appSettings.closeSettings": "設定を閉じる",
     "appSettings.searchSettings": "設定を検索…",
+    "appSettings.clearSearch": "検索をクリア",
     "appSettings.searchSettings2": "設定を検索",
     "appSettings.noSettingsMatch": "一致する設定がありません",
     "appSettings.noSettingsMatch2":

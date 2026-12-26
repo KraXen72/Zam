@@ -258,6 +258,7 @@ const messages: Partial<Record<MessageKey, string>> = {
     // src/lib/components/layout/AppSettings.svelte
     "appSettings.closeSettings": "关闭设置",
     "appSettings.searchSettings": "搜索设置…",
+    "appSettings.clearSearch": "清除搜索",
     "appSettings.searchSettings2": "搜索设置",
     "appSettings.noSettingsMatch": "没有匹配的设置",
     "appSettings.noSettingsMatch2": "没有与“{searchQuery}”匹配的设置。",
