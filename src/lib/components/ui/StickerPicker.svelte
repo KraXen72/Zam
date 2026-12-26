@@ -1,6 +1,6 @@
 <script lang="ts">
     import { t } from "$lib/i18n";
-    import { tick, untrack } from "svelte";
+    import { untrack } from "svelte";
     import {
         STICKER_ATTACHMENT_EVENT_TYPE,
         canSendEventType,
@@ -22,18 +22,10 @@
     import { resizeHandle } from "$lib/actions/resizeHandle";
     import type { PickerSearchBinding } from "$lib/utils/pickerSearch";
     import { COMPOSER_PICKER_SIZE } from "$lib/utils/pickerSize";
-    import { scrollBehavior } from "$lib/utils/motionPreference";
-    import { nextActiveIndex, optionId } from "$lib/utils/listboxNavigation";
-    import { anchoredActiveIndex } from "$lib/utils/listboxAnchor";
+    import { optionId } from "$lib/utils/listboxNavigation";
     import { stickerOptionKeys } from "$lib/utils/pickerOptionKeys";
-    import {
-        buildGridLayout,
-        visibleRowRange,
-        rowAt,
-        scrollTopToReveal,
-        indexRange,
-        type GridSection,
-    } from "$lib/utils/virtualGrid";
+    import { createPickerGrid } from "$lib/utils/pickerGrid.svelte";
+    import { indexRange, type GridSection } from "$lib/utils/virtualGrid";
     import { isImageHealing } from "$lib/stores/mediaAuth.svelte";
     import { pickerThumbUrl } from "$lib/matrix/media";
     import { settleThumb, thumbLoaded } from "$lib/utils/loadedThumbs.svelte";
@@ -74,15 +66,7 @@
             canSendEventType(room, STICKER_ATTACHMENT_EVENT_TYPE),
     );
 
-    let activeTab = $state("");
-    let scrollEl: HTMLDivElement | undefined = $state();
-    let tabBarEl: HTMLDivElement | undefined = $state();
     let searchEl: HTMLInputElement | undefined = $state();
-    let selectedIndex = $state(-1);
-    // The identity of the option `selectedIndex` was placed on. See
-    // `moveCursor` below and utils/listboxAnchor.ts for why an index alone is
-    // not enough.
-    let selectedKey = $state<string | null>(null);
 
     // Unique per mounted instance: the composer can hold a popover picker while
     // the touch drawer holds another, and duplicate DOM ids would silently aim
@@ -90,52 +74,8 @@
     // elements.
     const listId = $props.id();
 
-    // Responsive columns: fit as many ~68px cells as the width allows, so
-    // widening the panel shows MORE stickers instead of spreading 4 apart.
-    const CELL = 68;
-    let cols = $state(4);
-    // The grid is virtualized like EmojiPicker's (utils/virtualGrid.ts): only
-    // rows near the viewport are in the DOM, positioned from these measurements.
-    let gridWidth = $state(0);
-    let viewHeight = $state(0);
-    let scrollTop = $state(0);
-    $effect(() => {
-        if (!scrollEl) return;
-        const measure = () => {
-            const w = scrollEl!.clientWidth - 16; // minus the px-2 padding
-            if (w > 0) {
-                gridWidth = w;
-                cols = Math.max(4, Math.floor(w / CELL));
-            }
-            viewHeight = scrollEl!.clientHeight;
-        };
-        measure();
-        const ro = new ResizeObserver(measure);
-        ro.observe(scrollEl);
-        return () => ro.disconnect();
-    });
-
     $effect(() => {
         if (!interfaceState.isTouchscreen) searchEl?.focus();
-    });
-
-    // The first tab is visible already, and asking would force a layout while
-    // the picker opens.
-    let tabShown = false;
-    $effect(() => {
-        if (!activeTab || !tabBarEl) return;
-        if (!tabShown) {
-            tabShown = true;
-            return;
-        }
-        const btn = tabBarEl.querySelector<HTMLElement>(
-            `[data-tabid="${activeTab}"]`,
-        );
-        btn?.scrollIntoView({
-            behavior: scrollBehavior(),
-            inline: "nearest",
-            block: "nearest",
-        });
     });
 
     const stickerPacks = $derived(
@@ -164,11 +104,6 @@
 
     const ownAvatarUrl = $derived(getOwnAvatarUrl());
 
-    $effect(() => {
-        if (!activeTab && stickerPacks.length > 0)
-            activeTab = stickerPacks[0].id;
-    });
-
     const searchResults = $derived(
         search
             ? stickerPacks.flatMap((p) =>
@@ -178,16 +113,6 @@
               )
             : [],
     );
-
-    // Reset selection, and go back to the top, when search changes
-    $effect(() => {
-        search; // track
-        moveCursor(-1);
-        untrack(() => {
-            if (scrollEl) scrollEl.scrollTop = 0;
-            scrollTop = 0;
-        });
-    });
 
     // Flat ordered list for keyboard navigation
     const flatItems = $derived.by((): CustomSticker[] => {
@@ -213,32 +138,6 @@
         return offsets;
     });
 
-    // The cursor, but only while the option it was placed on is still sitting
-    // at that index.
-    //
-    // A clamp alone rescues a cursor that has fallen OUT of range, which is all
-    // a list needs if it only ever shrinks. It cannot see the same list
-    // rewritten *within* range: if a sync INSERTS a sticker at the front of a
-    // pack, index 12 is still a real option, so aria-activedescendant goes on
-    // naming `…-option-12` -- an unchanged reference, so nothing is
-    // re-announced -- while aria-selected has quietly slid to a different
-    // sticker and Enter sends it. Anchoring on the sticker's identity makes
-    // that read as "nothing active" instead, which bounces the cursor to the
-    // top of the list on the next arrow key and never sends a stranger.
-    //
-    // This only holds while EVERY write to `selectedIndex` goes through
-    // `moveCursor`, which records the identity next to the index. A missed
-    // assignment site leaves a stale key beside a fresh index, which reads as
-    // "nothing active": Left, Right, Home, End and Enter all no-op, and the
-    // next ArrowDown re-enters at 0, yanking whoever was mid-navigation back
-    // to the top of the list. The next `moveCursor` re-keys, so it does heal
-    // -- but it heals silently, and no other test in the suite can see it,
-    // which is why `pickerCursorFunnel.test.ts` reads this file and fails if
-    // a second assignment appears.
-    const activeIndex = $derived(
-        anchoredActiveIndex(selectedIndex, selectedKey, activeKeys),
-    );
-
     // True exactly when the box below is really rendering options. The three
     // claims that a popup exists -- the container's `listbox` role and the
     // combobox's aria-expanded / aria-controls -- all read this one value, so
@@ -248,24 +147,9 @@
     // listbox around a lone "No results" paragraph.
     const hasOptions = $derived(flatItems.length > 0);
 
-    // ---- Virtualized layout (utils/virtualGrid.ts) ---------------------------
-    const GAP = 4; // gap-1, between cells and between rows
-    const HEADER_H = 28; // text-xs line (16) + pt-2 (8) + pb-1 (4)
-    const SECTION_GAP = 8; // mb-2 under each pack's grid
-    // Extra px rendered above and below the viewport. None until the picker has
-    // slid in, which halves the work of opening it.
-    let overscan = $state(0);
-    $effect(() => {
-        const timer = setTimeout(() => (overscan = 400), 300);
-        return () => clearTimeout(timer);
-    });
     // Stickers are drawn at most 56px (w-14); 192 covers a 3x screen without
     // fetching every original.
     const STICKER_THUMB_PX = 192;
-
-    const cellSize = $derived(
-        gridWidth > 0 ? (gridWidth - GAP * (cols - 1)) / cols : 0,
-    );
 
     const sections = $derived.by((): GridSection[] => {
         if (search)
@@ -285,78 +169,18 @@
         }));
     });
 
-    const layout = $derived(
-        buildGridLayout(sections, flatItems.length, {
-            cols,
-            cellSize,
-            gap: GAP,
-            headerHeight: HEADER_H,
-            sectionGap: SECTION_GAP,
-        }),
-    );
-    const visibleRange = $derived(
-        visibleRowRange(layout.rows, scrollTop, viewHeight, overscan),
-    );
-    const visibleRows = $derived(
-        layout.rows.slice(visibleRange.from, visibleRange.to),
-    );
-
-    // aria-activedescendant may only name an element that is really in the DOM.
-    // A selected sticker outside the rendered window has no option element, so
-    // report nothing active until the effect below scrolls it into view -- one
-    // scroll event later -- rather than emit a dangling reference.
-    const activeOptionId = $derived.by(() => {
-        if (activeIndex < 0 || activeIndex >= layout.itemRow.length)
-            return undefined;
-        const r = layout.itemRow[activeIndex];
-        if (r < visibleRange.from || r >= visibleRange.to) return undefined;
-        return optionId(listId, activeIndex);
+    // Fits as many ~68px cells as the width allows.
+    const grid = createPickerGrid({
+        listId,
+        cellWidth: 68,
+        minimumColumns: 4,
+        search: () => search,
+        clearSearch: () => (search = ""),
+        firstTabId: () => stickerPacks[0]?.id,
+        sections: () => sections,
+        optionKeys: () => activeKeys,
+        select: (index) => pick(flatItems[index]),
     });
-
-    // Scroll the selected sticker into view and follow it with the active tab.
-    // Only `activeIndex` is tracked: reading `activeTab` or the scroll position
-    // here would re-run this on every scroll and yank the view back.
-    $effect(() => {
-        const idx = activeIndex;
-        untrack(() => {
-            if (idx < 0 || idx >= flatItems.length) return;
-            const row = layout.rows[layout.itemRow[idx]];
-            if (!row) return;
-            if (!search && activeTab !== row.sectionId)
-                activeTab = row.sectionId;
-            if (!scrollEl) return;
-            const next = scrollTopToReveal(
-                row,
-                scrollEl.scrollTop,
-                scrollEl.clientHeight,
-            );
-            if (next !== null) scrollEl.scrollTop = next;
-        });
-    });
-
-    async function scrollToSection(id: string) {
-        // The packs come back once the search is gone.
-        if (search) {
-            search = "";
-            await tick();
-        }
-        activeTab = id;
-        if (!scrollEl) return;
-        const row = layout.rows.find((r) => r.sectionId === id);
-        if (row)
-            scrollEl.scrollTo({
-                top: row.top,
-                behavior: scrollBehavior(),
-            });
-    }
-
-    function onScroll() {
-        if (!scrollEl) return;
-        scrollTop = scrollEl.scrollTop;
-        if (search) return;
-        const row = layout.rows[rowAt(layout.rows, scrollTop + 8)];
-        if (row && row.sectionId !== activeTab) activeTab = row.sectionId;
-    }
 
     function pick(sticker: CustomSticker) {
         onSelect(sticker);
@@ -377,7 +201,7 @@
     // to stop the pan that fires pointercancel. Svelte's ontouchmove is
     // passive, hence addEventListener.
     $effect(() => {
-        const el = scrollEl;
+        const el = grid.scrollElement;
         if (!el) return;
         const onTouchMove = (e: TouchEvent) => {
             if (stickerDragState.active && e.cancelable) e.preventDefault();
@@ -479,76 +303,14 @@
         // Ctrl+E/S/G picker switching is handled globally in +page.svelte.
     }
 
-    /** The ONLY place `selectedIndex` may be assigned. See `activeIndex`.
-     *
-     *  Reads the `activeKeys` `$derived`, so this belongs in event handlers: a
-     *  `next >= 0` call from inside a tracked `$effect` would silently give
-     *  that effect `activeKeys -> flatItems -> search` as dependencies. (The
-     *  search-reset effect gets away with it only because `-1` short-circuits
-     *  the read.) Wrap in `untrack` if an effect ever genuinely needs this. */
-    function moveCursor(next: number) {
-        selectedIndex = next;
-        selectedKey = next >= 0 ? (activeKeys[next] ?? null) : null;
-    }
-
-    function onSearchKeydown(e: KeyboardEvent) {
-        if (e.key === "ArrowDown") {
-            e.preventDefault();
-            if (activeIndex === -1) {
-                if (flatItems.length > 0) moveCursor(0);
-            } else {
-                moveCursor(Math.min(activeIndex + cols, flatItems.length - 1));
-            }
-        } else if (e.key === "ArrowUp") {
-            e.preventDefault();
-            if (activeIndex < cols) {
-                moveCursor(-1);
-            } else {
-                moveCursor(activeIndex - cols);
-            }
-        } else if (e.key === "ArrowRight" && activeIndex >= 0) {
-            // A step of one along the flat list is exactly a listbox's
-            // ArrowDown, so the horizontal keys borrow that arithmetic --
-            // with `loop: false`, because walking off the last sticker has
-            // always stopped there rather than wrapping to the first.
-            e.preventDefault();
-            moveCursor(
-                nextActiveIndex(activeIndex, flatItems.length, "ArrowDown", {
-                    loop: false,
-                }),
-            );
-        } else if (e.key === "ArrowLeft" && activeIndex >= 0) {
-            e.preventDefault();
-            moveCursor(
-                nextActiveIndex(activeIndex, flatItems.length, "ArrowUp", {
-                    loop: false,
-                }),
-            );
-        } else if ((e.key === "Home" || e.key === "End") && activeIndex >= 0) {
-            // Only once the user is actually navigating the grid: this is an
-            // editable text field, so with nothing selected Home/End still
-            // belong to the caret and hijacking them would strand it mid-word.
-            e.preventDefault();
-            moveCursor(nextActiveIndex(activeIndex, flatItems.length, e.key));
-        } else if (e.key === "Enter" && activeIndex >= 0) {
-            // `activeIndex`, like every branch above: a raw `selectedIndex`
-            // left past the end by a shrinking pack reads `undefined` here, so
-            // Enter would silently do nothing on a cursor the ARIA had already
-            // reported as gone.
-            e.preventDefault();
-            const sticker = flatItems[activeIndex];
-            if (sticker) pick(sticker);
-        }
-    }
-
     $effect(() => {
         searchBinding = {
             placeholder: t("stickerPicker.searchStickers"),
             label: t("stickerPicker.searchStickers2"),
             hasOptions,
             listboxId: `${listId}-listbox`,
-            activeOptionId,
-            onkeydown: onSearchKeydown,
+            activeOptionId: grid.activeOptionId,
+            onkeydown: grid.onSearchKeydown,
         };
     });
 
@@ -599,13 +361,13 @@
                 enterkeyhint="search"
                 bind:value={search}
                 placeholder={t("stickerPicker.searchStickers")}
-                onkeydown={onSearchKeydown}
+                onkeydown={grid.onSearchKeydown}
                 role="combobox"
                 aria-label={t("stickerPicker.searchStickers2")}
                 aria-expanded={hasOptions}
                 aria-controls={hasOptions ? `${listId}-listbox` : undefined}
                 aria-autocomplete="list"
-                aria-activedescendant={activeOptionId}
+                aria-activedescendant={grid.activeOptionId}
                 class="search-input w-full bg-zam-raised text-zam-textPrimary placeholder-zam-textMuted text-sm rounded px-3 py-1.5 outline-none border border-transparent"
             />
             {#if canDragStickers && stickerPacks.length > 0}
@@ -636,18 +398,19 @@
     {:else}
         <!-- Tab bar. Stays while searching, so the grid does not move. -->
         <div
-            bind:this={tabBarEl}
+            bind:this={grid.tabBarElement}
             class="flex items-center gap-0.5 h-9 px-2 pb-1 flex-shrink-0 overflow-x-auto"
             style="scrollbar-width: none;"
         >
             {#each stickerPacks as pack (pack.id)}
                 <button
                     data-tabid={pack.id}
-                    onclick={() => scrollToSection(pack.id)}
+                    onclick={() => grid.scrollToSection(pack.id)}
                     title={pack.name}
                     class="flex-shrink-0 p-1.5 rounded transition-colors"
-                    class:bg-zam-messageHover={!search && activeTab === pack.id}
-                    class:opacity-40={!!search || activeTab !== pack.id}
+                    class:bg-zam-messageHover={!search &&
+                        grid.activeTab === pack.id}
+                    class:opacity-40={!!search || grid.activeTab !== pack.id}
                 >
                     {#if pack.id === "user" && ownAvatarUrl}
                         <img
@@ -693,8 +456,8 @@
              neither dangle nor point at an element that has stopped being a
              listbox. -->
         <div
-            bind:this={scrollEl}
-            onscroll={onScroll}
+            bind:this={grid.scrollElement}
+            onscroll={grid.onScroll}
             id="{listId}-listbox"
             role={hasOptions ? "listbox" : undefined}
             aria-label={hasOptions ? t("common.stickers") : undefined}
@@ -705,20 +468,20 @@
                     {t("common.noResults")}
                 </p>
             {/if}
-            <div class="relative" style="height: {layout.total}px">
-                {#each visibleRows as row (row.key)}
+            <div class="relative" style="height: {grid.totalHeight}px">
+                {#each grid.visibleRows as row (row.key)}
                     {#if row.kind === "header"}
                         <p
                             data-section={row.sectionId}
                             class="absolute inset-x-0 overflow-hidden whitespace-nowrap text-ellipsis text-xs font-semibold text-zam-textMuted uppercase tracking-wide px-1 pt-2 pb-1"
-                            style="top: {row.top}px; height: {HEADER_H}px"
+                            style="top: {row.top}px; height: {row.h}px"
                         >
                             {row.label}
                         </p>
                     {:else}
                         <div
                             class="absolute inset-x-0 grid gap-1"
-                            style="top: {row.top}px; height: {cellSize}px; grid-template-columns: repeat({cols}, minmax(0, 1fr))"
+                            style="top: {row.top}px; height: {grid.cellSize}px; grid-template-columns: repeat({grid.columns}, minmax(0, 1fr))"
                         >
                             {#each indexRange(row.start, row.end) as idx (idx)}
                                 {@const s = flatItems[idx]}
@@ -737,15 +500,16 @@
                                     title={s.shortcode}
                                     id={optionId(listId, idx)}
                                     role="option"
-                                    aria-selected={activeIndex === idx}
+                                    aria-selected={grid.activeIndex === idx}
                                     aria-label={s.shortcode}
                                     aria-setsize={flatItems.length}
                                     aria-posinset={idx + 1}
                                     tabindex="-1"
                                     class="p-1 rounded hover:bg-hover transition-colors flex items-center justify-center select-none [-webkit-touch-callout:none]"
-                                    style="height: {cellSize}px"
-                                    class:ring-2={activeIndex === idx}
-                                    class:ring-zam-accent={activeIndex === idx}
+                                    style="height: {grid.cellSize}px"
+                                    class:ring-2={grid.activeIndex === idx}
+                                    class:ring-zam-accent={grid.activeIndex ===
+                                        idx}
                                 >
                                     {#if sprite && !sprite.animated}
                                         <span
