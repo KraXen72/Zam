@@ -3612,6 +3612,28 @@
         };
     });
 
+    // Images that scale with the chat have fractional heights, but scroll
+    // positions are whole screen pixels. While the chat's width was dragged, the
+    // lines below such an image wobbled by a pixel as the remainder changed. An
+    // empty element above the timeline rounds up the height of everything above
+    // the row that scroll anchoring holds in place.
+    let pixelFillEl: HTMLDivElement | undefined = $state();
+
+    function fillToWholePixel() {
+        const anchor = nativeAnchorRow ?? bottomAnchorEl;
+        if (!pixelFillEl || !anchor?.isConnected) return;
+        const heightAbove =
+            anchor.getBoundingClientRect().top -
+            pixelFillEl.getBoundingClientRect().bottom;
+        const screenPixels = heightAbove * window.devicePixelRatio;
+        // layout rounds to 1/64 px, so allow for that much error
+        const missing = Math.max(
+            0,
+            Math.ceil(screenPixels - 0.05) - screenPixels,
+        );
+        pixelFillEl.style.height = `${missing / window.devicePixelRatio}px`;
+    }
+
     // Stay at the bottom while content grows under a user who is there. Native
     // `overflow-anchor` (the bottom anchor row) is meant to do this, but Chrome
     // never anchors a scroller sitting at offset 0: on entering a room the
@@ -3626,14 +3648,18 @@
         roomId; // re-establish per room
         if (!root || typeof ResizeObserver === "undefined") return;
         const stick = () => {
+            fillToWholePixel();
             if (!isAtBottom || isContextView || jumpingToEventId !== null) {
                 return;
             }
             const gap = root.scrollHeight - root.scrollTop - root.clientHeight;
-            if (gap > 1) root.scrollTop = root.scrollHeight;
+            if (gap >= 1) root.scrollTop = root.scrollHeight;
         };
         const ro = new ResizeObserver(stick);
-        for (const child of root.children) ro.observe(child);
+        for (const child of root.children) {
+            // resizing an observed element from its own observer would loop
+            if (child !== pixelFillEl) ro.observe(child);
+        }
         // Rows mount and unmount as the timeline changes: follow them.
         const mo = new MutationObserver((records) => {
             for (const r of records) {
@@ -4120,7 +4146,7 @@
         >
             <!-- Pushes a short timeline down so it hugs the composer, like
                  flex-col-reverse used to. -->
-            <div class="mt-auto flex-shrink-0"></div>
+            <div bind:this={pixelFillEl} class="mt-auto flex-shrink-0"></div>
 
             <!-- Backfill sentinel at the visual top (= oldest-loaded edge).
                  The IntersectionObserver watches it to load older history —
