@@ -224,7 +224,7 @@
                 onpointerenter={(e) => openHover(e, group.key)}
                 onpointerleave={() => closeHover(group.key)}
                 use:longPress={{ onTrigger: () => openSheet(group.key) }}
-                class="reaction flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium border transition-colors"
+                class="reaction flex items-center rounded-full font-medium border transition-colors"
                 class:bg-zam-accent={group.isMine}
                 class:border-zam-accent={group.isMine}
                 class:text-white={group.isMine}
@@ -240,7 +240,7 @@
                     {@const sprite = reactionSprite(group.key)}
                     {#if sprite && !sprite.animated}
                         <span
-                            class="reaction-image w-4 h-4 block"
+                            class="reaction-image w-5 h-5 block"
                             style={sprite.style}
                             role="img"
                             aria-label={name}
@@ -249,7 +249,7 @@
                         <img
                             src={imgSrc}
                             alt={name}
-                            class="reaction-image w-4 h-4 object-contain"
+                            class="reaction-image w-5 h-5 object-contain"
                         />
                     {/if}
                 {:else if group.key.startsWith(":") && group.key.endsWith(":")}
@@ -281,22 +281,25 @@
 {/if}
 
 <style>
+    .reaction {
+        height: 26px;
+        padding: 0 9px;
+        gap: 5px;
+        font-size: 13px;
+        line-height: 16px;
+    }
+
+    /* 20px, like the custom emoji above: at 16px, a standard-density screen
+       has too few pixels to show an emoji's details. */
     :global(.reaction-twemoji) {
-        width: 16px;
-        height: 16px;
+        width: 20px;
+        height: 20px;
         display: inline-block;
         object-fit: contain;
         vertical-align: -0.2em;
     }
 
     @media (max-width: 767px) {
-        .reaction {
-            height: 26px;
-            padding: 0 9px;
-            gap: 5px;
-            font-size: 13px;
-        }
-
         .reaction :global(.reaction-twemoji),
         .reaction-image {
             width: 17px;
